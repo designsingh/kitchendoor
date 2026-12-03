@@ -46,7 +46,7 @@ Config: `basePath` + `assetPrefix` `/kitchendoor`, `trailingSlash: true`, `image
 - `/` — Home: hero search, employers hiring now, pay transparency snapshot, jobs + filters (client-side)
 - `/jobs/[id]/` — Job detail, Apply link to the original source, JobPosting JSON-LD (no review markup), fraud report link
 - `/venues/[id]/` — Real employer location, its open postings, empty review state + anonymous form (kept in the browser until reviews open)
-- `/employers/` — Free builder (localStorage) + $49/7-day Featured placeholder
+- `/employers/` — Free builder (local draft) + $49 CAD / 7-day Featured request form
 - `/fraud-policy/` — ESA fraud policy / about
 
 ## Owner
