@@ -1,7 +1,7 @@
 'use client';
 
-import { JobFilters as Filters, JobRole, ShiftType, EmploymentType } from '@/lib/types';
-import { roleLabels, shiftLabels } from '@/lib/filters';
+import { JobFilters as Filters, JobRole, EmploymentType } from '@/lib/types';
+import { roleLabels } from '@/lib/filters';
 
 interface JobFiltersProps {
   filters: Filters;
@@ -120,23 +120,15 @@ export function JobFiltersPanel({
           </select>
         </Field>
 
-        <Field label="Shift" id="filter-shift">
-          <select
-            id="filter-shift"
-            className={selectClass}
-            value={filters.shift || ''}
-            onChange={(e) =>
-              set({ shift: (e.target.value || undefined) as ShiftType | undefined })
-            }
-          >
-            <option value="">All shifts</option>
-            {Object.entries(shiftLabels).map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </Field>
+        <label className="flex min-h-11 items-center gap-3 rounded-lg border border-line px-3 text-sm text-ink-soft">
+          <input
+            type="checkbox"
+            checked={!!filters.payDisclosedOnly}
+            onChange={(e) => set({ payDisclosedOnly: e.target.checked || undefined })}
+            className="h-4 w-4 accent-[var(--color-door,#c2410c)]"
+          />
+          Only jobs that state pay
+        </label>
 
         <button
           type="button"

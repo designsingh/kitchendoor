@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { jobs as allJobs, venues } from '@/lib/data';
+import { jobs as allJobs, venues, sources, formatUpdated, maxAgeDays } from '@/lib/data';
 import {
   filterJobs,
   getUniqueCities,
@@ -26,34 +26,34 @@ export default function HomePage() {
   const neighbourhoods = useMemo(() => getUniqueNeighbourhoods(allJobs), []);
   const filteredJobs = useMemo(() => filterJobs(allJobs, filters), [filters]);
 
-  const topRated = useMemo(
+  const [visible, setVisible] = useState(30);
+
+  const hiringNow = useMemo(
     () =>
       [...venues]
-        .filter((v) => v.reviewCount > 0)
-        .sort((a, b) => b.overallRating - a.overallRating)
-        .slice(0, 4),
+        .sort((a, b) => b.jobCount - a.jobCount || a.name.localeCompare(b.name))
+        .slice(0, 6),
     []
   );
 
-  const mostReviewed = useMemo(
-    () =>
-      [...venues]
-        .filter((v) => v.reviewCount > 0)
-        .sort((a, b) => b.reviewCount - a.reviewCount)
-        .slice(0, 4),
-    []
-  );
-
-  const tipStats = useMemo(() => {
-    const withTips = allJobs.filter((j) => j.payInfo.tipsApply);
-    const keepOwn = withTips.filter(
-      (j) =>
-        j.payInfo.tipPoolPolicy?.toLowerCase().includes('100%') ||
-        j.payInfo.tipPoolPolicy?.toLowerCase().includes('keep own')
-    ).length;
-    const pooled = withTips.length - keepOwn;
-    const fullPay = allJobs.filter((j) => j.hasFullPayDisclosure).length;
-    return { withTips: withTips.length, keepOwn, pooled, fullPay, total: allJobs.length };
+  const payStats = useMemo(() => {
+    const stated = allJobs.filter((j) => j.pay);
+    const hourly = stated
+      .filter((j) => j.pay!.unit === 'hour')
+      .map((j) => (j.pay!.min + j.pay!.max) / 2)
+      .sort((x, y) => x - y);
+    const median = hourly.length
+      ? hourly.length % 2
+        ? hourly[(hourly.length - 1) / 2]
+        : (hourly[hourly.length / 2 - 1] + hourly[hourly.length / 2]) / 2
+      : null;
+    return {
+      total: allJobs.length,
+      stated: stated.length,
+      hourlyCount: hourly.length,
+      median,
+      employers: venues.length,
+    };
   }, []);
 
   function applyHeroSearch(e: React.FormEvent) {
@@ -65,6 +65,7 @@ export default function HomePage() {
       else next.neighbourhood = heroPlace;
     }
     setFilters(next);
+    setVisible(30);
     document.getElementById('jobs')?.scrollIntoView({ behavior: 'smooth' });
   }
 
@@ -89,8 +90,8 @@ export default function HomePage() {
             Know the room before you walk through the kitchen door.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
-            Anonymous workplace intel from people who work the line — tip handling, pay accuracy,
-            kitchen conditions — plus jobs that show the real numbers.
+            Real kitchen and front-of-house jobs across Toronto and the GTA, with pay shown
+            exactly as posted. Anonymous workplace reviews open soon.
           </p>
 
           <form
@@ -156,13 +157,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Workplace intel */}
+      {/* Hiring now */}
       <section id="venues" className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-3xl text-ink sm:text-4xl">Workplace intel</h2>
+            <h2 className="font-display text-3xl text-ink sm:text-4xl">Hiring now</h2>
             <p className="mt-2 text-ink-muted">
-              Tip fairness and venue reputation — before you apply.
+              Real GTA employers with open postings. Reviews open soon.
             </p>
           </div>
           <Link href="/employers" className="text-sm font-semibold text-door hover:text-door-hover">
@@ -171,54 +172,44 @@ export default function HomePage() {
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-muted">
-              Top rated
-            </h3>
-            <div className="grid gap-3">
-              {topRated.map((v) => (
-                <VenueCard key={v.id} venue={v} highlight="rating" />
-              ))}
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-muted">
-              Most reviewed
-            </h3>
-            <div className="grid gap-3">
-              {mostReviewed.map((v) => (
-                <VenueCard key={v.id} venue={v} highlight="reviews" />
-              ))}
-            </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:col-span-2">
+            {hiringNow.map((v) => (
+              <VenueCard key={v.id} venue={v} />
+            ))}
           </div>
 
           <div className="rounded-xl border border-line bg-surface p-5 shadow-card">
             <h3 className="text-sm font-semibold uppercase tracking-wide text-ink-muted">
-              Tip fairness snapshot
+              Pay transparency snapshot
             </h3>
             <dl className="mt-5 space-y-4">
               <div className="flex items-baseline justify-between gap-3 border-b border-line pb-3">
-                <dt className="text-sm text-ink-soft">Keep own / 100% tips</dt>
-                <dd className="font-mono text-lg font-semibold text-ink">{tipStats.keepOwn}</dd>
+                <dt className="text-sm text-ink-soft">Live postings</dt>
+                <dd className="font-mono text-lg font-semibold text-ink">{payStats.total}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3 border-b border-line pb-3">
-                <dt className="text-sm text-ink-soft">Shared tip pools</dt>
-                <dd className="font-mono text-lg font-semibold text-ink">{tipStats.pooled}</dd>
+                <dt className="text-sm text-ink-soft">Employers hiring</dt>
+                <dd className="font-mono text-lg font-semibold text-ink">{payStats.employers}</dd>
               </div>
               <div className="flex items-baseline justify-between gap-3 border-b border-line pb-3">
-                <dt className="text-sm text-ink-soft">Jobs with tips</dt>
-                <dd className="font-mono text-lg font-semibold text-ink">{tipStats.withTips}</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-sm text-ink-soft">Full pay disclosed</dt>
+                <dt className="text-sm text-ink-soft">State their pay</dt>
                 <dd className="font-mono text-lg font-semibold text-door">
-                  {tipStats.fullPay}/{tipStats.total}
+                  {payStats.stated}/{payStats.total}
                 </dd>
               </div>
+              {payStats.median !== null && (
+                <div className="flex items-baseline justify-between gap-3">
+                  <dt className="text-sm text-ink-soft">Median stated hourly pay</dt>
+                  <dd className="font-mono text-lg font-semibold text-ink">
+                    ${payStats.median.toFixed(2)}
+                  </dd>
+                </div>
+              )}
             </dl>
             <p className="mt-5 font-mono text-xs leading-relaxed text-ink-muted">
-              Tip pool policy shown on every tipped listing. Always ask how tip-out is calculated.
+              Median of the midpoint of {payStats.hourlyCount} hourly ranges as posted. Sources:{' '}
+              {sources.filter((src) => (src.count ?? 0) > 0).map((src) => src.name).join('; ')}.
+              Postings from the last {maxAgeDays} days. Last updated {formatUpdated()}.
             </p>
           </div>
         </div>
@@ -232,8 +223,8 @@ export default function HomePage() {
               <h2 className="font-display text-3xl text-ink sm:text-4xl">Current openings</h2>
               <p className="mt-2 text-ink-muted">
                 {filteredJobs.length}{' '}
-                {filteredJobs.length === 1 ? 'listing' : 'listings'} · pay &amp; tip details
-                required
+                {filteredJobs.length === 1 ? 'real posting' : 'real postings'} · Apply links go
+                to the original source · updated {formatUpdated()}
               </p>
             </div>
             <button
@@ -250,7 +241,10 @@ export default function HomePage() {
             <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block lg:sticky lg:top-24 lg:self-start`}>
               <JobFiltersPanel
                 filters={filters}
-                onChange={setFilters}
+                onChange={(f) => {
+                  setFilters(f);
+                  setVisible(30);
+                }}
                 cities={cities}
                 neighbourhoods={neighbourhoods}
                 resultCount={filteredJobs.length}
@@ -273,13 +267,20 @@ export default function HomePage() {
                   }
                 />
               ) : (
-                filteredJobs.map((job) => (
-                  <JobCard
-                    key={job.id}
-                    job={job}
-                    venue={venues.find((v) => v.id === job.venueId)}
-                  />
-                ))
+                <>
+                  {filteredJobs.slice(0, visible).map((job) => (
+                    <JobCard key={job.id} job={job} />
+                  ))}
+                  {visible < filteredJobs.length && (
+                    <button
+                      type="button"
+                      onClick={() => setVisible((n) => n + 30)}
+                      className="h-12 w-full rounded-xl border border-line bg-surface text-sm font-semibold text-ink hover:bg-surface-2"
+                    >
+                      Show more ({filteredJobs.length - visible} left)
+                    </button>
+                  )}
+                </>
               )}
             </div>
           </div>

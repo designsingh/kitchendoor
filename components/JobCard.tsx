@@ -1,76 +1,51 @@
 import Link from 'next/link';
-import { Job, Venue } from '@/lib/types';
-import { formatPay, formatTips, roleLabels, shiftLabels } from '@/lib/filters';
+import { Job } from '@/lib/types';
+import { formatDate, formatEmployment, formatPay, formatPlace, roleLabels } from '@/lib/filters';
 import { PayBadge } from './PayBadge';
+import { SourceLine } from './SourceLine';
 
-interface JobCardProps {
-  job: Job;
-  venue?: Venue;
-}
-
-export function JobCard({ job, venue }: JobCardProps) {
-  const tips = formatTips(job);
-
+export function JobCard({ job }: { job: Job }) {
+  const employment = formatEmployment(job);
   return (
     <Link href={`/jobs/${job.id}/`} className="block focus-visible:rounded-xl">
       <article className="group rounded-xl border border-line bg-surface p-5 shadow-card hover-lift hover:border-door/30">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-xl text-ink group-hover:text-door transition-colors truncate">
+            <h3 className="font-display text-xl capitalize text-ink transition-colors group-hover:text-door">
               {job.title}
             </h3>
-            {venue && (
-              <p className="mt-1 text-sm font-medium text-ink-soft">
-                {venue.name}
-                {venue.reviewCount > 0 && (
-                  <span className="ml-2 font-normal text-ink-muted">
-                    ★ {venue.overallRating.toFixed(1)} · {venue.reviewCount}{' '}
-                    {venue.reviewCount === 1 ? 'review' : 'reviews'}
-                  </span>
-                )}
-              </p>
-            )}
+            <p className="mt-1 text-sm font-medium text-ink-soft">{job.employer}</p>
           </div>
-          {job.hasFullPayDisclosure && (
+          {job.pay && (
             <span className="shrink-0 rounded-full bg-success-soft px-2.5 py-1 text-xs font-semibold text-success">
-              Full pay
+              Pay stated
             </span>
           )}
         </div>
 
         <p className="mt-2 text-sm text-ink-muted">
-          {job.location.neighbourhood ? `${job.location.neighbourhood}, ` : ''}
-          {job.location.city}
+          {formatPlace(job.location)} · Posted {formatDate(job.postedDate)}
         </p>
 
         <div className="mt-3 flex flex-wrap gap-2">
           <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
             {roleLabels[job.role]}
           </span>
-          <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
-            {job.employmentType === 'full-time' ? 'Full-time' : 'Part-time'}
-          </span>
-          {job.shifts.slice(0, 2).map((shift) => (
-            <span
-              key={shift}
-              className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft"
-            >
-              {shiftLabels[shift]}
+          {employment && (
+            <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
+              {employment}
             </span>
-          ))}
-          {job.payInfo.shiftMeal && (
-            <span className="rounded-md bg-door-soft px-2.5 py-1 text-xs font-medium text-door">
-              Shift meal
+          )}
+          {job.workHours && (
+            <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
+              {job.workHours}
             </span>
           )}
         </div>
 
-        <div className="mt-4 border-t border-line pt-4">
-          <PayBadge
-            pay={formatPay(job)}
-            tips={tips}
-            tipPool={job.payInfo.tipPoolPolicy}
-          />
+        <div className="mt-4 space-y-2 border-t border-line pt-4">
+          <PayBadge pay={formatPay(job)} />
+          <SourceLine job={job} showUpdated={false} />
         </div>
       </article>
     </Link>

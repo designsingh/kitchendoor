@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Job, Review, Venue, JobRole } from '@/lib/types';
 import { roleLabels } from '@/lib/filters';
+import { formatUpdated } from '@/lib/data';
 import { loadDemoReviews, saveDemoReview } from '@/lib/demo-storage';
 import { SiteShell } from '@/components/SiteShell';
 import { ReviewCard } from '@/components/ReviewCard';
@@ -46,11 +47,9 @@ function StarPicker({
 
 export function VenueDetailClient({
   venue,
-  seedReviews,
   venueJobs,
 }: {
   venue: Venue;
-  seedReviews: Review[];
   venueJobs: Job[];
 }) {
   const [showForm, setShowForm] = useState(false);
@@ -73,7 +72,7 @@ export function VenueDetailClient({
     setDemoReviews(loadDemoReviews(venue.id));
   }, [venue.id]);
 
-  const reviews = [...demoReviews, ...seedReviews];
+  const reviews = demoReviews;
 
   const averages =
     reviews.length === 0
@@ -88,6 +87,17 @@ export function VenueDetailClient({
           workLifeBalance:
             reviews.reduce((s, r) => s + r.ratings.workLifeBalance, 0) / reviews.length,
         };
+
+  const address = [
+    venue.location.street,
+    venue.location.neighbourhood
+      ? `${venue.location.neighbourhood}, ${venue.location.city}`
+      : venue.location.city,
+    'ON',
+    venue.location.postalCode,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -145,23 +155,32 @@ export function VenueDetailClient({
         </Link>
 
         <header className="mt-6 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
-          <p className="text-sm font-medium text-door">{venue.type}</p>
+          <p className="text-sm font-medium text-door">Hiring now</p>
           <h1 className="mt-1 font-display text-3xl text-ink sm:text-4xl">{venue.name}</h1>
-          <p className="mt-2 text-ink-muted">
-            {venue.location.neighbourhood ? `${venue.location.neighbourhood}, ` : ''}
-            {venue.location.city}
+          <p className="mt-2 text-ink-muted">{address}</p>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {venue.officialSite ? (
+              <a
+                href={venue.officialSite}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-door hover:text-door-hover"
+              >
+                Official site ↗
+              </a>
+            ) : (
+              <span className="text-ink-muted">Official site not listed in the posting</span>
+            )}
+          </div>
+          <p className="mt-4 font-mono text-[11px] leading-relaxed text-ink-muted">
+            Listed because this employer has a current public posting. Source:{' '}
+            {venue.sources.join(' / ')} · last updated {formatUpdated()}
           </p>
-          {venue.description && <p className="mt-3 text-ink-soft">{venue.description}</p>}
           {reviews.length > 0 && (
-            <div className="mt-5 flex items-end gap-3">
-              <p className="font-mono text-4xl font-semibold text-door">
-                ★ {venue.overallRating.toFixed(1)}
-              </p>
-              <p className="pb-1 text-sm text-ink-muted">
-                {reviews.length} anonymous {reviews.length === 1 ? 'review' : 'reviews'}
-                {demoReviews.length > 0 ? ' (includes local demo)' : ''}
-              </p>
-            </div>
+            <p className="mt-4 text-sm text-ink-muted">
+              {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'} saved in this
+              browser only (not published).
+            </p>
           )}
         </header>
 
@@ -185,21 +204,22 @@ export function VenueDetailClient({
               onClick={() => setShowForm(true)}
               className="inline-flex h-12 items-center rounded-xl bg-door px-5 text-sm font-semibold text-white shadow-door hover:bg-door-hover"
             >
-              Write anonymous review
+              Write an anonymous review
             </button>
           ) : (
             <section className="rounded-2xl border border-dashed border-door-muted bg-surface p-5 shadow-card sm:p-6">
               <h2 className="font-display text-2xl text-ink">Anonymous review</h2>
               <p className="mt-2 text-sm text-ink-muted">
-                No names or accounts. Stored in this browser only.
+                No names or accounts.
               </p>
               <p className="mt-2 rounded-lg bg-warning-soft px-3 py-2 text-xs font-medium text-warning">
-                Demo: not saved to a server — localStorage only.
+                Preview: reviews open soon. For now your review stays in this browser and is not
+                published.
               </p>
 
               {submitted ? (
                 <p className="mt-8 text-center font-semibold text-success" role="status">
-                  Saved locally in this browser. Demo: not saved to a server.
+                  Saved in this browser only. Reviews open publicly soon.
                 </p>
               ) : (
                 <form onSubmit={handleSubmit} className="mt-6 space-y-5">
@@ -332,8 +352,8 @@ export function VenueDetailClient({
           <div className="mt-5 space-y-5">
             {reviews.length === 0 ? (
               <EmptyState
-                title="No reviews yet"
-                description="Be the first to leave anonymous workplace intel for this venue."
+                title="No reviews yet: be the first, it's anonymous"
+                description="Worked here? Share pay accuracy, tip handling, kitchen conditions and scheduling, with no name attached."
               />
             ) : (
               reviews.map((review) => <ReviewCard key={review.id} review={review} />)
@@ -346,7 +366,7 @@ export function VenueDetailClient({
             <h2 className="font-display text-2xl text-ink">Open roles here</h2>
             <div className="mt-5 space-y-4">
               {venueJobs.map((job) => (
-                <JobCard key={job.id} job={job} venue={venue} />
+                <JobCard key={job.id} job={job} />
               ))}
             </div>
           </section>

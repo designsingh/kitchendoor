@@ -33,13 +33,13 @@ export function Footer() {
         <div>
           <p className="text-sm font-semibold text-ink">About</p>
           <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-            Owner: Preet Singh. Local/staging MVP — sample data only. Ontario ESA job posting
-            platform compliance includes fraud reporting on every listing.
+            Preview. Job listings are real public postings from Job Bank (Government of Canada) and
+            employer careers sites, linked to the original. Every listing has a fraud report link.
           </p>
         </div>
       </div>
       <div className="border-t border-line py-4 text-center text-xs text-ink-muted">
-        © 2026 Kitchen Door. Sample data for demonstration.
+        © 2026 Kitchen Door. Preview: reviews open soon.
       </div>
     </footer>
   );

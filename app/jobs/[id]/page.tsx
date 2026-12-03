@@ -13,9 +13,9 @@ export default async function JobDetailPage({
 }) {
   const { id } = await params;
   const job = jobs.find((j) => j.id === id);
-  const venue = job ? venues.find((v) => v.id === job.venueId) : null;
+  const venue = job?.venueId ? venues.find((v) => v.id === job.venueId) ?? null : null;
 
-  if (!job || !venue) {
+  if (!job) {
     notFound();
   }
 

@@ -83,14 +83,14 @@ export default function FraudPolicyPage() {
           <section className="rounded-xl border border-line bg-surface-2 p-4 text-sm text-ink-muted">
             <p>
               <strong className="text-ink">About Kitchen Door.</strong> Built for Toronto &amp; GTA
-              hospitality workers. Owner: Preet Singh. Sample data only — local/staging MVP, not a
-              public production service.
+              hospitality workers. This is a preview: job listings are real public postings copied
+              from Job Bank (Government of Canada) and employer careers sites, each linked to its
+              original source.
             </p>
             <p className="mt-2">
-              Contact (demo):{' '}
-              <a href="mailto:fraud@kitchendoor.example" className="text-door">
-                fraud@kitchendoor.example
-              </a>
+              To report a suspicious listing now, use the report link on the listing: it opens the
+              original posting, where the source can act on it. A direct Kitchen Door contact will
+              be added before public launch.
             </p>
           </section>
         </article>

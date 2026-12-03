@@ -1,49 +1,54 @@
-export type JobRole = 
-  | 'dishwasher' 
-  | 'prep-cook' 
-  | 'line-cook' 
-  | 'sous-chef' 
-  | 'server' 
-  | 'bartender' 
-  | 'host' 
-  | 'barback';
+export type JobRole =
+  | 'dishwasher'
+  | 'prep-cook'
+  | 'line-cook'
+  | 'chef'
+  | 'server'
+  | 'bartender'
+  | 'host';
 
-export type ShiftType = 'days' | 'nights' | 'weekends' | 'flexible';
 export type EmploymentType = 'full-time' | 'part-time';
 
 export type Location = {
-  neighbourhood?: string;
   city: string;
+  neighbourhood?: string | null;
+  street?: string | null;
+  postalCode?: string | null;
+  region?: string;
 };
 
-export type PayInfo = {
-  hourlyWage?: { min: number; max: number };
-  salary?: { min: number; max: number };
-  tipsApply: boolean;
-  estimatedTips?: { min: number; max: number };
-  tipPoolPolicy?: string;
-  shiftMeal: boolean;
-  schedulingNotice?: string;
+/** Pay exactly as stated in the source posting. null = not disclosed. */
+export type StatedPay = {
+  min: number;
+  max: number;
+  unit: 'hour' | 'year' | 'week' | 'month' | 'day';
+  text: string;
 };
 
 export type Job = {
   id: string;
-  venueId: string;
+  venueId: string | null;
+  source: 'Job Bank' | 'Employer site';
+  sourceLabel: string;
+  sourceUrl: string;
   title: string;
   role: JobRole;
+  employer: string;
   location: Location;
-  employmentType: EmploymentType;
-  shifts: ShiftType[];
-  payInfo: PayInfo;
-  description: string;
-  requirements: string[];
+  employmentType: EmploymentType | null;
+  employmentTypeText: string | null;
+  pay: StatedPay | null;
+  workHours: string | null;
   postedDate: string;
-  hasFullPayDisclosure: boolean;
+  validThrough: string | null;
+  summary: string | null;
+  vacancies: number | null;
+  employerSite: string | null;
 };
 
 export type Review = {
   id: string;
-  venueId: string;
+  venueId: string | null;
   role: JobRole;
   employmentDuration: string;
   ratings: {
@@ -59,22 +64,28 @@ export type Review = {
   postedDate: string;
 };
 
+/** A real employer location that appears in at least one real posting. */
 export type Venue = {
   id: string;
   name: string;
-  type: string;
   location: Location;
-  overallRating: number;
-  reviewCount: number;
-  description?: string;
+  officialSite: string | null;
+  sources: string[];
+  jobCount: number;
+};
+
+export type SourceStatus = {
+  name: string;
+  url: string;
+  ok: boolean;
+  error: string;
+  count?: number;
 };
 
 export type JobFilters = {
   role?: JobRole;
   city?: string;
   neighbourhood?: string;
-  minPay?: number;
-  maxPay?: number;
   employmentType?: EmploymentType;
-  shift?: ShiftType;
+  payDisclosedOnly?: boolean;
 };

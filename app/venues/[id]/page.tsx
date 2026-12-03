@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { venues, reviews, jobs } from '@/lib/data';
+import { venues, jobs } from '@/lib/data';
 import { VenueDetailClient } from '@/components/VenueDetailClient';
 
 export function generateStaticParams() {
@@ -18,10 +18,7 @@ export default async function VenuePage({
     notFound();
   }
 
-  const seedReviews = reviews.filter((r) => r.venueId === id);
   const venueJobs = jobs.filter((j) => j.venueId === id);
 
-  return (
-    <VenueDetailClient venue={venue} seedReviews={seedReviews} venueJobs={venueJobs} />
-  );
+  return <VenueDetailClient venue={venue} venueJobs={venueJobs} />;
 }

@@ -1,22 +1,21 @@
 interface PayBadgeProps {
   pay: string;
-  tips?: string | null;
-  tipPool?: string;
+  note?: string | null;
   compact?: boolean;
 }
 
-export function PayBadge({ pay, tips, tipPool, compact }: PayBadgeProps) {
+export function PayBadge({ pay, note, compact }: PayBadgeProps) {
+  const disclosed = pay !== 'Pay not disclosed';
   return (
     <div className={compact ? 'space-y-1' : 'space-y-1.5'}>
-      <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-        <span className="font-mono text-base font-semibold tabular-nums text-ink">{pay}</span>
-        {tips && (
-          <span className="font-mono text-sm tabular-nums text-ink-soft">+ {tips}</span>
-        )}
-      </div>
-      {tipPool && (
-        <p className="font-mono text-xs leading-relaxed text-ink-muted">{tipPool}</p>
-      )}
+      <span
+        className={`font-mono text-base font-semibold tabular-nums ${
+          disclosed ? 'text-ink' : 'text-ink-muted'
+        }`}
+      >
+        {pay}
+      </span>
+      {note && <p className="font-mono text-xs leading-relaxed text-ink-muted">{note}</p>}
     </div>
   );
 }
