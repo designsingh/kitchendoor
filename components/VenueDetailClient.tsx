@@ -11,6 +11,7 @@ import { ReviewCard } from '@/components/ReviewCard';
 import { RatingBar } from '@/components/RatingBar';
 import { EmptyState } from '@/components/EmptyState';
 import { JobCard } from '@/components/JobCard';
+import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 
 function StarPicker({
   label,
@@ -147,12 +148,15 @@ export function VenueDetailClient({
   return (
     <SiteShell>
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <Link
-          href="/#venues"
-          className="inline-flex items-center text-sm font-medium text-ink-muted hover:text-door"
-        >
-          ← Back to venues
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/#venues"
+            className="inline-flex items-center text-sm font-medium text-ink-muted hover:text-door"
+          >
+            ← Back to venues
+          </Link>
+          <FeaturedHiringLink />
+        </div>
 
         <header className="mt-6 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
           <p className="text-sm font-medium text-door">Hiring now</p>

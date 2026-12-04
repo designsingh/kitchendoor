@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { useState } from 'react';
 
 const links = [
-  { href: '/', label: 'Jobs' },
+  { href: '/jobs/', label: 'Jobs' },
   { href: '/#venues', label: 'Venues' },
-  { href: '/employers', label: 'For employers' },
-  { href: '/fraud-policy', label: 'Fraud policy' },
+  { href: '/employers/', label: 'For employers' },
+  { href: '/fraud-policy/', label: 'Fraud policy' },
 ];
 
 export function Nav() {
@@ -50,7 +50,7 @@ export function Nav() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/employers"
+            href="/employers/"
             className="hidden sm:inline-flex items-center rounded-lg bg-door px-3.5 py-2 text-sm font-semibold text-white shadow-door hover:bg-door-hover transition-colors"
           >
             Post a job

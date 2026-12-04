@@ -1,32 +1,30 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Suspense, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { jobs as allJobs, venues, sources, formatUpdated, maxAgeDays } from '@/lib/data';
-import {
-  filterJobs,
-  getUniqueCities,
-  getUniqueNeighbourhoods,
-  roleLabels,
-} from '@/lib/filters';
+import { getUniqueCities, getUniqueNeighbourhoods, roleLabels } from '@/lib/filters';
 import { JobFilters, JobRole } from '@/lib/types';
 import { SiteShell } from '@/components/SiteShell';
-import { JobCard } from '@/components/JobCard';
 import { VenueCard } from '@/components/VenueCard';
-import { JobFiltersPanel } from '@/components/JobFilters';
-import { EmptyState } from '@/components/EmptyState';
+import { JobsBoard } from '@/components/JobsBoard';
+
+function JobsBoardFallback() {
+  return (
+    <div className="rounded-xl border border-line bg-surface p-8 text-sm text-ink-muted">
+      Loading openings…
+    </div>
+  );
+}
 
 export default function HomePage() {
-  const [filters, setFilters] = useState<JobFilters>({});
   const [heroRole, setHeroRole] = useState('');
   const [heroPlace, setHeroPlace] = useState('');
-  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [boardFilters, setBoardFilters] = useState<JobFilters>({});
+  const [boardKey, setBoardKey] = useState(0);
 
   const cities = useMemo(() => getUniqueCities(allJobs), []);
   const neighbourhoods = useMemo(() => getUniqueNeighbourhoods(allJobs), []);
-  const filteredJobs = useMemo(() => filterJobs(allJobs, filters), [filters]);
-
-  const [visible, setVisible] = useState(30);
 
   const hiringNow = useMemo(
     () =>
@@ -64,8 +62,8 @@ export default function HomePage() {
       if (cities.includes(heroPlace)) next.city = heroPlace;
       else next.neighbourhood = heroPlace;
     }
-    setFilters(next);
-    setVisible(30);
+    setBoardFilters(next);
+    setBoardKey((k) => k + 1);
     document.getElementById('jobs')?.scrollIntoView({ behavior: 'smooth' });
   }
 
@@ -166,7 +164,7 @@ export default function HomePage() {
               Real GTA employers with open postings. Reviews open soon.
             </p>
           </div>
-          <Link href="/employers" className="text-sm font-semibold text-door hover:text-door-hover">
+          <Link href="/employers/" className="text-sm font-semibold text-door hover:text-door-hover">
             Employers: post free →
           </Link>
         </div>
@@ -218,72 +216,19 @@ export default function HomePage() {
       {/* Jobs */}
       <section id="jobs" className="border-t border-line bg-surface-2/60">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 className="font-display text-3xl text-ink sm:text-4xl">Current openings</h2>
-              <p className="mt-2 text-ink-muted">
-                {filteredJobs.length}{' '}
-                {filteredJobs.length === 1 ? 'real posting' : 'real postings'} · Apply links go
-                to the original source · updated {formatUpdated()}
-              </p>
-            </div>
-            <button
-              type="button"
-              className="inline-flex h-11 items-center rounded-lg border border-line bg-surface px-4 text-sm font-semibold text-ink lg:hidden"
-              onClick={() => setFiltersOpen((v) => !v)}
-              aria-expanded={filtersOpen}
-            >
-              {filtersOpen ? 'Hide filters' : 'Show filters'}
-            </button>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-            <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block lg:sticky lg:top-24 lg:self-start`}>
-              <JobFiltersPanel
-                filters={filters}
-                onChange={(f) => {
-                  setFilters(f);
-                  setVisible(30);
-                }}
-                cities={cities}
-                neighbourhoods={neighbourhoods}
-                resultCount={filteredJobs.length}
-              />
-            </div>
-
-            <div className="space-y-4">
-              {filteredJobs.length === 0 ? (
-                <EmptyState
-                  title="No jobs match"
-                  description="Try clearing a filter or searching a different neighbourhood."
-                  action={
-                    <button
-                      type="button"
-                      onClick={() => setFilters({})}
-                      className="rounded-lg bg-door px-4 py-2.5 text-sm font-semibold text-white hover:bg-door-hover"
-                    >
-                      Clear filters
-                    </button>
-                  }
-                />
-              ) : (
-                <>
-                  {filteredJobs.slice(0, visible).map((job) => (
-                    <JobCard key={job.id} job={job} />
-                  ))}
-                  {visible < filteredJobs.length && (
-                    <button
-                      type="button"
-                      onClick={() => setVisible((n) => n + 30)}
-                      className="h-12 w-full rounded-xl border border-line bg-surface text-sm font-semibold text-ink hover:bg-surface-2"
-                    >
-                      Show more ({filteredJobs.length - visible} left)
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
+          <Suspense fallback={<JobsBoardFallback />}>
+            <JobsBoard
+              key={boardKey}
+              basePath="/"
+              initialFilters={boardFilters}
+              syncUrl={false}
+            />
+          </Suspense>
+          <p className="mt-6 text-center text-sm text-ink-muted">
+            <Link href="/jobs/" className="font-semibold text-door hover:text-door-hover">
+              Browse all jobs with shareable pages →
+            </Link>
+          </p>
         </div>
       </section>
     </SiteShell>

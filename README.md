@@ -43,9 +43,10 @@ Config: `basePath` + `assetPrefix` `/kitchendoor`, `trailingSlash: true`, `image
 
 ## Routes
 
-- `/` — Home: hero search, employers hiring now, pay transparency snapshot, jobs + filters (client-side)
-- `/jobs/[id]/` — Job detail, Apply link to the original source, JobPosting JSON-LD (no review markup), fraud report link
-- `/venues/[id]/` — Real employer location, its open postings, empty review state + anonymous form (kept in the browser until reviews open)
+- `/` — Home: hero search, employers hiring now, pay transparency snapshot, jobs + filters (20 per page)
+- `/jobs/` — Paginated job list (20 per page, `?page=` query, trailingSlash + basePath friendly)
+- `/jobs/[id]/` — Job detail, Apply link to the original source, JobPosting JSON-LD (no review markup), fraud report link, Featured CTA
+- `/venues/[id]/` — Real employer location, its open postings, empty review state + anonymous form (kept in the browser until reviews open), Featured CTA
 - `/employers/` — Free builder (localStorage) + $49/7-day Featured placeholder
 - `/fraud-policy/` — ESA fraud policy / about
 
