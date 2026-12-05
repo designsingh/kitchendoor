@@ -4,7 +4,7 @@ import metaJson from './generated/directory-meta.json';
 /** One DineSafe inspection (compact): d date, s status, i infractions [text, severity?][], o outcome on record. */
 export type DsInspection = { d: string; s: string; i?: [string, string?][]; o?: string };
 /** Directory record as written by scripts/build-directory.mjs. */
-export type DsRecord = { id: string; n: string; st: string; u?: string; p?: string; k: string; t: string; ts?: string; a?: 1; x: 0 | 1; i: DsInspection[] };
+export type DsRecord = { id: string; n: string; st: string; u?: string; p?: string; k: string; t: string; ts?: string; a?: 1; i: DsInspection[] };
 
 export const directoryStatic = staticJson as unknown as Record<string, DsRecord>;
 export const directoryMeta = metaJson as {
@@ -13,11 +13,12 @@ export const directoryMeta = metaJson as {
   source: { name: string; dataset: string; licence: string; licenceUrl: string; attribution: string } | null;
   total: number;
   withStaticPage: number;
-  indexableDynamic: number;
+  /** static venue pages (/venues/<id>/) with an approved review or an open job, i.e. indexable */
+  indexableVenues: number;
+  /** postal areas that list at least one indexable venue (only these area pages are indexable) */
+  indexableFsas: string[];
   byKind: Record<string, number>;
   fsaCounts: Record<string, number>;
-  placeSitemapChunks: number;
-  chunkSize: number;
 };
 
 export const inspectionsFor = (venueId: string): DsRecord | null => directoryStatic[venueId] ?? null;

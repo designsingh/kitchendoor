@@ -1,6 +1,7 @@
 import { generatedAt, jobs } from './data';
 import { roleLabels, formatPay, formatPlace } from './filters';
 import { MIN_ITEMS_TO_INDEX } from './site';
+import { indexableVenueIds } from './indexable.mjs';
 import reviewStatsJson from './generated/review-stats.json';
 import { Job, JobRole, Venue } from './types';
 
@@ -212,7 +213,9 @@ export const payPageFor = (role: JobRole): PayPageData => {
 /* ───────── venues ───────── */
 
 export const venueJobs = (v: Venue) => liveJobs.filter((j) => j.venueId === v.id);
-export const venueIndexable = (v: Venue) => venueJobs(v).length > 0 || (reviewStatFor(v.id)?.n ?? 0) > 0;
+/** Indexable only with an approved review or an open job (rule in lib/indexable.mjs, shared with the build script). */
+const indexableIds = indexableVenueIds(jobs, reviewStats, todayISO());
+export const venueIndexable = (v: Venue) => indexableIds.has(v.id);
 export const venueArea = (v: Venue) => formatPlace(v.location as Job['location']);
 
 export { formatPay };

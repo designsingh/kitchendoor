@@ -238,7 +238,7 @@ export function EmployersClient() {
                 </button>
                 <p className="text-xs text-ink-muted">
                   We use your contact details only to reply to this request. Asking costs nothing and
-                  doesn&apos;t commit you.
+                  doesn&apos;t commit you. Details and how to ask us to delete them: <Link href="/privacy/">privacy page</Link>.
                 </p>
               </div>
             </form>
@@ -344,7 +344,7 @@ export function EmployersClient() {
         </section>
 
         <p className="text-center text-sm">
-          <Link href="/house-rules/">House rules</Link> · <Link href="/fraud-policy/">Fraud policy</Link>
+          <Link href="/house-rules/">House rules</Link> · <Link href="/fraud-policy/">Fraud policy</Link> · <Link href="/privacy/">Privacy</Link>
         </p>
       </div>
     </SiteShell>

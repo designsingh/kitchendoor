@@ -1,16 +1,39 @@
 {
- "generatedAt": "2026-12-05T13:51:19-05:00",
+ "generatedAt": "2026-12-05T14:37:23-05:00",
  "latestInspection": "2026-12-04",
  "source": {
   "name": "City of Toronto DineSafe (Toronto Public Health)",
   "dataset": "https://open.toronto.ca/dataset/dinesafe/",
   "licence": "Open Government Licence - Toronto",
   "licenceUrl": "https://www.toronto.ca/city-government/data-research-maps/open-data/open-data-licence/",
-  "attribution": "Contains information licensed under the Open Government Licence - Toronto."
+  "attribution": "Contains information licensed under the Open Government Licence - Toronto.",
+  "lastRefreshed": "2026-12-05 08:19:05.322831",
+  "licenceId": "open-government-licence-toronto"
  },
  "total": 14290,
  "withStaticPage": 19,
- "indexableDynamic": 10468,
+ "indexableVenues": 106,
+ "indexableFsas": [
+  "M1L",
+  "M1T",
+  "M2H",
+  "M3C",
+  "M3H",
+  "M3J",
+  "M4J",
+  "M4K",
+  "M4L",
+  "M4V",
+  "M5B",
+  "M5H",
+  "M5R",
+  "M5V",
+  "M6G",
+  "M6M",
+  "M8V",
+  "M8Z",
+  "M9W"
+ ],
  "byKind": {
   "bar": 388,
   "other": 2763,
@@ -127,7 +150,5 @@
   "M9R": 23,
   "M9V": 186,
   "M9W": 328
- },
- "placeSitemapChunks": 3,
- "chunkSize": 5000
+ }
 }

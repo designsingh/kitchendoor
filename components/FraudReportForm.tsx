@@ -61,7 +61,7 @@ export function FraudReportForm() {
       <button type="submit" disabled={state === 'sending'} className="tap border-2 border-ink bg-door px-5 font-bold text-white hover:bg-door-hover">
         {state === 'sending' ? 'Sending…' : 'Send report'}
       </button>
-      <p className="text-xs text-ink-muted">Don&apos;t include SIN, banking details or other sensitive documents here.</p>
+      <p className="text-xs text-ink-muted">Don&apos;t include SIN, banking details or other sensitive documents here. What we keep: <a href="/privacy/">privacy page</a>.</p>
     </form>
   );
 }

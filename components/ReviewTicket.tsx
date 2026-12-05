@@ -483,6 +483,9 @@ export function ReviewTicket({
             goes up, never edit the words, and take a review down if it breaks the{' '}
             <Link href="/house-rules/">house rules</Link>.
           </p>
+          <p className="mt-2 text-xs text-ink-muted">
+            No account, no name, no email. What we do keep (and what we don&apos;t) is on the <Link href="/privacy/">privacy page</Link>.
+          </p>
         </div>
       </div>
       <div className="ticket-tear" aria-hidden />

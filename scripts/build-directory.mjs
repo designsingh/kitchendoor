@@ -3,16 +3,19 @@
 //   public/data/ds/s/<xx>.json         256 shards with full records, read by /place/<id> + review API [gitignored]
 //   public/data/ds/a/<fsa>.json        venue lists per postal area, read by /places/<fsa>             [gitignored]
 //   lib/generated/directory-static.json  inspections for venues that get a static page (jobs/reviews)  [committed, small]
-//   lib/generated/directory-meta.json    counts + source/licence + sitemap chunking                    [committed, small]
-//   data/dinesafe/indexable.json         ids of dynamic pages that may be indexed                      [gitignored]
+//   lib/generated/directory-meta.json    counts + source/licence + which postal areas are indexable                    [committed, small]
 // Without directory.json (fresh clone, ingest failed on the very first run) it writes empty outputs and the site
 // still builds: the directory just isn't there.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { shardOf } from '../lib/dshash.mjs';
+import { indexableVenueIds } from '../lib/indexable.mjs';
 
 const RAW = 'data/dinesafe/directory.json';
 const jobs = JSON.parse(readFileSync('lib/generated/jobs.json', 'utf8'));
 const reviewed = existsSync('lib/generated/reviewed-venues.json') ? JSON.parse(readFileSync('lib/generated/reviewed-venues.json', 'utf8')) : [];
+const reviewStats = existsSync('lib/generated/review-stats.json') ? JSON.parse(readFileSync('lib/generated/review-stats.json', 'utf8')) : {};
+// THE indexing rule (lib/indexable.mjs): an approved review or an open job. Nothing else is indexed or in the sitemap.
+const indexableIds = indexableVenueIds(jobs.jobs, reviewStats);
 const staticVenues = [...jobs.venues, ...reviewed.filter((r) => !jobs.venues.some((v) => v.id === r.id))];
 
 const raw = existsSync(RAW) ? JSON.parse(readFileSync(RAW, 'utf8')) : null;
@@ -74,8 +77,6 @@ const isStatic = (d) => staticIds.has(d.id);
 /* ───────── outputs ───────── */
 const KIND_CODE = ['restaurant', 'takeout', 'cafe', 'bakery', 'bar', 'banquet', 'caterer', 'foodcourt', 'club', 'icecream', 'truck', 'boat', 'other'];
 const kc = (k) => KIND_CODE.indexOf(k);
-// directory pages are indexable only with a known hospitality type and at least 2 inspections on record
-const indexable = (v) => v.kind !== 'other' && v.insp.length >= 2;
 
 const DS = 'public/data/ds';
 rmSync(DS, { recursive: true, force: true });
@@ -86,20 +87,22 @@ const compactInsp = (i) => ({ d: i.d, s: i.s, ...(i.inf.length ? { i: i.inf.map(
 const record = (v) => ({
   id: v.id, n: v.name, st: v.street, ...(v.unit ? { u: v.unit } : {}), ...(v.postal ? { p: v.postal } : {}),
   k: v.kind, t: v.type, ...(v.typeSource ? { ts: v.typeSource } : {}),
-  ...(isStatic(v) ? { a: 1 } : {}), x: indexable(v) ? 1 : 0,
+  ...(isStatic(v) ? { a: 1 } : {}),
   i: v.insp.map(compactInsp),
 });
 
 const shards = {};
 const areas = {};
 const idx = [];
-const indexableIds = [];
+const indexableFsas = new Set();
 for (const v of dsVenues) {
   (shards[shardOf(v.id)] ??= {})[v.id] = record(v);
   const f = fsaOf(v.postal);
   idx.push([v.id, v.name, v.street, f, kc(v.kind)]);
-  if (f) (areas[f] ??= []).push([v.id, v.name, v.street, kc(v.kind), isStatic(v) ? 1 : 0]);
-  if (!isStatic(v) && indexable(v)) indexableIds.push(v.id);
+  // 0 = dynamic /place/ page (never indexed), 1 = static /venues/ page, 2 = static page that is indexable (approved review or open job)
+  const flag = isStatic(v) ? (indexableIds.has(v.id) ? 2 : 1) : 0;
+  if (f) (areas[f] ??= []).push([v.id, v.name, v.street, kc(v.kind), flag]);
+  if (f && flag === 2) indexableFsas.add(f);
 }
 for (const [k, o] of Object.entries(shards)) writeFileSync(`${DS}/s/${k}.json`, JSON.stringify(o));
 for (const [f, list] of Object.entries(areas)) writeFileSync(`${DS}/a/${f}.json`, JSON.stringify(list.sort((a, b) => a[1].localeCompare(b[1]))));
@@ -112,24 +115,19 @@ for (const v of dsVenues) if (isStatic(v)) stat[v.id] = record(v);
 mkdirSync('lib/generated', { recursive: true });
 writeFileSync('lib/generated/directory-static.json', JSON.stringify(stat, null, 1) + '\n');
 
-mkdirSync('data/dinesafe', { recursive: true });
-writeFileSync('data/dinesafe/indexable.json', JSON.stringify(indexableIds));
-
 const byKind = {};
 for (const v of dsVenues) byKind[v.kind] = (byKind[v.kind] ?? 0) + 1;
-const CHUNK = 5000;
 const meta = {
   generatedAt: raw?.generatedAt ?? null,
   latestInspection: raw?.latestInspection ?? null,
   source: raw?.source ?? null,
   total: dsVenues.length,
   withStaticPage: Object.keys(stat).length,
-  indexableDynamic: indexableIds.length,
+  indexableVenues: [...staticVenues].filter((v) => indexableIds.has(v.id)).length,
+  indexableFsas: [...indexableFsas].sort(),
   byKind,
   fsaCounts: Object.fromEntries(Object.entries(areas).map(([f, l]) => [f, l.length]).sort()),
-  placeSitemapChunks: Math.ceil(indexableIds.length / CHUNK),
-  chunkSize: CHUNK,
 };
 writeFileSync('lib/generated/directory-meta.json', JSON.stringify(meta, null, 1) + '\n');
-console.log(`directory: ${dsVenues.length} venues (${Object.keys(shards).length} shards, ${Object.keys(areas).length} postal areas); ${matches.length} job/review venues matched to DineSafe; ${Object.keys(stat).length} static pages carry inspections; ${indexableIds.length} dynamic pages indexable`);
+console.log(`directory: ${dsVenues.length} venues (${Object.keys(shards).length} shards, ${Object.keys(areas).length} postal areas); ${matches.length} job/review venues matched to DineSafe; ${Object.keys(stat).length} static pages carry inspections; ${indexableIds.size} venue pages indexable (approved review or open job), ${indexableFsas.size} postal areas indexable`);
 for (const m of matches) console.log(`  match: ${m.jobVenue}  <->  ${m.ds}  (${m.sim})`);

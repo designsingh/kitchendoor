@@ -78,6 +78,9 @@ export function ReportForm({ takedownEmail }: { takedownEmail: string }) {
       <button type="submit" disabled={state === 'sending'} className="tap border-2 border-ink bg-door px-5 font-bold text-white hover:bg-door-hover">
         {state === 'sending' ? 'Sending…' : 'Send report'}
       </button>
+      <p className="text-xs text-ink-muted">
+        What we keep from this form, and how to have it deleted: <a href="/privacy/">privacy page</a>.
+      </p>
       {emailLine}
     </form>
   );

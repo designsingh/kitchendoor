@@ -19,13 +19,15 @@ export const MIN_ITEMS_TO_INDEX = 3;
 
 export const abs = (path: string) => `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 
-/** Robots meta for a page. Private pages are always noindex; thin pages pass indexable=false. */
+/** Robots meta for a page. Before launch: noindex,nofollow. After launch, thin pages (indexable=false) are noindex,follow
+ *  so crawlers still pass through their links. Private pages (admin) set their own robots. */
 export function robotsFor(indexable = true): Metadata['robots'] {
-  const on = LAUNCHED && indexable;
+  const index = LAUNCHED && indexable;
+  const follow = LAUNCHED;
   return {
-    index: on,
-    follow: on,
-    googleBot: { index: on, follow: on, ...(on ? { 'max-image-preview': 'large' as const } : {}) },
+    index,
+    follow,
+    googleBot: { index, follow, ...(index ? { 'max-image-preview': 'large' as const } : {}) },
   };
 }
 

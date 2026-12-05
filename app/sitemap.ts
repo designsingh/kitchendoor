@@ -1,5 +1,4 @@
 import type { MetadataRoute } from 'next';
-import { existsSync, readFileSync } from 'fs';
 import { venues } from '@/lib/data';
 import { abs } from '@/lib/site';
 import { dataDate, isExpired, landings, payPageFor, payRoles, venueIndexable } from '@/lib/seo';
@@ -9,31 +8,24 @@ import { directoryMeta } from '@/lib/directory';
 export const dynamic = 'force-static';
 
 /**
- * Sitemap index: /sitemap.xml (written by scripts/write-sitemaps.mjs after the build) lists
- *   /sitemap/0.xml        site pages, landing pages, static venue pages, job postings, postal-area pages
- *   /sitemap/1..N.xml     directory venue pages (/place/<id>/), 5,000 URLs each
- * Only pages we are willing to have indexed: expired postings and thin pages are left out. Directory venues are listed only
- * when they have a known hospitality type and at least 2 inspections on record (scripts/build-directory.mjs decides).
- * Built at deploy time, so it always matches the data that deploy was built from.
+ * Sitemap index: /sitemap.xml (written by scripts/write-sitemaps.mjs after the build) lists /sitemap/0.xml:
+ * site pages, landing pages, venue pages, job postings and postal-area pages.
+ * Only pages we are willing to have indexed. A venue page (/venues/<id>/) is listed only when it has an approved review or an
+ * open job (lib/indexable.mjs); every other directory venue is noindex,follow and left out entirely (no noindex URLs in the sitemap).
+ * Postal-area pages are listed only when they link to at least one such venue. Expired postings and thin pages are left out too.
+ * Built at deploy time, so it is recomputed on every daily build from the freshly synced reviews and jobs.
  */
 export async function generateSitemaps() {
-  return [{ id: 0 }, ...Array.from({ length: directoryMeta.placeSitemapChunks }, (_, i) => ({ id: i + 1 }))];
+  return [{ id: 0 }];
 }
 
-export default async function sitemap(props: { id: Promise<string> }): Promise<MetadataRoute.Sitemap> {
-  const id = Number(await props.id);
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = dataDate;
-  if (id > 0) {
-    const ids: string[] = existsSync('data/dinesafe/indexable.json') ? JSON.parse(readFileSync('data/dinesafe/indexable.json', 'utf8')) : [];
-    const size = directoryMeta.chunkSize;
-    const lm = directoryMeta.latestInspection ?? lastModified;
-    return ids.slice((id - 1) * size, id * size).map((v) => ({ url: abs(`/place/${v}/`), lastModified: lm }));
-  }
-  const fixed = ['/', '/jobs/', '/pay/', '/employers/', '/house-rules/', '/fraud-policy/'];
+  const fixed = ['/', '/jobs/', '/pay/', '/employers/', '/house-rules/', '/fraud-policy/', '/privacy/', '/takedown/'];
   return [
     ...fixed.map((p) => ({ url: abs(p), lastModified })),
     ...(directoryMeta.total > 0
-      ? [{ url: abs('/places/'), lastModified }, ...Object.keys(directoryMeta.fsaCounts).map((f) => ({ url: abs(`/places/${f}/`), lastModified }))]
+      ? [{ url: abs('/places/'), lastModified }, ...directoryMeta.indexableFsas.map((f) => ({ url: abs(`/places/${f}/`), lastModified }))]
       : []),
     ...landings.filter((l) => l.indexable).map((l) => ({ url: abs(`/jobs/${l.slug}/`), lastModified })),
     ...payRoles.filter((r) => payPageFor(r).indexable).map((r) => ({ url: abs(`/pay/${r}/`), lastModified })),

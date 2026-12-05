@@ -98,10 +98,13 @@ for (const file of pages) {
 }
 
 // sitemap + indexing consistency
-const sm = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
+// /sitemap.xml is a sitemap INDEX (scripts/write-sitemaps.mjs); expand it into the child sitemaps' page URLs.
+const smIndex = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
+const sm = [...smIndex.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => readFileSync(join(OUT, m[1].replace(SITE, '').replace(/\/$/, '')), 'utf8')).join('\n');
 const smUrls = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 const launched = !/Disallow: \/\s*$/m.test(readFileSync(join(OUT, 'robots.txt'), 'utf8'));
 for (const u of smUrls) {
+  if (/\/places\/[A-Z]\d[A-Z]\/$/.test(u)) continue; // postal-area pages are rendered by a Pages Function (functions/places/[fsa].ts), not built
   const f = join(OUT, u.replace(SITE, ''), 'index.html');
   if (!existsSync(f)) { err(u, 'in sitemap but no page built'); continue; }
   const html = readFileSync(f, 'utf8');
@@ -110,6 +113,17 @@ for (const u of smUrls) {
   if (/\/jobs\/(?:jb|wk|gh|bz)-/.test(u) && !withJobPosting.has(u)) err(u, 'expired/no-JobPosting job in sitemap');
 }
 if (new Set(smUrls).size !== smUrls.length) err('sitemap', 'duplicate urls');
+// directory indexing rule: every built venue page is either in the sitemap and indexable, or out of it and noindex,follow
+if (launched) {
+  const inSm = new Set(smUrls);
+  for (const p of pages.filter((f) => /\/venues\/[^/]+\/index\.html$/.test(f))) {
+    const u = urlOf(p);
+    const html = readFileSync(p, 'utf8');
+    const noindex = /noindex/.test(metaRobots(html));
+    if (!inSm.has(u) && !noindex) err(u, 'venue page is out of the sitemap but not noindex');
+    if (noindex && !/follow/.test(metaRobots(html))) err(u, 'noindex venue page should be noindex,follow');
+  }
+}
 if (!/<lastmod>/.test(sm)) err('sitemap', 'no lastmod');
 
 const byType = (re) => smUrls.filter((u) => re.test(u)).length;

@@ -17,7 +17,8 @@ export const onRequestGet: PagesFunction<Env, 'fsa'> = async ({ request, env, pa
     title: `Restaurants, cafés & bars in ${fsa}, Toronto: reviews and inspections`,
     description: `${list.length} restaurants, cafés, bars and bakeries in Toronto postal area ${fsa}. Staff tickets, pay and City of Toronto DineSafe inspections for each.`,
     path,
-    robots: 'index,follow',
+    // indexable only when this area lists at least one venue with an approved review or an open job (flag 2, see build-directory.mjs)
+    robots: list.some((e) => e[4] === 2) ? 'index,follow' : 'noindex,follow',
     ld: [breadcrumb([['Home', '/'], ['Places', '/places/'], [fsa, path]])],
     body: areaBody(fsa, list),
   });

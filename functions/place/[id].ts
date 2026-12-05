@@ -18,7 +18,9 @@ export const onRequestGet: PagesFunction<Env, 'id'> = async ({ request, env, par
     title: placeTitle(r),
     description: placeDescription(r),
     path,
-    robots: r.x ? 'index,follow' : 'noindex,follow',
+    // A directory page that reaches this point has no approved review and no open job (venues that do are static and redirect
+    // above), so it is never indexed. See lib/indexable.mjs.
+    robots: 'noindex,follow',
     ld: [placeLd(r), breadcrumb([['Home', '/'], [r.p ? `${r.p.slice(0, 3)} places` : 'Places', r.p ? `/places/${r.p.slice(0, 3)}/` : '/places/'], [r.n, path]])],
     body: placeBody(r),
     script: clientScript(r.id),
