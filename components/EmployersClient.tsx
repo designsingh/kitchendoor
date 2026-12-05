@@ -147,7 +147,7 @@ export function EmployersClient() {
             CAD payment link or invoice. <strong>Nothing is charged on this site.</strong>
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-            <li>We can only feature a job that is already on 86list. Listings come from public postings (Job Bank), and we never make up or write a posting for you.</li>
+            <li>We can only feature a job that is already on 86list. Listings come from public postings (Job Bank and employer careers pages), and we never make up or write a posting for you.</li>
             <li>Featuring changes where your job sits, not what it says: the pay, the apply link and the source stay as posted, and it is not endorsed or verified by us.</li>
             <li>The Featured spot starts once we&apos;ve confirmed payment and set it up (a person does this), and ends by itself after 7 days.</li>
             <li>It does not affect reviews of your place in any way.</li>

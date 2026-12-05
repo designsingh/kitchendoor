@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/site';
 export const metadata: Metadata = pageMeta({
   title: 'Restaurant, kitchen & bar jobs in Toronto & the GTA',
   description:
-    'Real hospitality job postings across Toronto and the GTA, pulled from Job Bank with the pay as stated. Cook, chef, server, bartender, dishwasher and more.',
+    'Real hospitality job postings across Toronto and the GTA, pulled from Job Bank and employer careers pages with the pay as stated. Cook, chef, server, bartender, dishwasher and more.',
   path: '/jobs/',
 });
 

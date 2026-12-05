@@ -67,4 +67,5 @@ export const roleLabels: Record<JobRole, string> = {
   server: 'Server',
   bartender: 'Bartender',
   host: 'Host',
+  barista: 'Barista',
 };

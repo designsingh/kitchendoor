@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMeta } from '@/lib/site';
+import { FraudReportForm } from '@/components/FraudReportForm';
 import { SiteShell } from '@/components/SiteShell';
 
 export const metadata: Metadata = pageMeta({
@@ -35,23 +36,19 @@ export default function FraudPolicyPage() {
           <section>
             <h2 className="font-display text-2xl text-ink">How to report</h2>
             <ol className="mt-3 list-decimal space-y-2 pl-5 text-ink-soft">
-              <li>Open the job detail page and use “Report this posting”.</li>
-              <li>Describe why the listing looks fraudulent or non-compliant.</li>
-              <li>Include any evidence (messages, screenshots) if you have it.</li>
+              <li>Use the form below, or open the job page and use &ldquo;Report it at the source&rdquo; (that reaches Job Bank or the original site, which is the only place that can remove the posting there).</li>
+              <li>Say why the listing looks fraudulent or non-compliant.</li>
+              <li>Don&apos;t send SIN, banking details or ID. Keep any messages or screenshots in case a regulator asks.</li>
             </ol>
-            <p className="mt-4 rounded-xl bg-door-soft/60 p-4 text-sm text-ink-soft">
-              Demo: reports are not saved to a server. Production would route them to moderation
-              and, when needed, the Ministry of Labour.
-            </p>
+            <FraudReportForm />
           </section>
 
           <section>
             <h2 className="font-display text-2xl text-ink">Our response</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-ink-soft">
-              <li>Investigate reports within 48 hours</li>
-              <li>Remove confirmed fraudulent postings immediately</li>
-              <li>Suspend repeat offenders from the platform</li>
-              <li>Escalate serious cases to the Ministry of Labour</li>
+              <li>A person reads every report we receive.</li>
+              <li>We take down a posting from 86list when we can confirm it is fraudulent, and tell the original source.</li>
+              <li>Serious cases should also go to the Ministry of Labour (details below); we can&apos;t investigate employers ourselves.</li>
             </ul>
           </section>
 
@@ -91,14 +88,13 @@ export default function FraudPolicyPage() {
           <section className="rounded-xl border border-line bg-surface-2 p-4 text-sm text-ink-muted">
             <p>
               <strong className="text-ink">About 86list.</strong> Built for Toronto &amp; GTA
-              hospitality workers. This is a preview: job listings are real public postings copied
+              hospitality workers. Job listings are real public postings copied
               from Job Bank (Government of Canada) and employer careers sites, each linked to its
               original source.
             </p>
             <p className="mt-2">
-              To report a suspicious listing now, use the report link on the listing: it opens the
-              original posting, where the source can act on it. A direct 86list contact will
-              be added before public launch.
+              Reports sent through the form above go to our moderation queue. We don&apos;t have a public
+              email inbox for this yet.
             </p>
           </section>
         </article>

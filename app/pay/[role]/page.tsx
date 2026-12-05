@@ -65,7 +65,7 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
         <h2 className="mt-8 font-display text-2xl">What employers are posting</h2>
         <p className="mt-2">{postedWageSentence(r)}</p>
         <p className="mt-2 text-sm text-ink-muted">
-          Posted wages are what employers wrote in their job ads (Government of Canada Job Bank), not what people actually
+          Posted wages are what employers wrote in their job ads (Job Bank and employer careers pages), not what people actually
           take home, and they don&apos;t include tips. Ontario&apos;s general minimum wage is $17.95/hr.
         </p>
         {r === 'line-cook' && (

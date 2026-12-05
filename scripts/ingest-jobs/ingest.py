@@ -10,8 +10,18 @@ Sources
     Job Bank waits >= 5 s. Only postings the employer published directly on
     Job Bank ("Posted on Job Bank") are kept; postings Job Bank mirrors from
     third-party boards (Indeed, Talent.com, ZipRecruiter, ...) are skipped.
-  * Workable public job-widget API (apply.workable.com; robots.txt allows all)
-    for hospitality employers that use Workable (e.g. JOEY Restaurants).
+  * Employer careers boards on public ATS APIs whose robots.txt and published
+    terms allow reading them (see ATS_SOURCES below):
+      - Workable public job-widget API (apply.workable.com): JOEY, LOCAL
+      - Greenhouse Job Board API (boards-api.greenhouse.io; documented as public
+        and unauthenticated, built for careers pages): Soho House
+      - Breezy HR public JSON feed + JobPosting markup the employer publishes
+        for Google Jobs: The Monocle Cafe
+    NOT used because robots.txt disallows generic crawlers or terms are unclear:
+    SmartRecruiters (Oliver & Bonacini, Eataly, Hotel X), Workday (MLSE), UltiPro,
+    iCIMS. No Indeed / LinkedIn / Glassdoor.
+  Every source fails soft: if one is down the others still publish, and that
+  source's last good postings are carried over for up to 3 days.
 
 Nothing is invented: pay is only shown when the posting states it, otherwise
 "Pay not disclosed". Postings older than MAX_AGE_DAYS or past their expiry
@@ -44,7 +54,9 @@ LIST_CACHE = os.path.join(STATE_DIR, "jobbank-list.json")
 
 UA = "86listIngest/0.1 (+https://86list.ca/; job-board preview)"
 TZ = ZoneInfo("America/Toronto")
-MAX_AGE_DAYS = 30
+MAX_AGE_DAYS = 30            # Job Bank postings
+ATS_MAX_AGE_DAYS = 180       # employer boards only list open postings; cap very old ones
+CARRY_OVER_DAYS = 3
 JOBBANK_DELAY = 5.2  # robots.txt Crawl-delay: 5
 TORONTO_CITY_ID = "22437"  # Job Bank community id for Toronto (ON)
 RADIUS_KM = "50"
@@ -62,6 +74,15 @@ JOBBANK_NOCS = {
 WORKABLE_ACCOUNTS = {
     # account slug: (display employer, official site)
     "joey-restaurants-1": ("JOEY Restaurants", "https://joeyrestaurants.com/"),
+    "local-490": ("LOCAL Public Eatery", "https://localpubliceatery.com/"),
+}
+GREENHOUSE_BOARDS = {
+    # board token: (display employer, official site)
+    "sohohouseco": ("Soho House", "https://www.sohohouse.com/"),
+}
+BREEZY_COMPANIES = {
+    # subdomain: (display employer, official site)
+    "monocle": ("The Monocle Café", "https://monocle.com/"),
 }
 
 GTA_CITIES = {
@@ -131,14 +152,16 @@ def today() -> dt.date:
 
 ROLE_RULES = [
     ("dishwasher", r"dish ?washer|kitchen porter|kitchen helper|kitchen aide|steward|pot washer|utility (worker|person)"),
+    ("server", r"server\s*/\s*bartender|bartender\s*/\s*server|server\s*&\s*bartender"),
     ("bartender", r"bartender|barback|bar back|mixologist"),
     ("host", r"\bhost|hostess|ma[iî]tre d"),
     ("server", r"\bserver|waiter|waitress|sommelier|busser|bus person|food runner|captain"),
+    ("barista", r"\bbarista"),
     ("chef", r"\bchef|sous|chef de partie|de cuisine"),
     ("prep-cook", r"prep(aration)? cook|assistant cook|cook helper|cook's helper|cook assistant|commis"),
     ("line-cook", r"\bcook\b|line cook|grill|pizzaiolo|pizza maker|tandoor|sushi"),
 ]
-EXCLUDE_TITLE = r"manager|supervisor|director|barista|cashier|counter attendant|dietary|concession|delivery|driver|baker|butcher|cleaner|janitor|housekeep|general application|food service worker - hospital"
+EXCLUDE_TITLE = r"manager|supervisor|director|cashier|counter attendant|dietary|concession|delivery|driver|baker|butcher|cleaner|janitor|housekeep|general application|food service worker - hospital"
 
 
 def classify(title: str) -> str | None:
@@ -374,68 +397,201 @@ def jobbank_to_job(it: dict, d: dict, role: str) -> dict | None:
     }
 
 
-# ---------------------------------------------------------------- Workable
+# ---------------------------------------------------------------- employer ATS boards
+# Each ingest_* function returns a list of jobs and RAISES if the board cannot be read;
+# main() turns a raise into a status block so the other sources still publish.
 
 WAGE_RE = re.compile(r"\$\s?(\d{2,3}(?:\.\d{1,2})?)\s*(?:-|–|to)\s*\$?\s?(\d{2,3}(?:\.\d{1,2})?)\s*/?\s*(?:per\s*)?(hour|hr)", re.I)
+WAGE1_RE = re.compile(r"\$\s?(\d{2}(?:\.\d{1,2})?)\s*/?\s*(?:per\s*)?(?:hour|hr)\b", re.I)
 
 
-def ingest_workable() -> tuple[list[dict], dict]:
+def parse_pay(desc: str) -> dict | None:
+    """Pay only when the posting states an hourly figure; never estimated."""
+    m = WAGE_RE.search(desc)
+    if m:
+        pay = {"min": float(m.group(1)), "max": float(m.group(2)), "unit": "hour", "text": m.group(0)}
+    else:
+        m = WAGE1_RE.search(desc)
+        if not m:
+            return None
+        pay = {"min": float(m.group(1)), "max": float(m.group(1)), "unit": "hour", "text": m.group(0)}
+    low = desc.lower()
+    if "inclusive of the anticipated restaurant tip" in low or "plus total estimated tips" in low:
+        pay["text"] += " (employer says this includes anticipated tips)"
+    elif re.search(r"\+\s*tips|plus tips", low):
+        pay["text"] += " + tips"
+    return pay
+
+
+def ats_job(*, jid, feed, label, url, title, role, employer, city, street=None, postal=None,
+            etype=None, pay=None, posted, summary, site) -> dict:
+    ct, hood = norm_location(city)
+    return {
+        "id": jid, "feed": feed, "source": "Employer site", "sourceLabel": label, "sourceUrl": url,
+        "title": title, "role": role, "employer": employer,
+        "location": {"city": ct, "neighbourhood": hood, "street": street, "postalCode": postal, "region": "ON"},
+        "employmentType": emp_type(etype or ""), "employmentTypeText": etype or None,
+        "pay": pay, "workHours": None, "postedDate": posted.isoformat(), "validThrough": None,
+        "summary": (summary or "")[:600] or None, "vacancies": None, "employerSite": site,
+    }
+
+
+def fresh(posted: dt.date) -> bool:
+    return 0 <= (today() - posted).days <= ATS_MAX_AGE_DAYS
+
+
+def split_venue(title: str, employer: str) -> tuple[str, str]:
+    """'Server - JOEY Don Mills' -> ('Server', 'JOEY Don Mills') when the suffix names the venue."""
+    if " - " in title:
+        head, _, tail = title.rpartition(" - ")
+        if employer.split()[0].lower() in tail.lower():
+            return head.strip(), tail.strip()
+    return title.strip(), employer
+
+
+def ingest_workable(acct: str) -> list[dict]:
+    employer, site = WORKABLE_ACCOUNTS[acct]
+    data = json.loads(fetch(f"https://apply.workable.com/api/v1/widget/accounts/{acct}?details=true"))
     out = []
-    status = {"name": "Employer careers sites via Workable (JOEY Restaurants)", "url": "https://apply.workable.com/", "ok": True, "error": ""}
-    for acct, (employer, site) in WORKABLE_ACCOUNTS.items():
-        try:
-            data = json.loads(fetch(f"https://apply.workable.com/api/v1/widget/accounts/{acct}?details=true"))
-        except Exception as e:  # noqa: BLE001
-            status.update(ok=False, error=f"{acct}: {e}")
+    for j in data.get("jobs", []):
+        if (j.get("state") or "") not in ("Ontario", "ON") or (j.get("city") or "").lower() not in GTA_CITIES:
             continue
-        for j in data.get("jobs", []):
-            if (j.get("state") or "") not in ("Ontario", "ON"):
-                continue
-            if (j.get("city") or "").lower() not in GTA_CITIES:
-                continue
-            role = classify(j["title"])
-            if not role:
-                continue
-            posted = dt.date.fromisoformat(j.get("published_on") or j.get("created_at"))
-            if (today() - posted).days > MAX_AGE_DAYS:
-                continue
-            desc = clean(j.get("description"))
-            m = WAGE_RE.search(desc)
-            pay = None
-            if m:
-                pay = {"min": float(m.group(1)), "max": float(m.group(2)), "unit": "hour", "text": m.group(0)}
-                if "inclusive of the anticipated restaurant tip" in desc.lower():
-                    pay["text"] += " (employer says this includes anticipated tips)"
-            loc_name = j["title"].split(" - ")[-1].strip() if " - " in j["title"] else None
-            city, hood = norm_location(j.get("city") or "")
-            out.append({
-                "id": f"wk-{j['shortcode']}",
-                "source": "Employer site",
-                "sourceLabel": f"{employer} careers site (Workable)",
-                "sourceUrl": j.get("url") or j.get("shortlink"),
-                "title": j["title"],
-                "role": role,
-                "employer": loc_name if loc_name and employer.split()[0].lower() in loc_name.lower() else employer,
-                "location": {"city": city, "neighbourhood": hood, "street": None, "postalCode": None, "region": "ON"},
-                "employmentType": emp_type(j.get("employment_type") or ""),
-                "employmentTypeText": j.get("employment_type") or None,
-                "pay": pay,
-                "workHours": None,
-                "postedDate": posted.isoformat(),
-                "validThrough": None,
-                "summary": desc[:600] or None,
-                "vacancies": None,
-                "employerSite": site,
-            })
-    status["count"] = len(out)
-    return out, status
+        role = classify(j["title"])
+        if not role:
+            continue
+        try:
+            posted = dt.date.fromisoformat((j.get("published_on") or j.get("created_at"))[:10])
+        except (TypeError, ValueError):
+            continue
+        if not fresh(posted):
+            continue
+        desc = clean(j.get("description"))
+        head, venue = split_venue(j["title"], employer)
+        out.append(ats_job(
+            jid=f"wk-{j['shortcode']}", feed=f"workable:{acct}", label=f"{employer} careers site (Workable)",
+            url=j.get("url") or j.get("shortlink"), title=head, role=role, employer=venue, city=j.get("city"),
+            etype=j.get("employment_type"), pay=parse_pay(desc), posted=posted, summary=desc, site=site))
+    return out
+
+
+def ingest_greenhouse(board: str) -> list[dict]:
+    employer, site = GREENHOUSE_BOARDS[board]
+    data = json.loads(fetch(f"https://boards-api.greenhouse.io/v1/boards/{board}/jobs?content=true"))
+    out = []
+    for j in data.get("jobs", []):
+        locname = (j.get("location") or {}).get("name") or ""
+        m = re.search(r",\s*([A-Za-z .'-]+),\s*(?:ON|Ontario)\b", locname)
+        city = (m.group(1).strip() if m else ("Toronto" if "toronto" in locname.lower() else ""))
+        if city.lower() not in GTA_CITIES:
+            continue
+        role = classify(j["title"])
+        if not role:
+            continue
+        try:
+            posted = dt.date.fromisoformat((j.get("first_published") or j.get("updated_at"))[:10])
+        except (TypeError, ValueError):
+            continue
+        if not fresh(posted):
+            continue
+        desc = clean(html.unescape(j.get("content") or ""))
+        sm = re.search(r"(\d+[^,]*?(?:St|Ave|Rd|Blvd|Street|Avenue|Road|Drive|Dr)\b[^,]*),", locname)
+        pm = re.search(r"\b([A-Z]\d[A-Z]) ?(\d[A-Z]\d)\b", locname)
+        venue = locname.split(",")[0].strip() if locname.lower().startswith(employer.lower()) else employer
+        head = re.sub(r"\s+-\s+" + re.escape(venue) + r"$", "", j["title"]).strip()
+        out.append(ats_job(
+            jid=f"gh-{j['id']}", feed=f"greenhouse:{board}", label=f"{employer} careers site (Greenhouse)",
+            url=j["absolute_url"], title=head, role=role, employer=venue, city=city,
+            street=sm.group(1).strip() if sm else None, postal=f"{pm.group(1)} {pm.group(2)}" if pm else None,
+            etype=j["title"], pay=parse_pay(desc), posted=posted, summary=desc, site=site))
+    return out
+
+
+def ingest_breezy(co: str) -> list[dict]:
+    employer, site = BREEZY_COMPANIES[co]
+    data = json.loads(fetch(f"https://{co}.breezy.hr/json"))
+    out = []
+    for j in data:
+        loc = j.get("location") or {}
+        city = loc.get("city") or ""
+        if (loc.get("country") or {}).get("id") != "CA" or city.lower() not in GTA_CITIES:
+            continue
+        role = classify(j["name"])
+        if not role:
+            continue
+        posted = dt.date.fromisoformat(j["published_date"][:10])
+        if not fresh(posted):
+            continue
+        desc, ld_posted = "", None
+        try:  # the employer's own JobPosting markup (published for Google Jobs) carries the description
+            page = fetch(j["url"])
+            for blob in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S):
+                d = json.loads(blob)
+                if d.get("@type") == "JobPosting":
+                    desc = clean(html.unescape(d.get("description") or ""))
+        except Exception as e:  # noqa: BLE001
+            log(f"  breezy detail failed {j['url']}: {e}")
+        street = ((loc.get("streetAddress") or {}).get("custom") or "")
+        sm = re.match(r"(\d+[^,]+)", street)
+        type_name = (j.get("type") or {}).get("name") or ""
+        out.append(ats_job(
+            jid=f"bz-{j['id']}", feed=f"breezy:{co}", label=f"{employer} careers site (Breezy HR)",
+            url=j["url"], title=j["name"].strip(), role=role, employer=employer, city=city,
+            street=sm.group(1).strip() if sm else None, etype=type_name,
+            pay=parse_pay(desc), posted=posted, summary=desc, site=site))
+    return out
+
+
+ATS_SOURCES = (
+    [(f"workable:{a}", f"{WORKABLE_ACCOUNTS[a][0]} (Workable)", "https://apply.workable.com/", lambda a=a: ingest_workable(a))
+     for a in WORKABLE_ACCOUNTS]
+    + [(f"greenhouse:{b}", f"{GREENHOUSE_BOARDS[b][0]} (Greenhouse)", "https://boards.greenhouse.io/", lambda b=b: ingest_greenhouse(b))
+       for b in GREENHOUSE_BOARDS]
+    + [(f"breezy:{c}", f"{BREEZY_COMPANIES[c][0]} (Breezy HR)", f"https://{c}.breezy.hr/", lambda c=c: ingest_breezy(c))
+       for c in BREEZY_COMPANIES]
+)
+
+
+def load_previous() -> dict | None:
+    try:
+        return json.load(open(OUT_PATH))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def run_ats() -> tuple[list[dict], list[dict]]:
+    """Run every ATS source independently. A failing source never stops the others."""
+    prev = load_previous()
+    carry_ok = False
+    if prev:
+        try:
+            age = dt.datetime.now(TZ) - dt.datetime.fromisoformat(prev["generatedAt"])
+            carry_ok = age.days < CARRY_OVER_DAYS
+        except Exception:  # noqa: BLE001
+            pass
+    jobs, statuses = [], []
+    for feed, name, url, fn in ATS_SOURCES:
+        st = {"name": name, "url": url, "ok": True, "error": "", "feed": feed}
+        try:
+            got = fn()
+        except Exception as e:  # noqa: BLE001
+            got = []
+            st.update(ok=False, error=str(e)[:200])
+            log(f"{name}: FAILED ({e})")
+            if carry_ok:
+                got = [j for j in prev.get("jobs", []) if j.get("feed") == feed]
+                st["error"] += f" (carried over {len(got)} postings from the last good run)"
+        st["count"] = len(got)
+        log(f"{name}: {len(got)} postings")
+        jobs += got
+        statuses.append(st)
+    return jobs, statuses
 
 
 # ---------------------------------------------------------------- assemble
 
 def dedupe(jobs: list[dict]) -> list[dict]:
     seen = {}
-    for j in sorted(jobs, key=lambda x: x["postedDate"], reverse=True):
+    for j in sorted(jobs, key=lambda x: (x["source"] == "Job Bank", x["postedDate"]), reverse=True):
         key = (slug(j["employer"]), slug(j["title"]), (j["location"].get("postalCode") or j["location"]["city"]).replace(" ", "").lower())
         if key in seen:
             continue
@@ -483,12 +639,16 @@ def main():
     ap.add_argument("--offline", action="store_true", help="no Job Bank requests: rebuild from the last saved list + detail cache")
     args = ap.parse_args()
     jobs, statuses = [], []
-    jb, s = ingest_jobbank(args.quick, args.offline)
+    try:
+        jb, s = ingest_jobbank(args.quick, args.offline)
+    except Exception as e:  # noqa: BLE001  Job Bank down must not stop the ATS sources
+        log("Job Bank FAILED:", e)
+        jb, s = [], {"name": "Job Bank (Government of Canada)", "url": "https://www.jobbank.gc.ca/", "ok": False, "error": str(e)[:200], "count": 0}
     jobs += jb
     statuses.append(s)
-    wk, s = ingest_workable()
-    jobs += wk
-    statuses.append(s)
+    ats, ats_statuses = run_ats()
+    jobs += ats
+    statuses += ats_statuses
     jobs = dedupe(jobs)
     jobs.sort(key=lambda j: (j["postedDate"], j["id"]), reverse=True)
     venues = build_venues(jobs)

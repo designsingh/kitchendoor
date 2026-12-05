@@ -5,7 +5,8 @@ export type JobRole =
   | 'chef'
   | 'server'
   | 'bartender'
-  | 'host';
+  | 'host'
+  | 'barista';
 
 export type EmploymentType = 'full-time' | 'part-time';
 
@@ -29,6 +30,8 @@ export type Job = {
   id: string;
   venueId: string | null;
   source: 'Job Bank' | 'Employer site';
+  /** Which ingest feed produced it, e.g. workable:joey-restaurants-1 (absent on Job Bank rows). */
+  feed?: string;
   sourceLabel: string;
   sourceUrl: string;
   title: string;
@@ -46,7 +49,7 @@ export type Job = {
   employerSite: string | null;
 };
 
-export type ReviewRole = JobRole | 'other-boh' | 'other-foh';
+export type ReviewRole = Exclude<JobRole, 'barista'> | 'other-boh' | 'other-foh';
 
 export type WorkAgain = 'yes' | 'maybe' | 'no';
 

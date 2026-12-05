@@ -15,7 +15,7 @@ export function JobsIndexClient({ browse }: { browse: { role: { href: string; la
           <h1 className="mt-1 font-display text-4xl sm:text-5xl">Jobs, GTA hospitality</h1>
           <p className="mt-3 max-w-2xl">
             Real kitchen and front-of-house postings across Toronto and the GTA, pulled from the
-            Government of Canada Job Bank. Apply links go to the original source. 20 per page.
+            Government of Canada Job Bank and employers&apos; own careers pages. Apply links go to the original source. 20 per page.
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-6 text-sm">
             <Link href="/#rate" className="tap inline-flex items-center">
