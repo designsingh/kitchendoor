@@ -115,8 +115,9 @@ export function JobsBoard({
         <div className="space-y-3">
           {filteredJobs.length === 0 ? (
             <EmptyState
-              title="No jobs match"
-              description="Try clearing a filter or searching a different neighbourhood."
+              doodle="mop"
+              title="86'd: no jobs match"
+              description="Nothing on the pass for that. Clear a filter or try a different neighbourhood."
               action={
                 <button
                   type="button"

@@ -8,6 +8,8 @@ export const reviewRoles: { value: ReviewRole; label: string }[] = [
   { value: 'server', label: 'Server' },
   { value: 'bartender', label: 'Bartender' },
   { value: 'host', label: 'Host' },
+  { value: 'barista', label: 'Barista' },
+  { value: 'counter', label: 'Counter / cashier' },
   { value: 'other-boh', label: 'Other: back of house' },
   { value: 'other-foh', label: 'Other: front of house' },
 ];

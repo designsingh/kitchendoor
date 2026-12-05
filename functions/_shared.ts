@@ -2,8 +2,12 @@
 import generated from '../lib/generated/jobs.json';
 import reviewed from '../lib/generated/reviewed-venues.json';
 
+import { shardOf } from '../lib/dshash.mjs';
+
 export interface Env {
   DB: D1Database;
+  ASSETS: Fetcher;
+  GOOGLE_PLACES_API_KEY?: string;
   ADMIN_KEY?: string;
   RL_SALT?: string;
 }
@@ -16,7 +20,7 @@ type GenJob = { id: string; title: string; employer: string; venueId: string | n
 export const jobsById = new Map(((generated as unknown as { jobs: GenJob[] }).jobs).map((j) => [j.id, j] as const));
 export const venuesById = new Map(venueList.map((v) => [v.id, v] as const));
 
-export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'other-boh', 'other-foh'];
+export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'barista', 'counter', 'other-boh', 'other-foh'];
 export const WHENS = ['now', 'under-1y', '1-3y'];
 export const AGAIN = ['yes', 'maybe', 'no'];
 
@@ -189,4 +193,15 @@ export const PAY_FLOOR = 5;
 
 export function slugify(s: string): string {
   return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'place';
+}
+
+/** A venue from the DineSafe directory (static JSON shards shipped with the deploy), or null. */
+export type DsRecord = { id: string; n: string; st: string; u?: string; p?: string; k: string; t: string; ts?: string; a?: 1; x: 0 | 1; i: DsInspection[] };
+export type DsInspection = { d: string; s: string; i?: [string, string?][]; o?: string };
+export async function dsLookup(env: Env, request: Request, id: string): Promise<DsRecord | null> {
+  if (!/^[a-z0-9-]{1,120}$/.test(id)) return null;
+  const res = await env.ASSETS.fetch(new URL(`/data/ds/s/${shardOf(id)}.json`, request.url));
+  if (!res.ok) return null;
+  const shard = (await res.json()) as Record<string, DsRecord>;
+  return shard[id] ?? null;
 }

@@ -49,7 +49,7 @@ export type Job = {
   employerSite: string | null;
 };
 
-export type ReviewRole = Exclude<JobRole, 'barista'> | 'other-boh' | 'other-foh';
+export type ReviewRole = JobRole | 'counter' | 'other-boh' | 'other-foh';
 
 export type WorkAgain = 'yes' | 'maybe' | 'no';
 

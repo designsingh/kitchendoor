@@ -44,7 +44,7 @@ export function JobsIndexClient({ browse }: { browse: { role: { href: string; la
             </ul>
           </div>
         </nav>
-        <Suspense fallback={<p className="border-2 border-dashed border-ink-muted p-6">Loading openings…</p>}>
+        <Suspense fallback={<p className="border-2 border-dashed border-ink-muted p-6">Plating the openings…</p>}>
           <JobsBoard basePath="/jobs/" heading={null} syncUrl />
         </Suspense>
       </div>

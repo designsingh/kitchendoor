@@ -1,0 +1,135 @@
+// prebuild: turns data/dinesafe/directory.json (scripts/ingest-dinesafe/ingest.py) into
+//   public/data/ds/idx.json            compact search index (lazy-loaded by the search box)      [gitignored]
+//   public/data/ds/s/<xx>.json         256 shards with full records, read by /place/<id> + review API [gitignored]
+//   public/data/ds/a/<fsa>.json        venue lists per postal area, read by /places/<fsa>             [gitignored]
+//   lib/generated/directory-static.json  inspections for venues that get a static page (jobs/reviews)  [committed, small]
+//   lib/generated/directory-meta.json    counts + source/licence + sitemap chunking                    [committed, small]
+//   data/dinesafe/indexable.json         ids of dynamic pages that may be indexed                      [gitignored]
+// Without directory.json (fresh clone, ingest failed on the very first run) it writes empty outputs and the site
+// still builds: the directory just isn't there.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import { shardOf } from '../lib/dshash.mjs';
+
+const RAW = 'data/dinesafe/directory.json';
+const jobs = JSON.parse(readFileSync('lib/generated/jobs.json', 'utf8'));
+const reviewed = existsSync('lib/generated/reviewed-venues.json') ? JSON.parse(readFileSync('lib/generated/reviewed-venues.json', 'utf8')) : [];
+const staticVenues = [...jobs.venues, ...reviewed.filter((r) => !jobs.venues.some((v) => v.id === r.id))];
+
+const raw = existsSync(RAW) ? JSON.parse(readFileSync(RAW, 'utf8')) : null;
+const dsVenues = raw?.venues ?? [];
+
+/* ───────── fuzzy match job/review venues to DineSafe places ───────── */
+const STOP = new Set(['inc', 'ltd', 'limited', 'incorporated', 'corp', 'restaurant', 'restaurants', 'the', 'and', 'toronto', 'cafe', 'bar', 'grill', 'kitchen', 'house', 'of', 'at', 'on', 'a']);
+const tok = (s) =>
+  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+const core = (s) => {
+  const t = tok(s);
+  const k = t.filter((w) => !STOP.has(w));
+  return new Set(k.length ? k : t);
+};
+const jaccard = (a, b) => {
+  let i = 0;
+  for (const x of a) if (b.has(x)) i++;
+  return i / (a.size + b.size - i || 1);
+};
+const streetNo = (s) => (s || '').match(/^\s*(?:\S+\s*-\s*)?(\d+)/)?.[1] ?? null;
+const fsaOf = (p) => (p || '').replace(/\s/g, '').slice(0, 3).toUpperCase();
+
+const byFsa = new Map();
+for (const v of dsVenues) {
+  v._core = core(v.name);
+  if (v.postal) {
+    const f = fsaOf(v.postal);
+    (byFsa.get(f) ?? byFsa.set(f, []).get(f)).push(v);
+  }
+}
+const staticIds = new Set(staticVenues.map((v) => v.id));
+const alias = new Set(); // directory estIds already matched to a static venue
+const matches = [];
+for (const sv of staticVenues) {
+  if (dsVenues.some((d) => d.id === sv.id)) continue; // already a directory id (reviewed directory venue)
+  const postal = (sv.location.postalCode || '').replace(/\s/g, '').toUpperCase();
+  if (!postal) continue;
+  const c = core(sv.name);
+  const num = streetNo(sv.location.street);
+  let best = null;
+  for (const d of byFsa.get(postal.slice(0, 3)) ?? []) {
+    if (alias.has(d.estId) || staticIds.has(d.id)) continue;
+    const samePostal = d.postal && d.postal.replace(/\s/g, '') === postal;
+    const sameNo = num && streetNo(d.street) === num;
+    const sim = jaccard(c, d._core);
+    const contains = c.size && d._core.size && ([...c].every((w) => d._core.has(w)) || [...d._core].every((w) => c.has(w)));
+    // names must agree; location must agree at least to postal code or street number
+    const ok = (sim >= 0.67 || (contains && sim >= 0.5)) && (samePostal || sameNo);
+    if (ok && (!best || sim > best.sim)) best = { d, sim };
+  }
+  if (best) {
+    alias.add(best.d.estId);
+    matches.push({ jobVenue: sv.name, ds: best.d.name, sim: Math.round(best.sim * 100) / 100 });
+    best.d.id = sv.id;
+  }
+}
+const isStatic = (d) => staticIds.has(d.id);
+
+/* ───────── outputs ───────── */
+const KIND_CODE = ['restaurant', 'takeout', 'cafe', 'bakery', 'bar', 'banquet', 'caterer', 'foodcourt', 'club', 'icecream', 'truck', 'boat', 'other'];
+const kc = (k) => KIND_CODE.indexOf(k);
+// directory pages are indexable only with a known hospitality type and at least 2 inspections on record
+const indexable = (v) => v.kind !== 'other' && v.insp.length >= 2;
+
+const DS = 'public/data/ds';
+rmSync(DS, { recursive: true, force: true });
+mkdirSync(`${DS}/s`, { recursive: true });
+mkdirSync(`${DS}/a`, { recursive: true });
+
+const compactInsp = (i) => ({ d: i.d, s: i.s, ...(i.inf.length ? { i: i.inf.map((x) => (x.v ? [x.t, x.v] : [x.t])) } : {}), ...(i.o ? { o: i.o } : {}) });
+const record = (v) => ({
+  id: v.id, n: v.name, st: v.street, ...(v.unit ? { u: v.unit } : {}), ...(v.postal ? { p: v.postal } : {}),
+  k: v.kind, t: v.type, ...(v.typeSource ? { ts: v.typeSource } : {}),
+  ...(isStatic(v) ? { a: 1 } : {}), x: indexable(v) ? 1 : 0,
+  i: v.insp.map(compactInsp),
+});
+
+const shards = {};
+const areas = {};
+const idx = [];
+const indexableIds = [];
+for (const v of dsVenues) {
+  (shards[shardOf(v.id)] ??= {})[v.id] = record(v);
+  const f = fsaOf(v.postal);
+  idx.push([v.id, v.name, v.street, f, kc(v.kind)]);
+  if (f) (areas[f] ??= []).push([v.id, v.name, v.street, kc(v.kind), isStatic(v) ? 1 : 0]);
+  if (!isStatic(v) && indexable(v)) indexableIds.push(v.id);
+}
+for (const [k, o] of Object.entries(shards)) writeFileSync(`${DS}/s/${k}.json`, JSON.stringify(o));
+for (const [f, list] of Object.entries(areas)) writeFileSync(`${DS}/a/${f}.json`, JSON.stringify(list.sort((a, b) => a[1].localeCompare(b[1]))));
+idx.sort((a, b) => a[1].localeCompare(b[1]));
+writeFileSync(`${DS}/idx.json`, JSON.stringify({ kinds: KIND_CODE, v: idx }));
+
+// static pages: matched/archived/reviewed venues get their inspections baked into the page
+const stat = {};
+for (const v of dsVenues) if (isStatic(v)) stat[v.id] = record(v);
+mkdirSync('lib/generated', { recursive: true });
+writeFileSync('lib/generated/directory-static.json', JSON.stringify(stat, null, 1) + '\n');
+
+mkdirSync('data/dinesafe', { recursive: true });
+writeFileSync('data/dinesafe/indexable.json', JSON.stringify(indexableIds));
+
+const byKind = {};
+for (const v of dsVenues) byKind[v.kind] = (byKind[v.kind] ?? 0) + 1;
+const CHUNK = 5000;
+const meta = {
+  generatedAt: raw?.generatedAt ?? null,
+  latestInspection: raw?.latestInspection ?? null,
+  source: raw?.source ?? null,
+  total: dsVenues.length,
+  withStaticPage: Object.keys(stat).length,
+  indexableDynamic: indexableIds.length,
+  byKind,
+  fsaCounts: Object.fromEntries(Object.entries(areas).map(([f, l]) => [f, l.length]).sort()),
+  placeSitemapChunks: Math.ceil(indexableIds.length / CHUNK),
+  chunkSize: CHUNK,
+};
+writeFileSync('lib/generated/directory-meta.json', JSON.stringify(meta, null, 1) + '\n');
+console.log(`directory: ${dsVenues.length} venues (${Object.keys(shards).length} shards, ${Object.keys(areas).length} postal areas); ${matches.length} job/review venues matched to DineSafe; ${Object.keys(stat).length} static pages carry inspections; ${indexableIds.length} dynamic pages indexable`);
+for (const m of matches) console.log(`  match: ${m.jobVenue}  <->  ${m.ds}  (${m.sim})`);

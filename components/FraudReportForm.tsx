@@ -24,7 +24,7 @@ export function FraudReportForm() {
   if (state === 'sent') {
     return (
       <p role="status" className="mt-4 border-2 border-ink bg-surface p-4">
-        Got it, thank you. A person reads every report. We can take a posting down from 86list, but only the original
+        Heard, thank you. A person reads every report. We can take a posting down from 86list, but only the original
         source (for example Job Bank) can remove it there, so also report it to them from the job page.
       </p>
     );

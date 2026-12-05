@@ -23,7 +23,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
             </p>
           </div>
         </div>
-        <p className="mt-3 text-xs text-ink-muted">No reviews yet</p>
+        <p className="mt-3 text-xs text-ink-muted">Spike&apos;s empty: no tickets yet</p>
       </article>
     </Link>
   );

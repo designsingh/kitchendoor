@@ -122,7 +122,7 @@ export function ReviewTicket({
     return (
       <div className="ticket p-6 sm:p-8" role="status">
         <p className="font-hand text-3xl text-door">order up!</p>
-        <h3 className="mt-1 font-display text-3xl">Your ticket&apos;s in.</h3>
+        <h3 className="mt-1 font-display text-3xl">Heard, chef. Your ticket&apos;s in.</h3>
         <p className="mt-3 max-w-prose">
           Thanks. A person reads every review before it goes on the wall, so it won&apos;t show up
           instantly. We never edit your words: a review either goes up as written or it
@@ -448,7 +448,7 @@ export function ReviewTicket({
           )}
           {state === 'error' && (
             <p role="alert" className="mb-3 border-2 border-danger bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
-              {errMsg} Your answers are still here.
+              {errMsg} Don&apos;t sweat it, your answers are still on the ticket.
             </p>
           )}
 
@@ -458,10 +458,10 @@ export function ReviewTicket({
               disabled={state === 'sending'}
               className="tap w-full border-2 border-ink bg-door px-6 py-3 text-lg font-bold text-white hover:bg-door-hover disabled:opacity-60 sm:w-auto"
             >
-              {state === 'sending' ? 'Sending…' : 'Send the ticket'}
+              {state === 'sending' ? 'Firing the ticket…' : 'Fire the ticket'}
             </button>
           ) : live === 'checking' ? (
-            <p className="text-sm text-ink-muted" role="status">Checking the line…</p>
+            <p className="text-sm text-ink-muted" role="status">Checking the pass…</p>
           ) : (
             <>
               <button
@@ -481,7 +481,7 @@ export function ReviewTicket({
           <p className="mt-3 text-xs text-ink-muted">
             Reviews are one person&apos;s experience, not verified facts. We read each one before it
             goes up, never edit the words, and take a review down if it breaks the{' '}
-            <Link href="/house-rules/">house rules</Link>. Owners can reply.
+            <Link href="/house-rules/">house rules</Link>.
           </p>
         </div>
       </div>

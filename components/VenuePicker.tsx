@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useCallback, useId, useMemo, useState } from 'react';
 import { Venue } from '@/lib/types';
 import { TicketVenue } from './ReviewTicket';
 
@@ -17,6 +17,26 @@ const norm = (s: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+type DirEntry = { id: string; name: string; area: string; hay: string; n: string };
+type Hit = { id: string; name: string; area: string };
+
+let dirPromise: Promise<DirEntry[]> | null = null;
+/** The directory search index (about 14,000 places, ~360 KB gzipped) loads the first time someone focuses the search box. */
+function loadDirectory(): Promise<DirEntry[]> {
+  if (!dirPromise) {
+    dirPromise = fetch('/data/ds/idx.json')
+      .then((r) => (r.ok ? r.json() : { v: [] }))
+      .then((d: { v: [string, string, string, string, number][] }) =>
+        d.v.map(([id, name, street, fsa]) => ({ id, name, area: [street, fsa].filter(Boolean).join(', '), n: norm(name), hay: norm(`${name} ${street} ${fsa}`) }))
+      )
+      .catch(() => {
+        dirPromise = null;
+        return [];
+      });
+  }
+  return dirPromise;
+}
+
 export function VenuePicker({
   venues,
   areas,
@@ -32,26 +52,30 @@ export function VenuePicker({
   const [newName, setNewName] = useState('');
   const [newArea, setNewArea] = useState('');
 
+  const [dir, setDir] = useState<DirEntry[]>([]);
+  const wake = useCallback(() => {
+    loadDirectory().then(setDir);
+  }, []);
+
   const index = useMemo(
     () => venues.map((v) => ({ v, hay: norm(`${v.name} ${v.location.neighbourhood ?? ''} ${v.location.city} ${v.location.postalCode ?? ''}`), name: norm(v.name) })),
     [venues]
   );
 
-  const results = useMemo(() => {
+  const results: Hit[] = useMemo(() => {
     const n = norm(q);
     if (n.length < 2) return [];
     const words = n.split(' ');
     const compact = n.replace(/ /g, '');
-    return index
-      .filter(
-        (x) =>
-          x.hay.replace(/ /g, '').includes(compact) ||
-          words.every((w) => x.hay.split(' ').some((h) => h.startsWith(w)))
-      )
-      .sort((a, b) => Number(b.name.startsWith(n)) - Number(a.name.startsWith(n)) || a.name.localeCompare(b.name))
+    const match = (hay: string) => hay.replace(/ /g, '').includes(compact) || words.every((w) => hay.split(' ').some((h) => h.startsWith(w)));
+    const local = index.filter((x) => match(x.hay)).map((x) => ({ id: x.v.id, name: x.v.name, area: areaOf(x.v), n: x.name }));
+    const seen = new Set(local.map((x) => x.id));
+    const far = dir.filter((x) => !seen.has(x.id) && match(x.hay)).map((x) => ({ id: x.id, name: x.name, area: x.area, n: x.n }));
+    return [...local, ...far]
+      .sort((a, b) => Number(b.n.startsWith(n)) - Number(a.n.startsWith(n)) || a.n.localeCompare(b.n))
       .slice(0, 8)
-      .map((x) => x.v);
-  }, [q, index]);
+      .map(({ id, name, area }) => ({ id, name, area }));
+  }, [q, index, dir]);
 
   const searching = norm(q).length >= 2;
 
@@ -130,6 +154,7 @@ export function VenuePicker({
         type="search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
+        onFocus={wake}
         placeholder="Restaurant, bar or café name"
         autoComplete="off"
         aria-controls={`${uid}-res`}
@@ -147,11 +172,11 @@ export function VenuePicker({
               <li key={v.id} className="border-t border-line">
                 <button
                   type="button"
-                  onClick={() => onPick({ id: v.id, name: v.name, area: areaOf(v), isNew: false })}
+                  onClick={() => onPick({ id: v.id, name: v.name, area: v.area, isNew: false })}
                   className="tap flex w-full flex-col items-start px-4 py-3 text-left hover:bg-door-soft sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
                 >
                   <span className="font-bold">{v.name}</span>
-                  <span className="text-sm text-ink-muted">{areaOf(v)}</span>
+                  <span className="text-sm text-ink-muted">{v.area}</span>
                 </button>
               </li>
             ))}
@@ -159,7 +184,7 @@ export function VenuePicker({
         )}
         {searching && results.length === 0 && (
           <p className="mt-2 text-sm">
-            Nothing called that in our book yet (we only have {venues.length} places so far).
+            86&apos;d. Nothing called that in our book. Try fewer words, or add it below.
           </p>
         )}
       </div>

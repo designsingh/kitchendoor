@@ -1,5 +1,5 @@
 import {
-  AGAIN, bad, floodGuard, Env, json, newId, overLimit, publicReview, num, rateKey, rating, readJson, ReviewRow, ROLES, sourceLabel, str, venuesById, WHENS,
+  AGAIN, bad, dsLookup, floodGuard, Env, json, newId, overLimit, publicReview, num, rateKey, rating, readJson, ReviewRow, ROLES, sourceLabel, str, venuesById, WHENS,
 } from '../_shared';
 
 const PUBLIC_COLS =
@@ -70,10 +70,22 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   let newVenue: { name: string; area: string; address: string | null } | null = null;
   if (typeof b.venue_id === 'string' && b.venue_id) {
     const v = venuesById.get(b.venue_id);
-    if (!v) return bad("We couldn't find that place. Refresh the page and try again.");
-    venueSlug = v.id;
-    venueName = v.name;
-    snapshot = JSON.stringify({ id: v.id, name: v.name, location: v.location, officialSite: (v as { officialSite?: string | null }).officialSite ?? null, sources: (v as { sources?: string[] }).sources ?? [] });
+    if (v) {
+      venueSlug = v.id;
+      venueName = v.name;
+      snapshot = JSON.stringify({ id: v.id, name: v.name, location: v.location, officialSite: (v as { officialSite?: string | null }).officialSite ?? null, sources: (v as { sources?: string[] }).sources ?? [] });
+    } else {
+      // not a job/reviewed venue: look it up in the DineSafe directory (static shards)
+      const d = await dsLookup(env, request, b.venue_id);
+      if (!d) return bad("We couldn't find that place. Refresh the page and try again.");
+      venueSlug = d.id;
+      venueName = d.n;
+      snapshot = JSON.stringify({
+        id: d.id, name: d.n,
+        location: { city: 'Toronto', neighbourhood: null, street: d.st || null, postalCode: d.p ?? null },
+        officialSite: null, sources: ['City of Toronto DineSafe'],
+      });
+    }
   } else {
     const nv = (b.new_venue ?? {}) as Record<string, unknown>;
     const name = str(nv.name, 80), area = str(nv.area, 60), address = str(nv.address, 120);
