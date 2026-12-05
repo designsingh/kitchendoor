@@ -124,3 +124,29 @@ export async function submitReport(p: { review_id?: string; venue?: string; reas
     return { ok: false, error: "That didn't go through. Try again." };
   }
 }
+
+export type FeaturedPayload = {
+  business_name: string;
+  contact_name: string;
+  contact_email: string;
+  phone?: string;
+  job_title: string;
+  role: string;
+  job_link?: string;
+  notes?: string;
+  botcheck?: boolean;
+};
+
+export async function submitFeatured(p: FeaturedPayload): Promise<SubmitResult> {
+  try {
+    const res = await fetch(`${API_BASE}/featured`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(p),
+    });
+    const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+    return res.ok && body.ok ? { ok: true } : { ok: false, error: body.error || "That didn't go through. Try again." };
+  } catch {
+    return { ok: false, error: "That didn't go through (bad signal?). Your answers are still here: try again." };
+  }
+}

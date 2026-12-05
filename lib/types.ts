@@ -79,6 +79,8 @@ export type Venue = {
   officialSite: string | null;
   sources: string[];
   jobCount: number;
+  /** true = no longer in current postings; kept because people reviewed it (lib/generated/reviewed-venues.json) */
+  archived?: boolean;
 };
 
 export type SourceStatus = {

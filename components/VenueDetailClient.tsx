@@ -43,8 +43,9 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
             )}
           </p>
           <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-            Listed because this employer has a current public job posting. Source:{' '}
-            {venue.sources.join(' / ')} · last updated {formatUpdated()}
+            {venue.archived
+              ? 'No current job postings. Kept on the list because people have reviewed this place.'
+              : `Listed because this employer has a current public job posting. Source: ${venue.sources.join(' / ')} · last updated ${formatUpdated()}`}
           </p>
         </header>
 

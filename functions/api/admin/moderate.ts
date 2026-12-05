@@ -1,6 +1,6 @@
 import { bad, Env, isAdmin, json, readJson } from '../../_shared';
 
-/** POST /api/admin/moderate { kind: 'review'|'suggestion'|'report', id, action: 'approve'|'reject'|'resolve' }.
+/** POST /api/admin/moderate { kind: 'review'|'suggestion'|'report'|'featured', id, action: 'approve'|'reject'|'resolve'|'contacted'|'closed' }.
  *  Changes status only. Review text is never edited. */
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!(await isAdmin(request, env))) return bad('Not authorised', 401);
@@ -12,6 +12,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const table = b.kind === 'review' ? 'reviews' : 'venue_suggestions';
     const status = b.action === 'approve' ? 'approved' : 'rejected';
     stmt = env.DB.prepare(`UPDATE ${table} SET status = ?1, moderated_at = ?2 WHERE id = ?3`).bind(status, now, b.id);
+  } else if (b.kind === 'featured' && (b.action === 'contacted' || b.action === 'closed')) {
+    stmt = env.DB.prepare(`UPDATE featured_requests SET status = ?1, updated_at = ?2 WHERE id = ?3`).bind(b.action, now, b.id);
   } else if (b.kind === 'report' && b.action === 'resolve') {
     stmt = env.DB.prepare(`UPDATE reports SET status = 'resolved', resolved_at = ?1 WHERE id = ?2`).bind(now, b.id);
   } else {

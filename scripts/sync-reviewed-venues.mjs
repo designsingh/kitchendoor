@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+// Keeps lib/generated/reviewed-venues.json = every listed venue that has any pending or approved review,
+// so its page and review form survive when its postings drop out of jobs.json.
+// Run AFTER ingest and BEFORE `npm run build` in the daily routine. Needs CLOUDFLARE_API_TOKEN and
+// CLOUDFLARE_ACCOUNT_ID in the environment (never printed). If D1 is unreachable it keeps the existing
+// archive and exits 0 with a warning, so a Cloudflare hiccup never blocks the job refresh.
+import { execFileSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+const jobs = JSON.parse(readFileSync('lib/generated/jobs.json', 'utf8'));
+const archivePath = 'lib/generated/reviewed-venues.json';
+const archive = new Map(JSON.parse(readFileSync(archivePath, 'utf8')).map((v) => [v.id, v]));
+const live = new Map(jobs.venues.map((v) => [v.id, v]));
+
+let rows;
+try {
+  const out = execFileSync(
+    'npx',
+    ['wrangler', 'd1', 'execute', '86list', '--remote', '--json', '--command',
+     "SELECT venue_slug, venue_name, MAX(venue_snapshot) AS snap FROM reviews WHERE venue_slug IS NOT NULL AND status IN ('pending','approved') GROUP BY venue_slug"],
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: process.env }
+  );
+  rows = JSON.parse(out)[0].results;
+} catch {
+  console.warn('sync-reviewed-venues: could not read D1, keeping the existing archive.');
+  process.exit(0);
+}
+
+let added = 0, refreshed = 0, missing = [];
+const keep = new Set();
+for (const r of rows) {
+  keep.add(r.venue_slug);
+  const liveV = live.get(r.venue_slug);
+  if (liveV) { archive.set(r.venue_slug, { ...liveV, jobCount: 0 }); refreshed++; continue; }
+  if (archive.has(r.venue_slug)) continue;
+  try {
+    const snap = JSON.parse(r.snap);
+    archive.set(r.venue_slug, { id: snap.id, name: snap.name, location: snap.location, officialSite: snap.officialSite ?? null, sources: snap.sources ?? [], jobCount: 0 });
+    added++;
+  } catch { missing.push(r.venue_slug); }
+}
+// drop archive entries with no remaining pending/approved reviews (e.g. all rejected or deleted)
+for (const id of [...archive.keys()]) if (!keep.has(id)) archive.delete(id);
+
+writeFileSync(archivePath, JSON.stringify([...archive.values()].sort((a, b) => a.id.localeCompare(b.id)), null, 2) + '\n');
+console.log(`reviewed venues: ${archive.size} archived (${added} added, ${refreshed} refreshed from live postings, ${missing.length} unrecoverable)`);
+if (missing.length) console.warn('no snapshot for:', missing.join(', '));

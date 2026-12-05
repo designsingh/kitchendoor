@@ -1,4 +1,5 @@
 import generated from './generated/jobs.json';
+import reviewedVenues from './generated/reviewed-venues.json';
 import { Job, SourceStatus, Venue } from './types';
 
 /**
@@ -20,7 +21,14 @@ export const generatedAt: string = data.generatedAt;
 export const maxAgeDays: number = data.maxAgeDays;
 export const sources: SourceStatus[] = data.sources;
 export const jobs: Job[] = data.jobs;
-export const venues: Venue[] = data.venues;
+const liveIds = new Set(data.venues.map((v) => v.id));
+/** Venues in current postings, plus archived ones that have reviews (so their pages and review forms survive). */
+export const venues: Venue[] = [
+  ...data.venues,
+  ...(reviewedVenues as unknown as Venue[])
+    .filter((v) => !liveIds.has(v.id))
+    .map((v) => ({ ...v, jobCount: 0, archived: true })),
+];
 
 /** Reviews live in Cloudflare D1 and are fetched client-side (lib/reviews-api.ts); approved ones only. */
 
