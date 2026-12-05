@@ -2,16 +2,17 @@
 
 import Link from 'next/link';
 import { Job, Venue } from '@/lib/types';
-import { formatUpdated, reviews as allReviews } from '@/lib/data';
+import { formatUpdated } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
 import { ReviewCard } from '@/components/ReviewCard';
 import { ReviewTicket } from '@/components/ReviewTicket';
 import { EmptyState } from '@/components/EmptyState';
 import { JobCard } from '@/components/JobCard';
-import { REVIEWS_LIVE } from '@/lib/review-config';
+import { useApprovedReviews, useReviewsLive } from '@/lib/reviews-api';
 
 export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJobs: Job[] }) {
-  const reviews = allReviews.filter((r) => r.venueId === venue.id);
+  const live = useReviewsLive();
+  const reviews = useApprovedReviews(venue.id) ?? [];
 
   const area = venue.location.neighbourhood
     ? `${venue.location.neighbourhood}, ${venue.location.city}`
@@ -55,7 +56,7 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
               <EmptyState
                 title="No reviews yet. Be the first."
                 description={
-                  REVIEWS_LIVE
+                  live === 'live'
                     ? 'Worked here? Fill in the ticket below. Takes about a minute and nobody will know it was you.'
                     : 'Reviews open soon. Nobody has reviewed this place yet, so there is nothing to show (and we will never make something up).'
                 }

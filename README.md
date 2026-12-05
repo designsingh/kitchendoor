@@ -16,11 +16,30 @@ npm run build                                  # rebuild ./out with the new lib/
 - Detail-page cache: `scripts/ingest-jobs/state/` (gitignored), so daily runs only fetch new postings.
 - Sources: Government of Canada Job Bank (only postings the employer published directly on Job Bank; robots.txt Crawl-delay 5 s is respected) and the Workable public widget API for employers that use it (JOEY Restaurants). Indeed, LinkedIn, Glassdoor and postings Job Bank mirrors from them are never used.
 - Rules: GTA locations only, hospitality roles only (cook, chef, prep, dishwasher/kitchen helper, server, bartender, host), dropped after 30 days or past the posting's expiry date, deduped by employer + title + location. Pay is shown only when the posting states it, otherwise "Pay not disclosed".
-- Deploy after a refresh: `npm run build`, then push `out/` to the `gh-pages` branch (add an empty `out/.nojekyll`). The build copies `public/CNAME` (`86list.ca`) into `out/CNAME`; leave that file in the deploy so the custom domain keeps working.
+- Deploy after a refresh: `npm run build`, then `npx wrangler pages deploy out --project-name 86list --branch main` (see below). Legacy GitHub Pages: push `out/` to `gh-pages` with `.nojekyll`; `public/CNAME` is only for that and is harmless on Cloudflare.
 
-## Reviews: switching submissions on
+## Reviews: storage on Cloudflare (D1 + Pages Functions)
 
-The review form is complete but honest: until a key is configured the Send button reads "Reviews open soon" and nothing is sent or saved. To switch it on, paste a [Web3Forms](https://web3forms.com) access key (free, 250/month, verify an email to get it, no password or dashboard) into `WEB3FORMS_ACCESS_KEY` in `lib/review-config.ts`. Submissions arrive as email to the key's address = the moderation queue. The key is not a secret. Also set `TAKEDOWN_EMAIL` there before going live. Published reviews are added by hand to `reviews` in `lib/data.ts` (typed `Review`); none exist yet. Research notes: `/workspace/86list-research/contribution-patterns.md`.
+Reviews are stored in our own Cloudflare D1 database (`86list`, id `d3318d91-a0c0-4c96-a438-1a43366356f2`) and served by Pages Functions in `/functions`, deployed alongside the static export. No third-party form service.
+
+- Schema: `migrations/0001_reviews.sql` (`reviews`, `venue_suggestions`, `reports`). Status is `pending` / `approved` / `rejected`. No names, emails or raw IPs: `rl_key` is an HMAC of the IP's network + date with the `RL_SALT` secret, rotating daily, used only for light rate limiting. There's also a site-wide flood guard.
+- Public API: `GET /api/health`, `POST /api/reviews` (listed venue or `new_venue`), `POST /api/venues` (suggest a place), `POST /api/reports` (takedown/dispute), `GET /api/reviews?venue=<slug>` and `GET /api/reviews` (board). GET returns **approved only**, month-level dates.
+- Moderation: `/admin/` (noindex) + `GET /api/admin/queue`, `POST /api/admin/moderate` (approve/reject/resolve; text is never edited). Auth: `Authorization: Bearer <ADMIN_KEY>` (a Pages secret; Cloudflare Access is not used).
+- The client checks `/api/health` at runtime. On Cloudflare the form is live; anywhere without the API (the old GitHub Pages deploy) it says "reviews open soon" and sends nothing. Kill switch: `REVIEWS_ENABLED` in `lib/review-config.ts`. `TAKEDOWN_EMAIL` there is optional; while empty, `/house-rules/` offers only the on-site report form and says so.
+- Venue validation uses the venue list bundled from `lib/generated/jobs.json` at deploy time, so redeploy after each job refresh.
+
+### Deploy (Cloudflare Pages, project `86list`)
+
+```bash
+export CLOUDFLARE_API_TOKEN=...            # never commit
+export CLOUDFLARE_ACCOUNT_ID=b65a9d72bb9cafd87ea3e4a3def4818a
+npm run build
+npx wrangler d1 migrations apply 86list --remote   # only when migrations/ changed
+npx wrangler pages deploy out --project-name 86list --branch main
+```
+
+Secrets (set once, never committed): `npx wrangler pages secret put ADMIN_KEY --project-name 86list` and the same for `RL_SALT`.
+Daily job refresh: run the ingest, commit `lib/generated/jobs.json` to main, `npm run build`, then `wrangler pages deploy` (replaces the old push of `out/` to `gh-pages`).
 
 ## Design direction
 
@@ -53,7 +72,8 @@ Config: `trailingSlash: true`, `images.unoptimized: true`. No `basePath` or `ass
 - `/` — Home, reviews-first: venue search (92 real venues) + "add a place" -> 60-second order-ticket review form, "the board" (real counts, honest empty recent-reviews), what we ask, jobs + filters lower down
 - `/jobs/[id]/` — Job detail, Apply link to the original source, JobPosting JSON-LD (no review markup), fraud report link
 - `/venues/[id]/` — Real employer location, its open postings, empty review state + the same review ticket
-- `/house-rules/` — Review rules, moderation and takedown/reply policy
+- `/house-rules/` — Review rules, moderation, takedown/reply policy + report form
+- `/admin/` — Private moderation queue (admin key; noindex)
 - `/employers/` — Free builder (localStorage) + $49/7-day Featured placeholder
 - `/fraud-policy/` — ESA fraud policy / about
 

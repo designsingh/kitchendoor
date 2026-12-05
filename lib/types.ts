@@ -53,7 +53,8 @@ export type WorkAgain = 'yes' | 'maybe' | 'no';
 /** A published (moderated) review. There are none yet: nothing here is ever invented. */
 export type Review = {
   id: string;
-  venueId: string;
+  venueId: string | null;
+  venueName?: string;
   role: ReviewRole;
   /** when they worked there: 'now' | 'under-1y' | '1-3y' */
   when?: string;
@@ -66,6 +67,7 @@ export type Review = {
   safety?: number;
   again: WorkAgain;
   text?: string;
+  /** YYYY-MM: month only, never a precise time */
   postedDate: string;
 };
 

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SiteShell } from '@/components/SiteShell';
-import { REVIEWS_LIVE, TAKEDOWN_EMAIL } from '@/lib/review-config';
+import { TAKEDOWN_EMAIL } from '@/lib/review-config';
+import { ReportForm } from '@/components/ReportForm';
 
 export const metadata: Metadata = {
   title: '86list house rules & takedowns',
@@ -47,19 +48,7 @@ export default function HouseRulesPage() {
           <li>If a review breaks these rules (names someone, makes a false factual claim, is about the wrong place, was written by someone who never worked there), tell us which review and which rule. We look at it promptly and either remove it or mark it as disputed.</li>
           <li>Please don&apos;t try to work out who wrote a review, or retaliate against staff you suspect.</li>
         </ul>
-        <p className="mt-4 border-2 border-dashed border-ink-muted bg-surface p-4">
-          {TAKEDOWN_EMAIL ? (
-            <>
-              Report or dispute a review:{' '}
-              <a href={`mailto:${TAKEDOWN_EMAIL}`}>{TAKEDOWN_EMAIL}</a>
-            </>
-          ) : (
-            <>
-              {REVIEWS_LIVE ? 'Reporting address: coming shortly. ' : 'Reviews are not open yet, so there is nothing to report. '}
-              The takedown inbox will be listed here before the first review goes live.
-            </>
-          )}
-        </p>
+        <ReportForm takedownEmail={TAKEDOWN_EMAIL} />
 
         <h2 className="mt-8 font-display text-2xl">Jobs</h2>
         <p className="mt-3">

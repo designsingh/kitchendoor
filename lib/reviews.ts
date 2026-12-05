@@ -1,5 +1,4 @@
 import { ReviewRole, WorkAgain } from './types';
-import { REVIEWS_LIVE, SUBMIT_URL, WEB3FORMS_ACCESS_KEY } from './review-config';
 
 export const reviewRoles: { value: ReviewRole; label: string }[] = [
   { value: 'line-cook', label: 'Line cook' },
@@ -93,40 +92,4 @@ export function missingRequired(d: ReviewDraft, ownExperience: boolean): string[
   if (!d.again) m.push('would you work here again');
   if (!ownExperience) m.push('the "this is my own experience" tick');
   return m;
-}
-
-/** Posts to Web3Forms. Only call when REVIEWS_LIVE. No name/email is ever sent. */
-export async function submitReview(d: ReviewDraft, honeypot: string): Promise<boolean> {
-  if (!REVIEWS_LIVE) return false;
-  const body = {
-    access_key: WEB3FORMS_ACCESS_KEY,
-    subject: `86list review: ${d.venueName}${d.isNewVenue ? ' (UNLISTED VENUE: verify it exists)' : ''}`,
-    from_name: '86list review form',
-    botcheck: honeypot,
-    venue_id: d.venueId ?? 'NEW',
-    venue_name: d.venueName,
-    venue_area: d.venueArea || '(from listing)',
-    role: d.role,
-    when: d.when || '(skipped)',
-    overall: d.overall,
-    pay: d.pay || '(skipped)',
-    tips: d.tips || '(skipped)',
-    scheduling: d.scheduling || '(skipped)',
-    management: d.management || '(skipped)',
-    safety: d.safety || '(skipped)',
-    would_work_again: d.again,
-    text: d.text.trim() || '(none)',
-    own_experience_confirmed: 'yes',
-    submitted_at_toronto: new Date().toLocaleString('en-CA', { timeZone: 'America/Toronto' }),
-  };
-  try {
-    const res = await fetch(SUBMIT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(body),
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
 }

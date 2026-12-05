@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { jobs as allJobs, venues, reviews, formatUpdated, maxAgeDays } from '@/lib/data';
+import { jobs as allJobs, venues, formatUpdated, maxAgeDays } from '@/lib/data';
 import { filterJobs, getUniqueCities, getUniqueNeighbourhoods } from '@/lib/filters';
 import { JobFilters } from '@/lib/types';
 import { SiteShell } from '@/components/SiteShell';
@@ -12,7 +12,7 @@ import { EmptyState } from '@/components/EmptyState';
 import { ReviewTicket, TicketVenue } from '@/components/ReviewTicket';
 import { VenuePicker } from '@/components/VenuePicker';
 import { ReviewCard } from '@/components/ReviewCard';
-import { REVIEWS_LIVE } from '@/lib/review-config';
+import { useBoard, useReviewsLive } from '@/lib/reviews-api';
 
 const questions = [
   ['Your job there', 'tap'],
@@ -30,6 +30,9 @@ const questions = [
 export default function HomePage() {
   const [venue, setVenue] = useState<TicketVenue | null>(null);
   const ticketRef = useRef<HTMLDivElement>(null);
+  const live = useReviewsLive();
+  const board = useBoard();
+  const recent = board?.recent ?? [];
 
   const [filters, setFilters] = useState<JobFilters>({});
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -118,8 +121,8 @@ export default function HomePage() {
           </h2>
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
             <div className="border border-ink bg-surface p-3">
-              <dd className="font-display text-3xl">{reviews.length}</dd>
-              <dt className="text-xs sm:text-sm">reviews so far</dt>
+              <dd className="font-display text-3xl">{board ? board.total : live === 'checking' ? '…' : 0}</dd>
+              <dt className="text-xs sm:text-sm">reviews on the wall</dt>
             </div>
             <div className="border border-ink bg-surface p-3">
               <dd className="font-display text-3xl">{venues.length}</dd>
@@ -132,21 +135,26 @@ export default function HomePage() {
           </dl>
 
           <h3 className="mt-6 font-bold uppercase tracking-wide">Recent reviews</h3>
-          {reviews.length === 0 ? (
+          {recent.length === 0 ? (
             <div className="mt-2 border-2 border-dashed border-ink-muted bg-surface p-5">
               <p className="font-hand text-2xl leading-tight">
                 nobody&apos;s written on the board yet.
               </p>
               <p className="mt-1">
-                {REVIEWS_LIVE
-                  ? 'The first ticket is yours. Find your place above and tell the next person.'
+                {live === 'live'
+                  ? 'The first ticket is yours. Find your place above and tell the next person. (Every review is read by a person before it shows up here.)'
                   : "Reviews aren't open yet. When they are, the newest ones show up right here, and you'll see them before anything else on this site."}
               </p>
             </div>
           ) : (
             <div className="mt-2 space-y-3">
-              {reviews.slice(0, 5).map((r) => (
-                <ReviewCard key={r.id} review={r} />
+              {recent.map((r) => (
+                <div key={r.id}>
+                  <p className="mb-1 text-sm font-bold">
+                    {r.venueId ? <Link href={`/venues/${r.venueId}/`}>{r.venueName}</Link> : r.venueName}
+                  </p>
+                  <ReviewCard review={r} />
+                </div>
               ))}
             </div>
           )}

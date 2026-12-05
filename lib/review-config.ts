@@ -1,15 +1,13 @@
 /**
- * Review submissions: switch-on config.
+ * Review submissions config.
  *
- * To open reviews, paste a Web3Forms access key below (free, no account/password; you verify an
- * email to get the key; see /workspace/86list-research/contribution-patterns.md section 5 and the README).
- * The key is NOT a secret (Web3Forms says it is an alias for the email address, safe in client code).
- * That is the only change needed: the UI flips from "reviews open soon" to a live Send button.
+ * Reviews are stored in our own Cloudflare D1 database through Pages Functions (`/functions/api/*`).
+ * The site checks `/api/health` at runtime: on Cloudflare Pages it goes live by itself; anywhere without
+ * the API (e.g. the old GitHub Pages deploy) it honestly shows "reviews open soon" and sends nothing.
+ * REVIEWS_ENABLED is the kill switch: set to false to close the form everywhere.
  */
-export const WEB3FORMS_ACCESS_KEY = '';
+export const REVIEWS_ENABLED = true;
+export const API_BASE = '/api';
 
-/** Where "report / take down a review" requests go. Leave empty until a real inbox exists; the UI is honest about it. */
+/** Optional public email for takedown requests. Empty = we only offer the on-site report form (and say so). */
 export const TAKEDOWN_EMAIL = '';
-
-export const REVIEWS_LIVE = WEB3FORMS_ACCESS_KEY.trim().length > 0;
-export const SUBMIT_URL = 'https://api.web3forms.com/submit';

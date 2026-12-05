@@ -9,11 +9,10 @@ import {
   ratedQuestions,
   reviewRoles,
   ReviewDraft,
-  submitReview,
   TEXT_MAX,
   whenOptions,
 } from '@/lib/reviews';
-import { REVIEWS_LIVE } from '@/lib/review-config';
+import { submitReview, useReviewsLive } from '@/lib/reviews-api';
 import { ReviewRole, WorkAgain } from '@/lib/types';
 
 export type TicketVenue = {
@@ -94,6 +93,8 @@ export function ReviewTicket({
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [tried, setTried] = useState(false);
+  const [errMsg, setErrMsg] = useState('');
+  const live = useReviewsLive();
   const honey = useRef<HTMLInputElement>(null);
 
   const missing = missingRequired(d, own);
@@ -103,10 +104,14 @@ export function ReviewTicket({
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setTried(true);
-    if (missing.length > 0 || !REVIEWS_LIVE) return;
+    if (missing.length > 0 || live !== 'live') return;
     setState('sending');
-    const ok = await submitReview(d, honey.current?.checked ? 'on' : '');
-    setState(ok ? 'sent' : 'error');
+    const res = await submitReview(d, Boolean(honey.current?.checked));
+    if (res.ok) setState('sent');
+    else {
+      setErrMsg(res.error);
+      setState('error');
+    }
   }
 
   if (state === 'sent') {
@@ -363,11 +368,11 @@ export function ReviewTicket({
           )}
           {state === 'error' && (
             <p role="alert" className="mb-3 border-2 border-danger bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
-              That didn&apos;t go through (bad signal?). Your answers are still here: try again.
+              {errMsg} Your answers are still here.
             </p>
           )}
 
-          {REVIEWS_LIVE ? (
+          {live === 'live' ? (
             <button
               type="submit"
               disabled={state === 'sending'}
@@ -375,6 +380,8 @@ export function ReviewTicket({
             >
               {state === 'sending' ? 'Sending…' : 'Send the ticket'}
             </button>
+          ) : live === 'checking' ? (
+            <p className="text-sm text-ink-muted" role="status">Checking the line…</p>
           ) : (
             <>
               <button
