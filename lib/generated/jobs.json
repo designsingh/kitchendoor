@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T05:59:45-05:00",
+ "generatedAt": "2026-12-05T05:56:37-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 108
+   "count": 107
   },
   {
    "name": "Employer careers sites via Workable (JOEY Restaurants)",
@@ -18,6 +18,254 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jb-50866579",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50866579",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Ocean Palate Brampton",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6P 4N4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 18.56,
+    "max": 18.56,
+    "unit": "hour",
+    "text": "$18.56 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-18",
+   "summary": "Education: No degree, certificate or diploma. Tasks: Determine the size of food portions and costs. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Manage kitchen operations. Work conditions and physical capabilities: Attention to detail. Personal suitability: Initiative. Judgement. Organized. Reliability. Experience: 7 months to less than 1 year.",
+   "vacancies": 3,
+   "employerSite": null,
+   "venueId": "ocean-palate-brampton-l6p-4n4"
+  },
+  {
+   "id": "jb-50866570",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50866570",
+   "title": "head chef",
+   "role": "chef",
+   "employer": "Atrium Boutique Inc.",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": "5420 North Service RD suite 104",
+    "postalCode": "L7L 6C7",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Permanent employment Part time leading to full time",
+   "pay": {
+    "min": 37.0,
+    "max": 40.0,
+    "unit": "hour",
+    "text": "$37.00 to $40.00 hourly (To be negotiated)"
+   },
+   "workHours": "30 to 44 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-25",
+   "summary": "Education: College, CEGEP or other non-university certificate or diploma from a program of 1 year to 2 years. or equivalent experience. Screening questions: Are you available for shift or on-call work?. Are you currently a student?. Do you have experience working in this field?. Experience: 2 years to less than 3 years. Support for persons with disabilities: Provides physical accessibility accommodations (for example: ramps, elevators, etc.). Support for mature workers: Applies hiring policies that discourage age discrimination . Supports for visible minorities: Applies hiring policies that discourage discrimination against members of visible minorities (for example: anonymizing the hiring process, etc.).",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "atrium-boutique-inc-l7l-6c7"
+  },
+  {
+   "id": "jb-50865954",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865954",
+   "title": "executive sous-chef",
+   "role": "chef",
+   "employer": "Riley's Fish & Steak Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "155 Wellington Street West",
+    "postalCode": "M5V 3L3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 38.4,
+    "max": 38.4,
+    "unit": "hour",
+    "text": "$38.40 hourly"
+   },
+   "workHours": "30 to 45 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-18",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Noisy. Hot. Non-smoking. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: More than 20 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Experience: 3 years to less than 5 years. Employment terms options: To be determined. Health benefits: Dental plan. Health care plan. Paramedical services coverage. Vision care benefits. Financial benefits: Gratuities. Other benefits: Other benefits.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "rileys-fish-steak-toronto-m5v-3l3"
+  },
+  {
+   "id": "jb-50865950",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865950",
+   "title": "chef de cuisine",
+   "role": "chef",
+   "employer": "Riley's Fish & Steak Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M5V 3L3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 38.4,
+    "max": 38.4,
+    "unit": "hour",
+    "text": "$38.40 hourly"
+   },
+   "workHours": "30 to 45 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-18",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Noisy. Hot. Non-smoking. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: More than 20 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Area of work experience: Manager. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Experience: 3 years to less than 5 years. Employment terms options: To be determined. Health benefits: Dental plan. Health care plan. Paramedical services coverage. Vision care benefits. Financial benefits: Gratuities. Other benefits: Other benefits.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "rileys-fish-steak-toronto-m5v-3l3"
+  },
+  {
+   "id": "jb-50865928",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865928",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Bombay Vintage Inc.",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L7L 6M6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-25",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Cuisine specialties: East Indian. Security and safety: Criminal record check. Transportation/travel information: Own transportation. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Dependability. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Time management. Employment terms options: Evening. Experience: 2 years to less than 3 years. Employment terms options: Flexible hours. Morning. Day. Weekend.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "bombay-vintage-inc-l7l-6m6"
+  },
+  {
+   "id": "jb-50865773",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865773",
+   "title": "kitchen helper",
+   "role": "dishwasher",
+   "employer": "Epicure Catering Incorporated",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": "127 Manville Road",
+    "postalCode": "M1L 4J7",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Permanent employment Part time leading to full time",
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-18",
+   "summary": "Education: Secondary (high) school graduation certificate. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Early morning. Experience: 1 year to less than 2 years. Other benefits: Team building opportunities. Parking available.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "epicure-catering-incorporated-m1l-4j7"
+  },
+  {
+   "id": "jb-50865571",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865571",
+   "title": "chef",
+   "role": "chef",
+   "employer": "Nirvana The Flavours of India",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "35 Brunel Road",
+    "postalCode": "L4Z 3E8",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.0,
+    "max": 36.0,
+    "unit": "hour",
+    "text": "$36.00 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-25",
+   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Work conditions and physical capabilities: Fast-paced environment. Tight deadlines. Physically demanding. Standing for extended periods. Personal suitability: Flexibility. Organized. Reliability. Team player. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. Day. Weekend.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "nirvana-the-flavours-of-india-l4z-3e8"
+  },
+  {
+   "id": "jb-50865351",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865351",
+   "title": "sous-chef",
+   "role": "chef",
+   "employer": "FRATELLI MOLINARO RISTORANTE LTD.",
+   "location": {
+    "city": "Bolton",
+    "neighbourhood": null,
+    "street": "17 Queen north",
+    "postalCode": "L7E 1C1",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-04",
+   "validThrough": "2026-12-25",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Noisy. Hot. Work setting: Restaurant. Urban area. Ranks of chefs: Sous-chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Cuisine specialties: Italian cuisine. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Night. Day. Weekend. Other benefits: Other benefits.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "fratelli-molinaro-ristorante-ltd-l7e-1c1"
+  },
   {
    "id": "jb-50862386",
    "source": "Job Bank",
@@ -1647,37 +1895,6 @@
    "venueId": "mustard-garden-l9t-7h5"
   },
   {
-   "id": "jb-50771936",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50771936",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "DESI MANDI",
-   "location": {
-    "city": "Burlington",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L7P 0A2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.75,
-    "max": 37.75,
-    "unit": "hour",
-    "text": "$37.75 hourly"
-   },
-   "workHours": "30 to 35 hours per week",
-   "postedDate": "2026-11-20",
-   "validThrough": "2026-12-04",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Supermarket/grocery store. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Recruit and hire staff. Manage kitchen operations. Cuisine specialties: South Indian. Vegetarian. Halal. Transportation/travel information: Own transportation. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Handling heavy loads. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Dependability. Excellent oral communication. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Time management. Employment terms options: Early morning. Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Morning. Night. On call. Day. Weekend. Overtime required. Other benefits: Free parking available.",
-   "vacancies": 3,
-   "employerSite": null,
-   "venueId": "desi-mandi-l7p-0a2"
-  },
-  {
    "id": "jb-50771514",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -2200,37 +2417,6 @@
    "venueId": "fresh-bite-meat-l6p-3w4"
   },
   {
-   "id": "jb-50727788",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50727788",
-   "title": "sous-chef",
-   "role": "chef",
-   "employer": "Tutto Pronto",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": null,
-    "postalCode": "M5M 3Y6",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "30 hours per week",
-   "postedDate": "2026-11-14",
-   "validThrough": "2026-12-04",
-   "summary": "Education: Secondary (high) school graduation certificate. Work site environment: Noisy. Odours. Hot. Cold/refrigerated. Work setting: Restaurant. Catering firm. Ranks of chefs: Sous-chef. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Supervision: 5-10 people. Cuisine specialties: Italian cuisine. Work conditions and physical capabilities: Fast-paced environment. Physically demanding. Combination of sitting, standing, walking. Standing for extended periods. Personal suitability: Leadership. Excellent oral communication. Initiative. Organized. Reliability. Team player. Experience: 2 years to less than 3 years.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "tutto-pronto-m5m-3y6"
-  },
-  {
    "id": "jb-50727782",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -2291,37 +2477,6 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "boston-pizza-m8z-1v1"
-  },
-  {
-   "id": "jb-50722677",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50722677",
-   "title": "dishwasher",
-   "role": "dishwasher",
-   "employer": "Restaurant",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5H 3Y2",
-    "region": "ON"
-   },
-   "employmentType": "part-time",
-   "employmentTypeText": "Permanent employment Part time",
-   "pay": {
-    "min": 17.95,
-    "max": 17.95,
-    "unit": "hour",
-    "text": "$17.95 hourly"
-   },
-   "workHours": "20 to 25 hours per week",
-   "postedDate": "2026-11-13",
-   "validThrough": "2026-12-04",
-   "summary": "Education: No degree, certificate or diploma. Tasks: Scour pots and pans. Prepare, heat and finish simple food items. Stock refrigerators and salad bars. Use manual and electrical appliances to clean, peel, slice and trim foodstuffs. Clean and sanitize kitchen including work surfaces, cupboards, storage areas, appliances and equipment. Handle and store cleaning products. Receive, unpack and store supplies in refrigerators, freezers, cupboards and other storage areas. Remove kitchen garbage and trash. Sweep, mop, wash and polish floors. Wash, peel and cut vegetables and fruit. Transportation/travel information: Public transportation is available. Screening questions: Do you have experience working in this field?. Experience: No experience (will train). Employment terms options: Day.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": null
   },
   {
    "id": "jb-50721723",
@@ -3017,142 +3172,18 @@
    "venueId": "banjara-indian-cuisine-m6g-1l7"
   },
   {
-   "id": "jb-50663396",
+   "id": "jb-50667263",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50663396",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50667263",
    "title": "cook",
    "role": "line-cook",
-   "employer": "JAY BHAVANI VADAPAV",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Scarborough",
-    "street": null,
-    "postalCode": "M1H 2Y2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.5,
-    "max": 37.5,
-    "unit": "hour",
-    "text": "$37.50 hourly"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-04",
-   "validThrough": "2026-12-16",
-   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Cuisine specialties: West Indian. Security and safety: Criminal record check. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Dependability. Excellent oral communication. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Time management. Experience: 1 year to less than 2 years. Support for persons with disabilities: Provides awareness training to employees to create a welcoming work environment for persons with disabilities. Support for newcomers and refugees: Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for youths: Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers . Support for mature workers: Provides staff with awareness training to create a welcoming work environment for mature workers . Supports for visible minorities: Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "jay-bhavani-vadapav-m1h-2y2"
-  },
-  {
-   "id": "jb-50663032",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50663032",
-   "title": "head chef",
-   "role": "chef",
-   "employer": "Cheese Boutique",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "45 RIPLEY AVE",
-    "postalCode": "M6S 3P2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 39.0,
-    "unit": "hour",
-    "text": "$37.00 to $39.00 hourly (To be negotiated)"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-04",
-   "validThrough": "2026-12-08",
-   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Personal suitability: Leadership. Organized. Team player. Government programs: Recognized employer. Employment terms options: Evening. Shift. Experience: 2 years to less than 3 years. Employment terms options: Morning. Day.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "cheese-boutique-m6s-3p2"
-  },
-  {
-   "id": "jb-50663027",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50663027",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "HAPPY SINGH",
+   "employer": "Kesar Sweets and Restaurant Inc.",
    "location": {
     "city": "Brampton",
     "neighbourhood": null,
     "street": null,
-    "postalCode": "L6Y 5L8",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 17.95,
-    "max": 20.35,
-    "unit": "hour",
-    "text": "$17.95 to $20.35 hourly (To be negotiated)"
-   },
-   "workHours": "32 hours per week",
-   "postedDate": "2026-11-04",
-   "validThrough": "2026-12-14",
-   "summary": "Education: No degree, certificate or diploma. Tasks: Determine the size of food portions and costs. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Morning. Support for newcomers and refugees: Offers mentorship programs that pair newcomers and/or refugees with experienced employees . Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Does not require Canadian work experience. Support for youths: Offers mentorship, coaching and/or networking opportunities for youth. Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers . Facilitates access to Elders who can offer support and guidance to Indigenous workers . Supports for visible minorities: Offers mentorship programs that pair members of visible minorities with experienced employees. Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
-   "vacancies": 4,
-   "employerSite": null,
-   "venueId": "happy-singh-l6y-5l8"
-  },
-  {
-   "id": "jb-50663022",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50663022",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "MISHREE",
-   "location": {
-    "city": "Richmond Hill",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L4B 3B4",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.0,
-    "max": 38.0,
-    "unit": "hour",
-    "text": "$36.00 to $38.00 hourly (To be negotiated)"
-   },
-   "workHours": "32 hours per week",
-   "postedDate": "2026-11-04",
-   "validThrough": "2026-12-14",
-   "summary": "Education: No degree, certificate or diploma. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Employment terms options: Early morning. Evening. Experience: 2 years to less than 3 years.",
-   "vacancies": 4,
-   "employerSite": null,
-   "venueId": "mishree-l4b-3b4"
-  },
-  {
-   "id": "jb-50660882",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50660882",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "SILVER SPOON TAKE OUT & CATERING ERIN MILLS",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "4099 Erin Mills Parkway",
-    "postalCode": "L5L 3P9",
+    "postalCode": "L7A 3R9",
     "region": "ON"
    },
    "employmentType": "full-time",
@@ -3163,44 +3194,13 @@
     "unit": "hour",
     "text": "$37.00 hourly"
    },
-   "workHours": "35 to 40 hours per week",
-   "postedDate": "2026-11-04",
-   "validThrough": "2026-12-16",
-   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Cuisine specialties: South Indian. East Indian. Halal. Personal suitability: Dependability. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Time management. Experience: 2 years to less than 3 years. Employment terms options: Overtime available.",
-   "vacancies": 2,
+   "workHours": "40 hours per week",
+   "postedDate": "2026-11-05",
+   "validThrough": "2026-12-18",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Cuisine specialties: East Indian. Vegetarian. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Morning. Night. Day. Weekend. Other benefits: Other benefits. Parking available. Support for persons with disabilities: Participates in a government or community program or initiative that supports persons with disabilities . Support for newcomers and refugees: Participates in a government or community program or initiative that supports newcomers and/or refugees. Support for youths: Participates in a government or community program or initiative that supports youth employment. Support for Indigenous people: Participates in a government or community program or initiative that supports Indigenous people.",
+   "vacancies": 7,
    "employerSite": null,
-   "venueId": "silver-spoon-take-out-catering-erin-mills-l5l-3p9"
-  },
-  {
-   "id": "jb-50660639",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50660639",
-   "title": "ethnic food cook",
-   "role": "line-cook",
-   "employer": "MAGADHI",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L5N 4H4",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "32 hours per week",
-   "postedDate": "2026-11-04",
-   "validThrough": "2026-12-08",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Cuisine specialties: South Indian. Work conditions and physical capabilities: Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Personal suitability: Excellent oral communication. Flexibility. Organized. Time management. Employment terms options: Early morning. Evening. Experience: 2 years to less than 3 years. Employment terms options: Morning. Night. Day. Weekend. Overtime available.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "magadhi-l5n-4h4"
+   "venueId": "kesar-sweets-and-restaurant-inc-l7a-3r9"
   }
  ],
  "venues": [
@@ -3302,6 +3302,21 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L5V 0A5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "atrium-boutique-inc-l7l-6c7",
+   "name": "Atrium Boutique Inc.",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": "5420 North Service RD suite 104",
+    "postalCode": "L7L 6C7"
    },
    "officialSite": null,
    "sources": [
@@ -3415,6 +3430,21 @@
    "jobCount": 1
   },
   {
+   "id": "bombay-vintage-inc-l7l-6m6",
+   "name": "Bombay Vintage Inc.",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L7L 6M6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "borgata-event-centre-l4k-4l8",
    "name": "Borgata Event Centre",
    "location": {
@@ -3475,21 +3505,6 @@
    "jobCount": 1
   },
   {
-   "id": "cheese-boutique-m6s-3p2",
-   "name": "Cheese Boutique",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "45 RIPLEY AVE",
-    "postalCode": "M6S 3P2"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "chefs-table-m3c-1t5",
    "name": "Chef's Table",
    "location": {
@@ -3533,21 +3548,6 @@
     "Job Bank"
    ],
    "jobCount": 4
-  },
-  {
-   "id": "desi-mandi-l7p-0a2",
-   "name": "DESI MANDI",
-   "location": {
-    "city": "Burlington",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L7P 0A2"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
   },
   {
    "id": "east-side-marios-newmarket-l9n-0a2",
@@ -3595,6 +3595,21 @@
    "jobCount": 1
   },
   {
+   "id": "epicure-catering-incorporated-m1l-4j7",
+   "name": "Epicure Catering Incorporated",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": "127 Manville Road",
+    "postalCode": "M1L 4J7"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "fidaa-authentic-hyderabadi-kitchen-l6y-6b8",
    "name": "Fidaa Authentic Hyderabadi Kitchen",
    "location": {
@@ -3617,6 +3632,21 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L4K 1J1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "fratelli-molinaro-ristorante-ltd-l7e-1c1",
+   "name": "FRATELLI MOLINARO RISTORANTE LTD.",
+   "location": {
+    "city": "Bolton",
+    "neighbourhood": null,
+    "street": "17 Queen north",
+    "postalCode": "L7E 1C1"
    },
    "officialSite": null,
    "sources": [
@@ -3677,21 +3707,6 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "M5B 2H9"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "happy-singh-l6y-5l8",
-   "name": "HAPPY SINGH",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6Y 5L8"
    },
    "officialSite": null,
    "sources": [
@@ -3775,13 +3790,13 @@
    "jobCount": 1
   },
   {
-   "id": "jay-bhavani-vadapav-m1h-2y2",
-   "name": "JAY BHAVANI VADAPAV",
+   "id": "kesar-sweets-and-restaurant-inc-l7a-3r9",
+   "name": "Kesar Sweets and Restaurant Inc.",
    "location": {
-    "city": "Toronto",
-    "neighbourhood": "Scarborough",
+    "city": "Brampton",
+    "neighbourhood": null,
     "street": null,
-    "postalCode": "M1H 2Y2"
+    "postalCode": "L7A 3R9"
    },
    "officialSite": null,
    "sources": [
@@ -3850,21 +3865,6 @@
    "jobCount": 1
   },
   {
-   "id": "magadhi-l5n-4h4",
-   "name": "MAGADHI",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L5N 4H4"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "marche-leos-market-m5a-0v8",
    "name": "Marche Leo's Market",
    "location": {
@@ -3902,21 +3902,6 @@
     "neighbourhood": null,
     "street": "B9-5969 McAdam Road",
     "postalCode": "L4Z 1N9"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "mishree-l4b-3b4",
-   "name": "MISHREE",
-   "location": {
-    "city": "Richmond Hill",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L4B 3B4"
    },
    "officialSite": null,
    "sources": [
@@ -4000,6 +3985,21 @@
    "jobCount": 1
   },
   {
+   "id": "nirvana-the-flavours-of-india-l4z-3e8",
+   "name": "Nirvana The Flavours of India",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "35 Brunel Road",
+    "postalCode": "L4Z 3E8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "nova-pastry-bakery-royal-meats-l5a-2y5",
    "name": "Nova Pastry Bakery & Royal Meats",
    "location": {
@@ -4007,6 +4007,21 @@
     "neighbourhood": null,
     "street": "3635 Cawthra Road",
     "postalCode": "L5A 2Y5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "ocean-palate-brampton-l6p-4n4",
+   "name": "Ocean Palate Brampton",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6P 4N4"
    },
    "officialSite": null,
    "sources": [
@@ -4180,6 +4195,21 @@
    "jobCount": 1
   },
   {
+   "id": "rileys-fish-steak-toronto-m5v-3l3",
+   "name": "Riley's Fish & Steak Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "155 Wellington Street West",
+    "postalCode": "M5V 3L3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 2
+  },
+  {
    "id": "royal-paan-l6y-0e3",
    "name": "ROYAL PAAN",
    "location": {
@@ -4232,21 +4262,6 @@
     "neighbourhood": "North York",
     "street": null,
     "postalCode": "M2H 3H7"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "silver-spoon-take-out-catering-erin-mills-l5l-3p9",
-   "name": "SILVER SPOON TAKE OUT & CATERING ERIN MILLS",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "4099 Erin Mills Parkway",
-    "postalCode": "L5L 3P9"
    },
    "officialSite": null,
    "sources": [
@@ -4463,21 +4478,6 @@
     "Job Bank"
    ],
    "jobCount": 2
-  },
-  {
-   "id": "tutto-pronto-m5m-3y6",
-   "name": "Tutto Pronto",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": null,
-    "postalCode": "M5M 3Y6"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
   },
   {
    "id": "valenca-importers-exporters-ltd-m6n-2h8",
