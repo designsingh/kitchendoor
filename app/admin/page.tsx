@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { API_BASE } from '@/lib/review-config';
 
 type Row = Record<string, string | number | null>;
-type Queue = { reviews: Row[]; suggestions: Row[]; reports: Row[]; counts: { status: string; n: number }[] };
+type Queue = { reviews: Row[]; suggestions: Row[]; reports: Row[]; featured: Row[]; counts: { status: string; n: number }[] };
 
 const KEY = '86list.adminKey';
 
@@ -125,6 +125,31 @@ export default function AdminPage() {
             <div className="mt-3 flex gap-2">
               <button disabled={busy === s.id} className={`${btn} bg-success-soft`} onClick={() => act('suggestion', String(s.id), 'approve')}>Exists: approve</button>
               <button disabled={busy === s.id} className={`${btn} bg-danger-soft`} onClick={() => act('suggestion', String(s.id), 'reject')}>Reject</button>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <h2 className="mt-8 font-bold uppercase tracking-wide">Featured requests ({q?.featured.length ?? '…'})</h2>
+      {q && q.featured.length === 0 && <p className="mt-2 border-2 border-dashed border-ink-muted p-3">Nothing open.</p>}
+      <div className="mt-2 space-y-3">
+        {q?.featured.map((f) => (
+          <article key={String(f.id)} className="border-2 border-ink bg-surface p-3 text-sm">
+            <p className="font-bold">
+              {f.business_name} <span className={f.status === 'pending' ? 'text-door' : 'text-ink-muted'}>[{f.status}]</span>
+            </p>
+            <p>{f.job_title} ({f.role}) · {f.created_at}</p>
+            <p>
+              {f.contact_name} · <a href={`mailto:${f.contact_email}`}>{f.contact_email}</a>
+              {f.phone ? ` · ${f.phone}` : ''}
+            </p>
+            {f.job_link && <p className="break-all text-ink-muted">{f.job_link}</p>}
+            {f.notes && <p className="mt-1 whitespace-pre-wrap border-l-4 border-line pl-3">{f.notes}</p>}
+            <div className="mt-3 flex flex-wrap gap-2">
+              {f.status === 'pending' && (
+                <button disabled={busy === f.id} className={`${btn} bg-success-soft`} onClick={() => act('featured', String(f.id), 'contacted')}>Mark contacted</button>
+              )}
+              <button disabled={busy === f.id} className={btn} onClick={() => act('featured', String(f.id), 'closed')}>Close</button>
             </div>
           </article>
         ))}

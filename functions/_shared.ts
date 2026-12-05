@@ -1,5 +1,6 @@
 // Shared helpers for 86list Pages Functions. No route handlers in this file.
 import generated from '../lib/generated/jobs.json';
+import reviewed from '../lib/generated/reviewed-venues.json';
 
 export interface Env {
   DB: D1Database;
@@ -7,9 +8,11 @@ export interface Env {
   RL_SALT?: string;
 }
 
-type GenVenue = { id: string; name: string; location: { neighbourhood?: string | null; city: string } };
-const venueList = (generated as unknown as { venues: GenVenue[] }).venues;
-export const venuesById = new Map(venueList.map((v) => [v.id, v]));
+type GenVenue = { id: string; name: string; location: { neighbourhood?: string | null; city: string; street?: string | null; postalCode?: string | null } };
+type GenVenueFull = GenVenue & { officialSite?: string | null; sources?: string[] };
+// current postings + archived venues that have reviews (same union the site is built from)
+const venueList = [...(generated as unknown as { venues: GenVenueFull[] }).venues, ...(reviewed as unknown as GenVenueFull[])];
+export const venuesById = new Map(venueList.map((v) => [v.id, v] as const));
 
 export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'other-boh', 'other-foh'];
 export const WHENS = ['now', 'under-1y', '1-3y'];
@@ -84,7 +87,7 @@ export async function rateKey(request: Request, env: Env): Promise<string> {
 }
 
 /** true if this key already made `limit` rows in `table` within the last `minutes`. */
-export async function overLimit(env: Env, table: 'reviews' | 'venue_suggestions' | 'reports', key: string, limit: number, minutes: number): Promise<boolean> {
+export async function overLimit(env: Env, table: 'reviews' | 'venue_suggestions' | 'reports' | 'featured_requests', key: string, limit: number, minutes: number): Promise<boolean> {
   const since = new Date(Date.now() - minutes * 60_000).toISOString().slice(0, 19) + 'Z';
   const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE rl_key = ?1 AND created_at >= ?2`)
     .bind(key, since)
@@ -148,7 +151,7 @@ export function publicReview(r: ReviewRow) {
 }
 
 /** Site-wide flood guard, independent of IP (some networks rotate egress IPs per request). */
-export async function floodGuard(env: Env, table: 'reviews' | 'venue_suggestions' | 'reports', limit: number, minutes: number): Promise<boolean> {
+export async function floodGuard(env: Env, table: 'reviews' | 'venue_suggestions' | 'reports' | 'featured_requests', limit: number, minutes: number): Promise<boolean> {
   const since = new Date(Date.now() - minutes * 60_000).toISOString().slice(0, 19) + 'Z';
   const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE created_at >= ?1`).bind(since).first<{ n: number }>();
   return (row?.n ?? 0) >= limit;

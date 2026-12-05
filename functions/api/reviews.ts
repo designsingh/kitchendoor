@@ -58,12 +58,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   // Venue: a listed one (validated against the deployed venue list) or a new suggestion.
   let venueSlug: string | null = null;
   let venueName: string;
+  let snapshot: string | null = null;
   let newVenue: { name: string; area: string; address: string | null } | null = null;
   if (typeof b.venue_id === 'string' && b.venue_id) {
     const v = venuesById.get(b.venue_id);
     if (!v) return bad("We couldn't find that place. Refresh the page and try again.");
     venueSlug = v.id;
     venueName = v.name;
+    snapshot = JSON.stringify({ id: v.id, name: v.name, location: v.location, officialSite: (v as { officialSite?: string | null }).officialSite ?? null, sources: (v as { sources?: string[] }).sources ?? [] });
   } else {
     const nv = (b.new_venue ?? {}) as Record<string, unknown>;
     const name = str(nv.name, 80), area = str(nv.area, 60), address = str(nv.address, 120);
@@ -94,9 +96,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   stmts.push(
     env.DB.prepare(
       `INSERT INTO reviews (id, venue_slug, suggestion_id, venue_name, role, worked_when, overall, pay, tips, tips_none,
-         scheduling, management, safety, again, body, own_experience, rl_key)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 1, ?16)`
-    ).bind(id, venueSlug, suggestionId, venueName, role, when, overall, pay, tips, tipsNone ? 1 : 0, scheduling, management, safety, again, body, key)
+         scheduling, management, safety, again, body, own_experience, rl_key, venue_snapshot)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 1, ?16, ?17)`
+    ).bind(id, venueSlug, suggestionId, venueName, role, when, overall, pay, tips, tipsNone ? 1 : 0, scheduling, management, safety, again, body, key, snapshot)
   );
   await env.DB.batch(stmts);
   return json({ ok: true, id, status: 'pending' }, 201);

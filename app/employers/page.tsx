@@ -1,12 +1,46 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { SiteShell } from '@/components/SiteShell';
 import { roleLabels } from '@/lib/filters';
 import { loadEmployerDraft, saveEmployerDraft } from '@/lib/demo-storage';
+import { submitFeatured, useReviewsLive } from '@/lib/reviews-api';
+
+const EMAIL_RE = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/;
+
+type FeaturedForm = {
+  business_name: string;
+  contact_name: string;
+  contact_email: string;
+  phone: string;
+  job_title: string;
+  role: string;
+  job_link: string;
+  notes: string;
+};
+const emptyFeatured: FeaturedForm = {
+  business_name: '',
+  contact_name: '',
+  contact_email: '',
+  phone: '',
+  job_title: '',
+  role: '',
+  job_link: '',
+  notes: '',
+};
+
+const input = 'mt-1 h-12 w-full border border-ink bg-surface px-3 text-base text-ink';
+const label = 'block text-sm font-bold';
 
 export default function EmployersPage() {
+  const live = useReviewsLive();
+  const honey = useRef<HTMLInputElement>(null);
+  const [f, setF] = useState<FeaturedForm>(emptyFeatured);
+  const [errs, setErrs] = useState<Partial<Record<keyof FeaturedForm, string>>>({});
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [serverErr, setServerErr] = useState('');
+
   const [showBuilder, setShowBuilder] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
   const [draft, setDraft] = useState({
@@ -20,302 +54,290 @@ export default function EmployersPage() {
   });
 
   useEffect(() => {
-    const existing = loadEmployerDraft();
-    if (existing) {
-      setDraft({
-        title: existing.title,
-        role: existing.role,
-        payMin: existing.payMin,
-        payMax: existing.payMax,
-        tipPolicy: existing.tipPolicy,
-        usesAi: existing.usesAi,
-        isVacancy: existing.isVacancy,
-      });
-    }
+    // restore a locally saved draft after hydration
+    void Promise.resolve().then(() => {
+      const existing = loadEmployerDraft();
+      if (existing) {
+        setDraft({
+          title: existing.title,
+          role: existing.role,
+          payMin: existing.payMin,
+          payMax: existing.payMax,
+          tipPolicy: existing.tipPolicy,
+          usesAi: existing.usesAi,
+          isVacancy: existing.isVacancy,
+        });
+      }
+    });
   }, []);
+
+  function validate(): Partial<Record<keyof FeaturedForm, string>> {
+    const e: Partial<Record<keyof FeaturedForm, string>> = {};
+    if (f.business_name.trim().length < 2) e.business_name = 'Business or venue name is required.';
+    if (f.contact_name.trim().length < 2) e.contact_name = 'Contact name is required.';
+    if (!EMAIL_RE.test(f.contact_email.trim())) e.contact_email = 'Enter a valid email address.';
+    if (f.job_title.trim().length < 2) e.job_title = 'Job title is required.';
+    if (!f.role) e.role = 'Pick a role.';
+    if (f.job_link.trim() && !/^https?:\/\//i.test(f.job_link.trim())) e.job_link = 'Link must start with http:// or https://';
+    return e;
+  }
+
+  async function onFeatured(e: React.FormEvent) {
+    e.preventDefault();
+    setServerErr('');
+    const v = validate();
+    setErrs(v);
+    if (Object.keys(v).length || live !== 'live') return;
+    setState('sending');
+    const t = (s: string) => s.trim() || undefined;
+    const r = await submitFeatured({
+      business_name: f.business_name.trim(),
+      contact_name: f.contact_name.trim(),
+      contact_email: f.contact_email.trim(),
+      phone: t(f.phone),
+      job_title: f.job_title.trim(),
+      role: f.role,
+      job_link: t(f.job_link),
+      notes: t(f.notes),
+      botcheck: Boolean(honey.current?.checked),
+    });
+    if (r.ok) setState('sent');
+    else {
+      setServerErr(r.error);
+      setState('error');
+    }
+  }
 
   function saveDraft(e: React.FormEvent) {
     e.preventDefault();
-    saveEmployerDraft({
-      ...draft,
-      updatedAt: new Date().toISOString(),
-    });
+    saveEmployerDraft({ ...draft, updatedAt: new Date().toISOString() });
     setSavedNote(true);
     setTimeout(() => setSavedNote(false), 2500);
   }
 
-  const inputClass =
-    'mt-1.5 h-11 w-full rounded-lg border border-line bg-surface px-3 text-sm text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-door';
+  const err = (k: keyof FeaturedForm) =>
+    errs[k] ? (
+      <span role="alert" className="mt-1 block text-sm font-bold text-danger">
+        {errs[k]}
+      </span>
+    ) : null;
 
   return (
     <SiteShell>
-      <div className="border-b border-line bg-gradient-to-b from-door-soft/80 to-cream">
-        <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-door">
-            For employers
-          </p>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl text-ink sm:text-5xl">
-            Post jobs workers can trust.
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-            Free Ontario-aware posting builder with pay ranges, tip policy, and AI-use disclosure —
-            plus a Featured boost when you need to fill a shift fast.
+      <div className="border-b-2 border-ink">
+        <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
+          <p className="font-hand text-3xl leading-none text-door">for owners &amp; managers</p>
+          <h1 className="mt-1 font-display text-4xl sm:text-5xl">Hiring? Get your job seen.</h1>
+          <p className="mt-3 max-w-2xl text-lg">
+            Post free with clear pay and tips (workers look for that first), or ask for a Featured
+            spot when you need to fill a shift fast.
           </p>
         </div>
       </div>
 
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
-        <section className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <h2 className="font-display text-3xl text-ink">Free posting builder</h2>
-            <span className="rounded-full bg-success-soft px-3 py-1 text-xs font-semibold text-success">
-              Always free
-            </span>
-          </div>
-          <p className="mt-3 max-w-2xl text-ink-soft">
-            Guided fields so your listing is transparent on pay and tips — the intel hospitality
-            workers actually search for.
-          </p>
-          <p className="mt-3 rounded-lg bg-warning-soft px-3 py-2 text-xs font-medium text-warning inline-block">
-            Demo: not saved to a server — localStorage only.
+      <div className="mx-auto max-w-3xl space-y-10 px-4 py-8 sm:px-6">
+        {/* Featured request */}
+        <section id="featured" aria-labelledby="feat-h">
+          <h2 id="feat-h" className="font-display text-3xl">
+            Featured listing: $49 CAD / 7 days
+          </h2>
+          <p className="mt-2">
+            We set this up by hand for now: your job goes to the top of the jobs list with a
+            Featured badge for 7 days. Ask below, and we&apos;ll follow up with a $49 CAD payment
+            link or invoice. <strong>Nothing is charged on this site.</strong>
           </p>
 
-          <div className="mt-8 grid gap-8 md:grid-cols-2">
-            <ul className="space-y-3 text-sm text-ink-soft">
-              {[
-                'Pay range (hourly or salary) — Ontario minimum wage $17.95/hr',
-                'Tip policy: tip-out %, tip pool, whether tips are withheld',
-                'AI-use statement for hiring (Bill 149-style disclosure)',
-                'Vacancy confirmation (real opening, not a résumé bank)',
-                'Shift meal, scheduling notice, and employment type',
-              ].map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="mt-0.5 text-success" aria-hidden>
-                    ✓
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="rounded-xl border border-warning/30 bg-warning-soft/60 p-5">
-              <h3 className="text-sm font-semibold text-warning">Ontario 2026 pay transparency</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-                Ontario’s pay-transparency rules for job postings apply to{' '}
-                <strong className="text-ink">employers with 25 or more employees</strong>. Expected
-                compensation ranges must be shown;{' '}
-                <strong className="text-ink">tips are excluded from the pay range</strong>. 86list
-                still encourages every venue — including smaller ones — to disclose wages and
-                tip policy. Current Ontario general minimum wage is{' '}
-                <span className="font-mono font-semibold text-ink">$17.95/hr</span>.
+          {live === 'checking' ? (
+            <p className="mt-4 text-ink-muted" role="status">Checking the line…</p>
+          ) : live !== 'live' ? (
+            <div className="mt-4 border-2 border-dashed border-ink-muted bg-surface p-4" role="status">
+              <p className="font-bold">Featured requests are opening soon.</p>
+              <p className="mt-1 text-sm">
+                This version of the site can&apos;t take requests yet, so there&apos;s nothing to
+                send and nothing is saved.
               </p>
             </div>
-          </div>
-
-          {!showBuilder ? (
-            <button
-              type="button"
-              onClick={() => setShowBuilder(true)}
-              className="mt-8 inline-flex h-12 items-center rounded-xl bg-door px-6 text-sm font-semibold text-white shadow-door hover:bg-door-hover"
-            >
-              Create free job posting
-            </button>
+          ) : state === 'sent' ? (
+            <div className="ticket mt-4 p-5" role="status">
+              <p className="font-hand text-3xl text-door">order up!</p>
+              <h3 className="font-display text-2xl">Request received.</h3>
+              <p className="mt-2">
+                Thanks. We&apos;ll follow up by email with a $49 CAD payment link or invoice.
+                Nothing has been charged. Once it&apos;s paid, we set up your Featured spot.
+              </p>
+            </div>
           ) : (
-            <form onSubmit={saveDraft} className="mt-8 space-y-4 rounded-xl border border-line bg-surface-2 p-5">
-              <h3 className="font-display text-xl text-ink">Draft posting</h3>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="title" className="text-sm font-medium text-ink-soft">
-                    Job title
-                  </label>
-                  <input
-                    id="title"
-                    required
-                    className={inputClass}
-                    value={draft.title}
-                    onChange={(e) => setDraft({ ...draft, title: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="role" className="text-sm font-medium text-ink-soft">
-                    Role
-                  </label>
-                  <select
-                    id="role"
-                    required
-                    className={inputClass}
-                    value={draft.role}
-                    onChange={(e) => setDraft({ ...draft, role: e.target.value })}
-                  >
-                    <option value="">Select role</option>
-                    {Object.entries(roleLabels).map(([key, label]) => (
-                      <option key={key} value={key}>
-                        {label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="payMin" className="text-sm font-medium text-ink-soft">
-                    Pay min ($/hr)
-                  </label>
-                  <input
-                    id="payMin"
-                    required
-                    type="number"
-                    step="0.01"
-                    min="17.95"
-                    className={inputClass}
-                    value={draft.payMin}
-                    onChange={(e) => setDraft({ ...draft, payMin: e.target.value })}
-                  />
-                </div>
-                <div>
-                  <label htmlFor="payMax" className="text-sm font-medium text-ink-soft">
-                    Pay max ($/hr)
-                  </label>
-                  <input
-                    id="payMax"
-                    required
-                    type="number"
-                    step="0.01"
-                    min="17.95"
-                    className={inputClass}
-                    value={draft.payMax}
-                    onChange={(e) => setDraft({ ...draft, payMax: e.target.value })}
-                  />
-                </div>
+            <form onSubmit={onFeatured} noValidate className="ticket mt-4">
+              <div className="border-b-2 border-dashed border-ink-muted bg-surface-2 px-4 py-3 text-sm font-bold uppercase tracking-wide">
+                Featured request · $49 CAD · 7 days
               </div>
-              <div>
-                <label htmlFor="tipPolicy" className="text-sm font-medium text-ink-soft">
-                  Tip policy
-                </label>
-                <input
-                  id="tipPolicy"
-                  className={inputClass}
-                  placeholder="e.g. 100% kept by servers; tip-out 2% of sales"
-                  value={draft.tipPolicy}
-                  onChange={(e) => setDraft({ ...draft, tipPolicy: e.target.value })}
-                />
-              </div>
-              <label className="flex items-center gap-2 text-sm text-ink-soft">
-                <input
-                  type="checkbox"
-                  checked={draft.usesAi}
-                  onChange={(e) => setDraft({ ...draft, usesAi: e.target.checked })}
-                />
-                We use AI in hiring decisions (disclosure will appear on the posting)
-              </label>
-              <label className="flex items-center gap-2 text-sm text-ink-soft">
-                <input
-                  type="checkbox"
-                  checked={draft.isVacancy}
-                  onChange={(e) => setDraft({ ...draft, isVacancy: e.target.checked })}
-                />
-                This is an actual vacancy
-              </label>
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="submit"
-                  className="h-11 rounded-lg bg-door px-5 text-sm font-semibold text-white hover:bg-door-hover"
-                >
-                  Save draft locally
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowBuilder(false)}
-                  className="h-11 rounded-lg border border-line px-5 text-sm font-medium text-ink-soft"
-                >
-                  Close
-                </button>
-                {savedNote && (
-                  <span className="text-sm font-medium text-success" role="status">
-                    Draft saved in this browser. Demo: not saved to a server.
-                  </span>
+              <div className="space-y-4 px-4 py-5 sm:px-6">
+                <div>
+                  <label htmlFor="fb" className={label}>Business / venue name <span className="text-door">*</span></label>
+                  <input id="fb" className={input} value={f.business_name} maxLength={100} onChange={(e) => setF({ ...f, business_name: e.target.value })} />
+                  {err('business_name')}
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="fc" className={label}>Your name <span className="text-door">*</span></label>
+                    <input id="fc" className={input} value={f.contact_name} maxLength={80} autoComplete="name" onChange={(e) => setF({ ...f, contact_name: e.target.value })} />
+                    {err('contact_name')}
+                  </div>
+                  <div>
+                    <label htmlFor="fe" className={label}>Email <span className="text-door">*</span></label>
+                    <input id="fe" type="email" className={input} value={f.contact_email} maxLength={120} autoComplete="email" onChange={(e) => setF({ ...f, contact_email: e.target.value })} />
+                    {err('contact_email')}
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="fp" className={label}>Phone (optional)</label>
+                  <input id="fp" type="tel" className={input} value={f.phone} maxLength={40} autoComplete="tel" onChange={(e) => setF({ ...f, phone: e.target.value })} />
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label htmlFor="fj" className={label}>Job title <span className="text-door">*</span></label>
+                    <input id="fj" className={input} value={f.job_title} maxLength={100} onChange={(e) => setF({ ...f, job_title: e.target.value })} />
+                    {err('job_title')}
+                  </div>
+                  <div>
+                    <label htmlFor="fr" className={label}>Role <span className="text-door">*</span></label>
+                    <select id="fr" className={input} value={f.role} onChange={(e) => setF({ ...f, role: e.target.value })}>
+                      <option value="">Pick one</option>
+                      {Object.entries(roleLabels).map(([k, l]) => (
+                        <option key={k} value={k}>{l}</option>
+                      ))}
+                    </select>
+                    {err('role')}
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="fl" className={label}>Link to the posting (optional)</label>
+                  <input id="fl" type="url" className={input} value={f.job_link} maxLength={300} placeholder="https://" onChange={(e) => setF({ ...f, job_link: e.target.value })} />
+                  {err('job_link')}
+                </div>
+                <div>
+                  <label htmlFor="fn" className={label}>Anything else? (optional)</label>
+                  <textarea id="fn" rows={3} maxLength={1000} className="mt-1 w-full border border-ink bg-surface px-3 py-2 text-base" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
+                </div>
+                <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                  <label>Leave this empty <input ref={honey} type="checkbox" tabIndex={-1} autoComplete="off" /></label>
+                </div>
+                {state === 'error' && (
+                  <p role="alert" className="border-2 border-danger bg-danger-soft px-3 py-2 text-sm font-bold text-danger">
+                    {serverErr} Your answers are still here.
+                  </p>
                 )}
+                <button type="submit" disabled={state === 'sending'} className="tap w-full border-2 border-ink bg-door px-6 py-3 text-lg font-bold text-white hover:bg-door-hover disabled:opacity-60 sm:w-auto">
+                  {state === 'sending' ? 'Sending…' : 'Request a Featured spot'}
+                </button>
+                <p className="text-xs text-ink-muted">
+                  We use your contact details only to reply to this request. Asking costs nothing and
+                  doesn&apos;t commit you.
+                </p>
               </div>
             </form>
           )}
         </section>
 
-        <section className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
-            <h2 className="font-display text-3xl text-ink">Featured listing</h2>
-            <p className="mt-3 text-ink-soft">
-              Optional paid boost when you need top placement. No payment processing in this demo.
+        {/* Free builder */}
+        <section aria-labelledby="free-h" className="border-t-2 border-dashed border-ink pt-8">
+          <h2 id="free-h" className="font-display text-3xl">Free posting builder</h2>
+          <p className="mt-2">
+            Guided fields so your listing is clear on pay and tips, the stuff workers actually
+            look for.
+          </p>
+          <p className="mark-hl mt-2 inline-block text-sm font-bold">
+            Draft tool only: it saves in your browser, not on our server, and does not publish a job.
+          </p>
+          <ul className="mt-4 space-y-2 text-sm">
+            {[
+              'Pay range (hourly or salary). Ontario minimum wage is $17.95/hr',
+              'Tip policy: tip-out %, tip pool, whether tips are withheld',
+              'AI-use statement for hiring, if you use AI in hiring decisions',
+              'Vacancy confirmation (a real opening, not a résumé bank)',
+            ].map((item) => (
+              <li key={item} className="flex gap-2"><span aria-hidden>✓</span><span>{item}</span></li>
+            ))}
+          </ul>
+          <div className="mt-4 border-2 border-dashed border-ink-muted bg-surface p-4 text-sm">
+            <p className="font-bold">Ontario pay transparency</p>
+            <p className="mt-1">
+              Ontario&apos;s pay-transparency rules for job postings apply to employers with 25 or
+              more employees. Expected pay ranges must be shown, and tips are excluded from the
+              range. We encourage every venue, small ones too, to share wages and tip policy.
+              General minimum wage is $17.95/hr.
             </p>
-            <ul className="mt-6 space-y-3 text-sm text-ink-soft">
-              {[
-                'Top placement above standard listings for 7 days',
-                'Featured badge on the job card',
-                'Venue spotlight on the homepage intel strip',
-                'View analytics (placeholder in demo)',
-              ].map((item) => (
-                <li key={item} className="flex gap-2">
-                  <span className="text-door" aria-hidden>
-                    ★
-                  </span>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border-2 border-door bg-gradient-to-br from-door-soft to-surface p-6 shadow-door sm:p-8">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-door">
-                Featured tier
-              </p>
-              <p className="mt-3 font-display text-5xl text-ink">
-                $49
-                <span className="ml-2 font-ui text-lg font-medium text-ink-muted">/ 7 days</span>
-              </p>
-              <p className="mt-2 text-sm text-ink-muted">Per featured listing. Cancel anytime.</p>
-            </div>
-            <button
-              type="button"
-              onClick={() =>
-                alert('Demo: not saved — payment is not wired. No charges will be made.')
-              }
-              className="mt-8 inline-flex h-12 w-full items-center justify-center rounded-xl bg-door text-sm font-semibold text-white hover:bg-door-hover"
-            >
-              Upgrade to Featured
+          {!showBuilder ? (
+            <button type="button" onClick={() => setShowBuilder(true)} className="tap mt-5 border-2 border-ink bg-surface px-5 font-bold hover:bg-door-soft">
+              Open the draft builder
             </button>
-            <p className="mt-3 text-center text-xs text-ink-muted">
-              Demo: not saved — no payment processing
-            </p>
-          </div>
+          ) : (
+            <form onSubmit={saveDraft} className="ticket mt-5 space-y-4 p-4 sm:p-5">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="title" className={label}>Job title</label>
+                  <input id="title" required className={input} value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+                </div>
+                <div>
+                  <label htmlFor="role" className={label}>Role</label>
+                  <select id="role" required className={input} value={draft.role} onChange={(e) => setDraft({ ...draft, role: e.target.value })}>
+                    <option value="">Select role</option>
+                    {Object.entries(roleLabels).map(([k, l]) => (
+                      <option key={k} value={k}>{l}</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="payMin" className={label}>Pay min ($/hr)</label>
+                  <input id="payMin" required type="number" step="0.01" min="17.95" className={input} value={draft.payMin} onChange={(e) => setDraft({ ...draft, payMin: e.target.value })} />
+                </div>
+                <div>
+                  <label htmlFor="payMax" className={label}>Pay max ($/hr)</label>
+                  <input id="payMax" required type="number" step="0.01" min="17.95" className={input} value={draft.payMax} onChange={(e) => setDraft({ ...draft, payMax: e.target.value })} />
+                </div>
+              </div>
+              <div>
+                <label htmlFor="tipPolicy" className={label}>Tip policy</label>
+                <input id="tipPolicy" className={input} placeholder="e.g. 100% kept by servers; tip-out 2% of sales" value={draft.tipPolicy} onChange={(e) => setDraft({ ...draft, tipPolicy: e.target.value })} />
+              </div>
+              <label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[#16130E]" checked={draft.usesAi} onChange={(e) => setDraft({ ...draft, usesAi: e.target.checked })} />
+                We use AI in hiring decisions (disclosure goes on the posting)
+              </label>
+              <label className="flex items-start gap-3 text-sm">
+                <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[#16130E]" checked={draft.isVacancy} onChange={(e) => setDraft({ ...draft, isVacancy: e.target.checked })} />
+                This is an actual vacancy
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <button type="submit" className="tap border-2 border-ink bg-ink px-5 font-bold text-cream">Save draft in this browser</button>
+                <button type="button" onClick={() => setShowBuilder(false)} className="tap border-2 border-ink bg-surface px-5 font-bold">Close</button>
+                {savedNote && <span className="text-sm font-bold" role="status">Saved in this browser only.</span>}
+              </div>
+            </form>
+          )}
         </section>
 
-        <section className="mt-12">
-          <h2 className="font-display text-3xl text-ink">FAQ</h2>
-          <div className="mt-6 space-y-4">
+        <section aria-labelledby="faq-h" className="border-t-2 border-dashed border-ink pt-8">
+          <h2 id="faq-h" className="font-display text-3xl">FAQ</h2>
+          <dl className="mt-4 space-y-4">
             {[
-              {
-                q: 'Do I need to disclose tip pools?',
-                a: 'Not always legally required, but tip-out %, pool rules, and whether tips are withheld are exactly what 86list workers filter for.',
-              },
-              {
-                q: 'Who must show a pay range under Ontario 2026 rules?',
-                a: 'Employers with 25 or more employees. Tips are excluded from the stated pay range. Minimum wage is $17.95/hr.',
-              },
-              {
-                q: 'What if we use AI to screen résumés?',
-                a: 'Use the builder’s AI-use checkbox so the posting includes a clear disclosure statement.',
-              },
-            ].map((item) => (
-              <div key={item.q} className="rounded-xl border border-line bg-surface p-5">
-                <h3 className="font-semibold text-ink">{item.q}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-soft">{item.a}</p>
+              ['Do I need to disclose tip pools?', 'Not always legally required, but tip-out %, pool rules and whether tips are withheld are exactly what workers filter for.'],
+              ['Who must show a pay range under Ontario rules?', 'Employers with 25 or more employees. Tips are excluded from the stated range. Minimum wage is $17.95/hr.'],
+              ['What if we use AI to screen résumés?', 'Tick the AI-use box in the builder so the posting carries a clear disclosure.'],
+              ['Can I reply to a review of my place?', 'Yes. See the house rules for replies, disputes and takedowns.'],
+            ].map(([q, a]) => (
+              <div key={q} className="border border-ink bg-surface p-4">
+                <dt className="font-bold">{q}</dt>
+                <dd className="mt-1 text-sm">{a}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </section>
 
-        <p className="mt-10 text-center text-sm text-ink-muted">
-          <Link href="/fraud-policy/" className="font-semibold text-door">
-            Fraud policy
-          </Link>
+        <p className="text-center text-sm">
+          <Link href="/house-rules/">House rules</Link> · <Link href="/fraud-policy/">Fraud policy</Link>
         </p>
       </div>
     </SiteShell>
