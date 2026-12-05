@@ -13,10 +13,11 @@ const archivePath = 'lib/generated/reviewed-venues.json';
 const archive = new Map(JSON.parse(readFileSync(archivePath, 'utf8')).map((v) => [v.id, v]));
 const live = new Map(jobs.venues.map((v) => [v.id, v]));
 
-let rows, sugg;
+let rows, sugg, stats;
 const d1 = (sql) => JSON.parse(execFileSync('npx', ['wrangler', 'd1', 'execute', '86list', '--remote', '--json', '--command', sql], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], env: process.env }))[0].results;
 try {
   rows = d1("SELECT venue_slug, venue_name, MAX(venue_snapshot) AS snap FROM reviews WHERE venue_slug IS NOT NULL AND status IN ('pending','approved') GROUP BY venue_slug");
+  stats = d1("SELECT venue_slug, COUNT(*) AS n, AVG(overall) AS avg FROM reviews WHERE status = 'approved' AND venue_slug IS NOT NULL GROUP BY venue_slug");
   sugg = d1("SELECT id, name, area, address, slug FROM venue_suggestions WHERE status = 'approved' AND slug IS NOT NULL");
 } catch {
   console.warn('sync-reviewed-venues: could not read D1, keeping the existing archive.');
@@ -46,3 +47,9 @@ for (const id of [...archive.keys()]) if (!keep.has(id)) archive.delete(id);
 writeFileSync(archivePath, JSON.stringify([...archive.values()].sort((a, b) => a.id.localeCompare(b.id)), null, 2) + '\n');
 console.log(`reviewed venues: ${archive.size} archived (${sugg.length} approved suggestions, ${added} added, ${refreshed} refreshed from live postings, ${missing.length} unrecoverable)`);
 if (missing.length) console.warn('no snapshot for:', missing.join(', '));
+
+// Aggregate approved-review stats per venue (count + mean overall). Used at build time for AggregateRating JSON-LD
+// and page descriptions. Real approved reviews only; empty object when there are none.
+const statsOut = Object.fromEntries(stats.map((r) => [r.venue_slug, { n: r.n, avg: Math.round(r.avg * 100) / 100 }]));
+writeFileSync('lib/generated/review-stats.json', JSON.stringify(statsOut, null, 2) + '\n');
+console.log(`review stats: ${stats.length} venues with approved reviews`);

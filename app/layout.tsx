@@ -1,5 +1,6 @@
 import { SourceCapture } from '@/components/SourceCapture';
 import type { Metadata } from "next";
+import { robotsFor, SITE_URL } from "@/lib/site";
 import { Special_Elite, IBM_Plex_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 
@@ -22,28 +23,20 @@ const caveat = Caveat({
   variable: "--font-caveat",
   subsets: ["latin"],
   weight: ["600", "700"],
+  // decorative scribbles only: don't let a 75KB font compete with the page's critical resources
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://86list.ca"),
-  title: "86list: rate your restaurant job (Toronto & GTA)",
+  metadataBase: new URL(SITE_URL),
+  title: { default: '86list: rate your restaurant job (Toronto & GTA)', template: '%s | 86list' },
   description:
-    "Worked in a Toronto or GTA kitchen, bar or dining room? Rate it anonymously in about 60 seconds: pay, tips, scheduling, management, safety. No sign-up. Real jobs listed too.",
-  alternates: {
-    canonical: "/",
-  },
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: {
-      index: false,
-      follow: false,
-    },
-  },
-  other: {
-    robots: "noindex,nofollow",
-  },
+    'Worked in a Toronto or GTA kitchen, bar or dining room? Rate it anonymously in about 60 seconds: pay, tips, scheduling, management, safety. No sign-up. Real jobs listed too.',
+  // Pages set their own robots via pageMeta(); this is the fallback and follows the launch flag.
+  robots: robotsFor(true),
+  applicationName: '86list',
+  openGraph: { siteName: '86list', locale: 'en_CA', type: 'website' },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

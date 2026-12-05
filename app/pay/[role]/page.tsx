@@ -1,0 +1,101 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { SiteShell } from '@/components/SiteShell';
+import { PayByRole } from '@/components/PayByRole';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbLd } from '@/lib/jsonld';
+import { landingBySlug, payPageFor, payRoles, roleNoun, roleTitle } from '@/lib/seo';
+import { pageMeta } from '@/lib/site';
+import { JobRole } from '@/lib/types';
+
+export function generateStaticParams() {
+  return payRoles.map((role) => ({ role }));
+}
+export const dynamicParams = false;
+
+const $ = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
+
+function postedWageSentence(role: JobRole) {
+  const { stats } = payPageFor(role);
+  if (!stats.n) return `We have no current ${roleNoun[role]} postings to read wages from.`;
+  if (!stats.hourly && !stats.yearly) return `${stats.n} current ${roleNoun[role]} ${stats.n === 1 ? 'posting' : 'postings'} in the GTA, and none of them state a wage.`;
+  const parts: string[] = [];
+  if (stats.hourly) parts.push(`${stats.hourly.n} state an hourly wage between ${$(stats.hourly.low)} and ${$(stats.hourly.high)} an hour (middle of the postings ${$(stats.hourly.median)})`);
+  if (stats.yearly) parts.push(`${stats.yearly.n} state a salary between ${$(stats.yearly.low)} and ${$(stats.yearly.high)} a year`);
+  return `Of ${stats.n} current ${roleNoun[role]} postings in the GTA, ${parts.join(' and ')}. ${stats.n - stats.payStated} leave pay out.`;
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ role: string }> }): Promise<Metadata> {
+  const { role } = await params;
+  if (!payRoles.includes(role as JobRole)) return {};
+  const r = role as JobRole;
+  const d = payPageFor(r);
+  return pageMeta({
+    title: `${roleTitle(r)} pay in Toronto & the GTA: wages, tips and tip-out`,
+    description: `What does a ${roleNoun[r]} make in Toronto and the GTA? ${postedWageSentence(r)} Plus what workers report, once enough have shared.`.slice(0, 300),
+    path: `/pay/${r}/`,
+    indexable: d.indexable,
+  });
+}
+
+export default async function PayRolePage({ params }: { params: Promise<{ role: string }> }) {
+  const { role } = await params;
+  if (!payRoles.includes(role as JobRole)) notFound();
+  const r = role as JobRole;
+  const jobsPage = landingBySlug.get(r);
+  return (
+    <SiteShell>
+      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Pay', path: '/pay/' }, { name: `${roleTitle(r)} pay`, path: `/pay/${r}/` }])} />
+      <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+        <p className="font-hand text-3xl leading-none text-door">what it really pays</p>
+        <h1 className="mt-2 font-display text-4xl">{roleTitle(r)} pay in Toronto &amp; the GTA</h1>
+
+        <h2 className="mt-6 font-display text-2xl">What workers report</h2>
+        <p className="mt-2">
+          Wages, tips per shift and tip-out as shared by people who have worked as a {roleNoun[r]} in the GTA. We show a
+          median only once at least 5 people have shared, and never one person&apos;s numbers.
+        </p>
+        <PayByRole role={r} />
+        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+          <strong>Worked as a {roleNoun[r]} here?</strong> Add yours (optional, anonymous, no sign-up) when you{' '}
+          <Link href="/#rate">leave a ticket</Link>. The more people share, the more useful this page gets.
+        </p>
+
+        <h2 className="mt-8 font-display text-2xl">What employers are posting</h2>
+        <p className="mt-2">{postedWageSentence(r)}</p>
+        <p className="mt-2 text-sm text-ink-muted">
+          Posted wages are what employers wrote in their job ads (Government of Canada Job Bank), not what people actually
+          take home, and they don&apos;t include tips. Ontario&apos;s general minimum wage is $17.95/hr.
+        </p>
+        {r === 'line-cook' && (
+          <p className="mt-2 text-sm">
+            For comparison, the Government of Canada&apos;s Job Bank wage report (Labour Force Survey, 2024-25) puts the
+            median hourly wage for cooks in the Toronto Region at <strong>$18.56</strong>, with a range of $17.95 to $25.00.{' '}
+            <a href="https://www.jobbank.gc.ca/marketreport/wages-occupation/6225/geo9219" target="_blank" rel="noopener noreferrer">
+              Source: Job Bank ↗
+            </a>
+            . Some current postings state much higher wages than that survey median, so read posted ranges with care.
+          </p>
+        )}
+        {jobsPage ? (
+          <p className="mt-3">
+            <Link href={`/jobs/${r}/`} className="font-bold">See the {jobsPage.jobs.length} current {roleNoun[r]} {jobsPage.jobs.length === 1 ? 'job' : 'jobs'} →</Link>
+          </p>
+        ) : (
+          <p className="mt-3 text-sm text-ink-muted">There are no current {roleNoun[r]} postings in our data right now.</p>
+        )}
+
+        <nav aria-label="Other roles" className="mt-8 text-sm">
+          <h2 className="font-display text-xl">Other roles</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
+            {payRoles.filter((x) => x !== r).map((x) => (
+              <li key={x}><Link href={`/pay/${x}/`} className="tap inline-flex items-center">{roleTitle(x)} pay</Link></li>
+            ))}
+            <li><Link href="/pay/" className="tap inline-flex items-center">All roles</Link></li>
+          </ul>
+        </nav>
+      </article>
+    </SiteShell>
+  );
+}

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
+// Always noindex, launched or not.
 export const metadata: Metadata = {
-  title: '86list moderation',
+  title: 'Moderation',
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
 };
 

@@ -1,5 +1,13 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMeta } from '@/lib/site';
 import { SiteShell } from '@/components/SiteShell';
+
+export const metadata: Metadata = pageMeta({
+  title: 'Fraud reporting policy: fake restaurant job postings (Ontario)',
+  description: 'How to spot and report a fraudulent restaurant job posting in Ontario, and where to report employment standards violations.',
+  path: '/fraud-policy/',
+});
 
 export default function FraudPolicyPage() {
   return (
