@@ -2,7 +2,7 @@
 
 Jobs and (soon) anonymous workplace reviews for Toronto & GTA hospitality workers.
 
-**Real data only.** Every job is a real, current public posting pulled by `scripts/ingest-jobs/ingest.py` and linked to its original source. Venues are only the real employers/locations that appear in those postings. Reviews start empty; nothing is invented. The preview runs at [https://86list.ca](https://86list.ca) with `noindex` and `robots.txt` disallow.
+**Real data only.** Every job is a real, current public posting pulled by `scripts/ingest-jobs/ingest.py` and linked to its original source. Venues are only the real employers/locations that appear in those postings. Reviews start empty; nothing is invented. The site is live at [https://86list.ca](https://86list.ca).
 
 ## Refreshing job data
 
@@ -16,7 +16,7 @@ npm run build                                  # rebuild ./out with the new lib/
 - Detail-page cache: `scripts/ingest-jobs/state/` (gitignored), so daily runs only fetch new postings.
 - Sources: Government of Canada Job Bank (only postings the employer published directly on Job Bank; robots.txt Crawl-delay 5 s is respected) and employer careers boards on public ATS APIs whose robots.txt and published terms allow it: Workable widget API (JOEY, LOCAL Public Eatery), Greenhouse Job Board API (Soho House), Breezy HR public feed (The Monocle Café). To add an employer, add its slug to `WORKABLE_ACCOUNTS`, `GREENHOUSE_BOARDS` or `BREEZY_COMPANIES` in `ingest.py`; only GTA food-and-beverage / front-of-house titles pass `classify()`. Each source is independent and fails soft: if one is down the rest still publish, and that source's last good postings are carried over for up to 3 days. ATS postings carry a `feed` field, no `validThrough` (they drop when they leave the board; capped at 180 days old), and are deduped against Job Bank (Job Bank wins). **Not used:** SmartRecruiters (robots.txt `Disallow: /` for generic crawlers: Oliver & Bonacini, Eataly, Hotel X), Workday (MLSE), UltiPro, iCIMS, and Indeed, LinkedIn, Glassdoor or postings Job Bank mirrors from them.
 - Rules: GTA locations only, hospitality roles only (cook, chef, prep, dishwasher/kitchen helper, server, bartender, host), dropped after 30 days or past the posting's expiry date, deduped by employer + title + location. Pay is shown only when the posting states it, otherwise "Pay not disclosed".
-- Deploy after a refresh: `npm run build`, then `npx wrangler pages deploy out --project-name 86list --branch main` (see below). Legacy GitHub Pages: push `out/` to `gh-pages` with `.nojekyll`; `public/CNAME` is only for that and is harmless on Cloudflare.
+- Deploy after a refresh: `bash scripts/deploy.sh` (see below). GitHub Pages is retired; 86list.ca is a Cloudflare Pages custom domain.
 
 ## Reviews: storage on Cloudflare (D1 + Pages Functions)
 
@@ -25,7 +25,7 @@ Reviews are stored in our own Cloudflare D1 database (`86list`, id `d3318d91-a0c
 - Schema: `migrations/0001_reviews.sql` (`reviews`, `venue_suggestions`, `reports`). Status is `pending` / `approved` / `rejected`. No names, emails or raw IPs: `rl_key` is an HMAC of the IP's network + date with the `RL_SALT` secret, rotating daily, used only for light rate limiting. There's also a site-wide flood guard.
 - Public API: `GET /api/health`, `POST /api/reviews` (listed venue or `new_venue`), `POST /api/venues` (suggest a place), `POST /api/reports` (takedown/dispute), `GET /api/reviews?venue=<slug>` and `GET /api/reviews` (board). GET returns **approved only**, month-level dates.
 - Moderation: `/admin/` (noindex) + `GET /api/admin/queue`, `POST /api/admin/moderate` (approve/reject/resolve; text is never edited). Auth: `Authorization: Bearer <ADMIN_KEY>` (a Pages secret; Cloudflare Access is not used).
-- The client checks `/api/health` at runtime. On Cloudflare the form is live; anywhere without the API (the old GitHub Pages deploy) it says "reviews open soon" and sends nothing. Kill switch: `REVIEWS_ENABLED` in `lib/review-config.ts`. `TAKEDOWN_EMAIL` there is optional; while empty, `/house-rules/` offers only the on-site report form and says so.
+- The client checks `/api/health` at runtime. On Cloudflare Pages the form is live; a copy of the static files without Functions would say "reviews open soon" and send nothing. Kill switch: `REVIEWS_ENABLED` in `lib/review-config.ts`. `TAKEDOWN_EMAIL` there is optional; while empty, `/house-rules/` offers only the on-site report form and says so.
 - Venue validation uses the venue list bundled at deploy time: `lib/generated/jobs.json` plus `lib/generated/reviewed-venues.json` (venues with any pending/approved review, kept even after their postings expire), so redeploy after each job refresh.
 - Featured requests: `POST /api/featured` -> `featured_requests` table, listed in `/admin/` (mark contacted / close). Nothing is charged on-site; we follow up with a $49 CAD payment link or invoice.
 
@@ -37,11 +37,11 @@ Order matters (needs `CLOUDFLARE_API_TOKEN` in the env, never printed; `CLOUDFLA
 python3 scripts/ingest-jobs/ingest.py            # refresh lib/generated/jobs.json
 node scripts/sync-reviewed-venues.mjs            # D1 -> lib/generated/reviewed-venues.json (keeps venues that have reviews)
 git add lib/generated && git commit -m "Refresh Job Bank listings" && git push origin main
-bash scripts/deploy.sh                           # build, wrangler pages deploy (86list.pages.dev), push out/ to gh-pages (86list.ca until DNS moves)
+bash scripts/deploy.sh                           # build, wrangler pages deploy to 86list.ca + 86list.pages.dev, then IndexNow ping
 ```
 
-- `scripts/deploy.sh` builds once, runs `npx wrangler pages deploy out --project-name 86list --branch main`, then pushes the same `out/` to `gh-pages` with `CNAME` (86list.ca) and `.nojekyll`. Once the 86list.ca nameservers move to Cloudflare and the custom domain is attached to the Pages project, drop the gh-pages half.
-- The GitHub Pages build has no `/api`: the site detects that and shows "reviews / Featured requests opening soon" instead of a live form.
+- `scripts/deploy.sh` builds once, runs `npx wrangler pages deploy out --project-name 86list --branch main`, then pings IndexNow (Bing and other IndexNow engines) with the sitemap URLs. The ping is fail-soft and never fails the deploy. GitHub Pages is not used.
+- The client checks `/api/health` at runtime. On Cloudflare Pages the review form is live; a copy of the static files without Functions would show "reviews / Featured requests opening soon" and send nothing.
 - Only run `npx wrangler d1 migrations apply 86list --remote` when `migrations/` changed. Secrets (`ADMIN_KEY`, `RL_SALT`) are Pages secrets, set once with `wrangler pages secret put`.
 - `sync-reviewed-venues.mjs` never fails the run: if D1 is unreachable it keeps the existing archive and warns.
 
@@ -55,19 +55,19 @@ bash scripts/deploy.sh                           # build, wrangler pages deploy 
 
 ## Launching (search indexing) and the SEO engine
 
-**Everything is noindex until the launch flag is flipped.** One flag, `lib/launch.json`:
+**The site is launched.** One flag, `lib/launch.json`:
 
 ```json
-{ "launched": false }
+{ "launched": true }
 ```
 
-| | `launched: false` (now) | `launched: true` |
+| | `launched: false` | `launched: true` (now) |
 |---|---|---|
 | `<meta name="robots">` | `noindex, nofollow` on every page | `index, follow` (thin pages and `/admin/` stay noindex) |
 | `robots.txt` | `Disallow: /` | `Allow: /`, `Disallow: /admin/ /api/`, `Sitemap: https://86list.ca/sitemap.xml` |
 | `X-Robots-Tag` header (`out/_headers`, written by `scripts/write-headers.mjs` after every build) | `noindex, nofollow` on everything | only on `/admin/*` |
 
-**To launch:** set `"launched": true` in `lib/launch.json`, open a PR, merge, then `bash scripts/deploy.sh`. For a one-off preview build without committing: `NEXT_PUBLIC_LAUNCHED=true npm run build`. Then follow `/workspace/86list-growth/launch-checklist.md` (domain on Cloudflare, Search Console, sitemap). To roll back, set it to `false` and redeploy (de-indexing already-crawled pages takes time).
+**To roll back:** set `"launched": false` in `lib/launch.json`, PR, merge, then `bash scripts/deploy.sh` (de-indexing already-crawled pages takes time). For a one-off preview build without committing: `NEXT_PUBLIC_LAUNCHED=true npm run build`. Search Console steps stay in `/workspace/86list-growth/launch-checklist.md`. After each deploy, `scripts/ping-indexnow.mjs` (run by `deploy.sh`) notifies IndexNow engines of the current sitemap; the public key file is `/<key>.txt` and the key is in `lib/indexnow.json`.
 
 What the build generates, all from real data (`lib/seo.ts`):
 
@@ -97,15 +97,15 @@ npm install
 npm run dev
 ```
 
-## Static build (GitHub Pages)
+## Static build (Cloudflare Pages)
 
 ```bash
 npm ci
 npm run build
-# Output in ./out — served at the domain root (https://86list.ca)
+# Output in ./out — deployed with `bash scripts/deploy.sh`
 ```
 
-Config: `trailingSlash: true`, `images.unoptimized: true`. No `basePath` or `assetPrefix` — the site is served from the 86list.ca root. `public/CNAME` contains `86list.ca`.
+Config: `trailingSlash: true`, `images.unoptimized: true`. No `basePath` or `assetPrefix` — the site is served from the 86list.ca root.
 
 ## Routes
 
