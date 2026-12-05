@@ -1,3 +1,4 @@
+import { SourceCapture } from '@/components/SourceCapture';
 import type { Metadata } from "next";
 import { Special_Elite, IBM_Plex_Mono, Caveat } from "next/font/google";
 import "./globals.css";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${specialElite.variable} ${plexMono.variable} ${caveat.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink antialiased">
+        <SourceCapture />
         {children}
       </body>
     </html>
