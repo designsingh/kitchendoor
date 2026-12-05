@@ -227,3 +227,33 @@
     min-width: 44px;
   }
 }
+
+/* ── Fun layer: tape-by-the-pass notes and doodles ── */
+@layer utilities {
+  .doodle { flex: none; }
+  .tape-note {
+    position: relative;
+    display: inline-block;
+    background: #FFF3A3;
+    border: 1px solid #CDB94F;
+    padding: 0.55rem 0.8rem 0.5rem;
+    transform: rotate(-1.4deg);
+    font-family: var(--font-hand), 'Comic Sans MS', cursive;
+    font-weight: 700;
+    font-size: 1.2rem;
+    line-height: 1.15;
+    color: #16130E;
+  }
+  .tape-note::before {
+    content: '';
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    width: 54px;
+    height: 16px;
+    margin-left: -27px;
+    background: rgba(214, 203, 160, 0.7);
+    transform: rotate(2.5deg);
+  }
+  .tape-note-r { transform: rotate(1.6deg); }
+}
