@@ -54,7 +54,7 @@ export default function HouseRulesPage() {
 
         <h2 className="mt-8 font-display text-2xl">Jobs</h2>
         <p className="mt-3">
-          Job listings are real public postings (Government of Canada Job Bank), linked to the
+          Job listings are real public postings (Government of Canada Job Bank and employers&apos; own careers pages), linked to the
           original. See something fake? <Link href="/fraud-policy/">Report a fake job</Link>.
         </p>
 

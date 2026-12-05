@@ -23,7 +23,7 @@ export const niceTitle = (t: string) => t.replace(/\b([a-z])/g, (_, c: string) =
 /**
  * Google for Jobs JobPosting. Real fields only; anything the posting doesn't state is omitted, never guessed.
  * Required: title, description, datePosted, hiringOrganization, jobLocation. Recommended: validThrough, employmentType,
- * baseSalary, directApply, identifier. The original Job Bank posting is linked via sameAs.
+ * baseSalary, directApply, identifier. The original posting (Job Bank or the employer's careers page) is linked via sameAs.
  */
 export function jobPostingLd(job: Job): LD {
   const ld: LD = {

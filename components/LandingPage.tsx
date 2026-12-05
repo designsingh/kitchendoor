@@ -50,7 +50,7 @@ export function LandingPage({ page }: { page: Landing }) {
           </nav>
         )}
         <p className="mt-8 text-xs text-ink-muted">
-          Listings are real public postings from Job Bank (Government of Canada). Apply links go to the original source.
+          Listings are real public postings from Job Bank (Government of Canada) and employers&apos; own careers pages. Apply links go to the original source.
         </p>
       </div>
     </SiteShell>

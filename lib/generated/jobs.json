@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T05:56:37-05:00",
+ "generatedAt": "2026-12-05T13:00:20-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -10,11 +10,36 @@
    "count": 107
   },
   {
-   "name": "Employer careers sites via Workable (JOEY Restaurants)",
+   "name": "JOEY Restaurants (Workable)",
    "url": "https://apply.workable.com/",
    "ok": true,
    "error": "",
-   "count": 0
+   "feed": "workable:joey-restaurants-1",
+   "count": 35
+  },
+  {
+   "name": "LOCAL Public Eatery (Workable)",
+   "url": "https://apply.workable.com/",
+   "ok": true,
+   "error": "",
+   "feed": "workable:local-490",
+   "count": 16
+  },
+  {
+   "name": "Soho House (Greenhouse)",
+   "url": "https://boards.greenhouse.io/",
+   "ok": true,
+   "error": "",
+   "feed": "greenhouse:sohohouseco",
+   "count": 2
+  },
+  {
+   "name": "The Monocle Café (Breezy HR)",
+   "url": "https://monocle.breezy.hr/",
+   "ok": true,
+   "error": "",
+   "feed": "breezy:monocle",
+   "count": 1
   }
  ],
  "jobs": [
@@ -701,6 +726,33 @@
    "venueId": "the-biryaniwalla-scarborough-m1p-2r3"
   },
   {
+   "id": "gh-5057439101",
+   "feed": "greenhouse:sohohouseco",
+   "source": "Employer site",
+   "sourceLabel": "Soho House careers site (Greenhouse)",
+   "sourceUrl": "https://job-boards.eu.greenhouse.io/sohohouseco/jobs/5057439101",
+   "title": "Bartender (Part-Time)",
+   "role": "bartender",
+   "employer": "Soho House Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "192 Adelaide St W",
+    "postalCode": "M5H 0A4",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Bartender (Part-Time) - Soho House Toronto",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-02",
+   "validThrough": null,
+   "summary": "The role… At Soho House, the Bartender is responsible for preparing alcoholic and nonalcoholic beverages, serving food and providing excellent service accompanied by memorable experiences to all guests and members who visit a Soho House & Co. property. As a Bartender you are an extension of the brand, management team and global food and drink program. As a result, you will be responsible for professional behavior, charismatic and positive energy to create a fun environment that drives conversation and sales. A successful Bartender will greet customers, learn and remember their preferences, ans",
+   "vacancies": null,
+   "employerSite": "https://www.sohohouse.com/",
+   "venueId": "soho-house-toronto-m5h-0a4"
+  },
+  {
    "id": "jb-50848542",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -1030,6 +1082,33 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "vesuvios-ristorante-l6y-1p4"
+  },
+  {
+   "id": "gh-5052791101",
+   "feed": "greenhouse:sohohouseco",
+   "source": "Employer site",
+   "sourceLabel": "Soho House careers site (Greenhouse)",
+   "sourceUrl": "https://job-boards.eu.greenhouse.io/sohohouseco/jobs/5052791101",
+   "title": "Temporary Line Cook III",
+   "role": "line-cook",
+   "employer": "Soho House Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "192 Adelaide St W",
+    "postalCode": "M5H 0A4",
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "Temporary Line Cook III - Soho House Toronto",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-11-27",
+   "validThrough": null,
+   "summary": "The role… At Soho House, a Line Cook III is responsible for contributing to service and supporting a dedicated section, seamless preparation of food and sauces, and assisting Senior Chefs when needed. As a Line Cook III , you thrive in fast-paced environments and positively influence the team by demonstrating skilled abilities of one or more stations and remaining calm during a busy service. This position is a 2-month contract position. A successful Line Cook III is a critical member of the team due to the focused and appreciated culinary abilities in one or more stations. Although not skilled",
+   "vacancies": null,
+   "employerSite": "https://www.sohohouse.com/",
+   "venueId": "soho-house-toronto-m5h-0a4"
   },
   {
    "id": "jb-50810204",
@@ -3201,6 +3280,1635 @@
    "vacancies": 7,
    "employerSite": null,
    "venueId": "kesar-sweets-and-restaurant-inc-l7a-3r9"
+  },
+  {
+   "id": "bz-5a942eae1d9801",
+   "feed": "breezy:monocle",
+   "source": "Employer site",
+   "sourceLabel": "The Monocle Café careers site (Breezy HR)",
+   "sourceUrl": "https://monocle.breezy.hr/p/5a942eae1d9801-barista",
+   "title": "Barista",
+   "role": "barista",
+   "employer": "The Monocle Café",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "776 College Street",
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Full-Time",
+   "pay": {
+    "min": 21.0,
+    "max": 21.0,
+    "unit": "hour",
+    "text": "$21 per hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-11-05",
+   "validThrough": null,
+   "summary": "Full Time & Part Time Positions Available - The Monocle Cafe Toronto About Monocle Monocle is an independent media brand with a global reputation for its coverage of international affairs, design, travel, fashion and more. Launched in London in 2007, the business includes our famed magazine, daily newsletters, a round-the-clock radio station and international events, as well as thriving shops, e-commerce and cafés. With HQs, bureaux and shops in Paris, Zürich, Tokyo, Merano and Hong Kong, we are a global team and proud to be a vital source of inspiration, analysis and ideas for our discerning ",
+   "vacancies": null,
+   "employerSite": "https://monocle.com/",
+   "venueId": "the-monocle-caf-toronto"
+  },
+  {
+   "id": "wk-F2C7E820D4",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/F2C7E820D4",
+   "title": "Private Events Server",
+   "role": "server",
+   "employer": "JOEY King Street",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.6,
+    "max": 17.6,
+    "unit": "hour",
+    "text": "$17.60 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-08-28",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you, we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Private Events Server, you'll help create exceptional experiences for guests attending private events at JOEY King Street. From corporate functions to celebrations and special occasions, you'll anticipate guest needs, provide warm and attentive service, and contribute to seamless event execution. Th",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-king-street-toronto"
+  },
+  {
+   "id": "wk-58799CAE19",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/58799CAE19",
+   "title": "Food Runner",
+   "role": "server",
+   "employer": "JOEY Yorkdale",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-08-27",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Food Runner, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and cr",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-yorkdale-toronto"
+  },
+  {
+   "id": "wk-0DDA292797",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/0DDA292797",
+   "title": "Server Liaison",
+   "role": "server",
+   "employer": "JOEY King Street",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-08-14",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-king-street-toronto"
+  },
+  {
+   "id": "wk-78C770C1AF",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/78C770C1AF",
+   "title": "Chef / Kitchen Leader",
+   "role": "chef",
+   "employer": "JOEY Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-08-13",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The JOEY Accelerated Leadership Program is a three-month fast-tracked development program for those with proven leadership abilities and skills to offer from previous experiences. Throughout this program, you will learn within Operations how to effectively run a multi-million-dollar business while elevati",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-toronto-toronto"
+  },
+  {
+   "id": "wk-8EE4ECF3B3",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/8EE4ECF3B3",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "JOEY Don Mills",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-08-10",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-don-mills-toronto"
+  },
+  {
+   "id": "wk-0916B33141",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/0916B33141",
+   "title": "Host / Hostess / Guest Service Leader",
+   "role": "host",
+   "employer": "JOEY Yorkdale",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-07-06",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-yorkdale-toronto"
+  },
+  {
+   "id": "wk-E6CEA2922A",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/E6CEA2922A",
+   "title": "Chef de Partie",
+   "role": "chef",
+   "employer": "JOEY Markville",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 21.0,
+    "max": 28.0,
+    "unit": "hour",
+    "text": "$21 - $28 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-28",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-markville-markham"
+  },
+  {
+   "id": "wk-899F98CE1F",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/899F98CE1F",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "JOEY Markville",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-27",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-markville-markham"
+  },
+  {
+   "id": "wk-41E9338AF3",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/41E9338AF3",
+   "title": "Chef / Sous Chef",
+   "role": "chef",
+   "employer": "JOEY Restaurants",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-06-23",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The JOEY Accelerated Leadership Program is a three-month fast-tracked development program for those with proven leadership abilities and skills to offer from previous experiences. Throughout this program, you will learn within Operations how to effectively run a multi-million-dollar business while elevati",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-restaurants-toronto"
+  },
+  {
+   "id": "wk-E971EB3C59",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/E971EB3C59",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "JOEY Yorkdale",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-22",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-yorkdale-toronto"
+  },
+  {
+   "id": "wk-3D98387E4E",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/3D98387E4E",
+   "title": "Server Liaison",
+   "role": "server",
+   "employer": "JOEY Yorkdale",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-22",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-yorkdale-toronto"
+  },
+  {
+   "id": "wk-0E33E538B9",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/0E33E538B9",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "JOEY Yorkdale",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-22",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-yorkdale-toronto"
+  },
+  {
+   "id": "wk-144A2FB429",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/144A2FB429",
+   "title": "Chef de Partie / Jr. Sous Chef",
+   "role": "chef",
+   "employer": "JOEY Yorkdale",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 21.0,
+    "max": 28.0,
+    "unit": "hour",
+    "text": "$21 - $28 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-21",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-yorkdale-toronto"
+  },
+  {
+   "id": "wk-FF8EF11F60",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/FF8EF11F60",
+   "title": "Sous Chef",
+   "role": "chef",
+   "employer": "JOEY Sherway Gardens",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Culinary Leader, you will directly contribute to the overall success of a multi-million-dollar Restaurant and its people. In this role, you will be responsible for attracting, retaining, and developing a high-performing team of 50-100 individuals, while driving their personal growth. You will efficie",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-sherway-gardens-toronto"
+  },
+  {
+   "id": "wk-F02CBF3C1A",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/F02CBF3C1A",
+   "title": "Chef de Partie",
+   "role": "chef",
+   "employer": "JOEY Don Mills",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 21.0,
+    "max": 28.0,
+    "unit": "hour",
+    "text": "$21 - $28 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-don-mills-toronto"
+  },
+  {
+   "id": "wk-EDA61A5D80",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/EDA61A5D80",
+   "title": "Sushi Chef",
+   "role": "chef",
+   "employer": "JOEY Sherway Gardens",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 28.0,
+    "unit": "hour",
+    "text": "$18 - $28 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. Our sushi chefs are a key component to our success, they are detail-oriented, and have a passion for creating iconic culinary experiences through a consistent and world-class product. In this role, you will produce all sushi menu items while rolling under the pressure of a demanding and fast-paced environ",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-sherway-gardens-toronto"
+  },
+  {
+   "id": "wk-E2B39D453C",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/E2B39D453C",
+   "title": "Host / Hostess / Guest Service Leader",
+   "role": "host",
+   "employer": "JOEY King Street",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 19.0,
+    "max": 27.0,
+    "unit": "hour",
+    "text": "$19 - $27 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Service Leader, you will directly contribute",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-king-street-toronto"
+  },
+  {
+   "id": "wk-687E95FA90",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/687E95FA90",
+   "title": "Host / Hostess / Guest Service Leader",
+   "role": "host",
+   "employer": "JOEY Don Mills",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-don-mills-toronto"
+  },
+  {
+   "id": "wk-5F6B248AD9",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/5F6B248AD9",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "JOEY Sherway Gardens",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-sherway-gardens-toronto"
+  },
+  {
+   "id": "wk-287B375F07",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/287B375F07",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "JOEY Sherway Gardens",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-sherway-gardens-toronto"
+  },
+  {
+   "id": "wk-26D0ADD9E4",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/26D0ADD9E4",
+   "title": "Server Liaison",
+   "role": "server",
+   "employer": "JOEY Don Mills",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-don-mills-toronto"
+  },
+  {
+   "id": "wk-1F8ED7D22D",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/1F8ED7D22D",
+   "title": "Host / Hostess / Guest Service Leader",
+   "role": "host",
+   "employer": "JOEY Sherway Gardens",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-sherway-gardens-toronto"
+  },
+  {
+   "id": "wk-19155F1D30",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/19155F1D30",
+   "title": "Server Liaison",
+   "role": "server",
+   "employer": "JOEY Sherway Gardens",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-sherway-gardens-toronto"
+  },
+  {
+   "id": "wk-1289720D48",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/1289720D48",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "JOEY Don Mills",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-20",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-don-mills-toronto"
+  },
+  {
+   "id": "wk-FE1F791BAE",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/FE1F791BAE",
+   "title": "Chef de Partie / Sous Chef",
+   "role": "chef",
+   "employer": "JOEY King Street",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 21.0,
+    "max": 28.0,
+    "unit": "hour",
+    "text": "$21 - $28 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-king-street-toronto"
+  },
+  {
+   "id": "wk-F0FF684DB0",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/F0FF684DB0",
+   "title": "Host / Hostess / Guest Service Leader",
+   "role": "host",
+   "employer": "JOEY Markville",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-markville-markham"
+  },
+  {
+   "id": "wk-E69B75326A",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/E69B75326A",
+   "title": "Chef de Partie / Jr. Sous Chef",
+   "role": "chef",
+   "employer": "JOEY Eaton Centre",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 21.0,
+    "max": 28.0,
+    "unit": "hour",
+    "text": "$21 - $28 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-eaton-centre-toronto"
+  },
+  {
+   "id": "wk-A86F187883",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/A86F187883",
+   "title": "Experienced Server Liaison",
+   "role": "server",
+   "employer": "JOEY Eaton Centre",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-eaton-centre-toronto"
+  },
+  {
+   "id": "wk-971BAB2FC1",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/971BAB2FC1",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "JOEY Eaton Centre",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-eaton-centre-toronto"
+  },
+  {
+   "id": "wk-8AA394C426",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/8AA394C426",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "JOEY Eaton Centre",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-eaton-centre-toronto"
+  },
+  {
+   "id": "wk-8A96B56F67",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/8A96B56F67",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "JOEY Markville",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-markville-markham"
+  },
+  {
+   "id": "wk-8265B6EC52",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/8265B6EC52",
+   "title": "Dishwasher",
+   "role": "dishwasher",
+   "employer": "JOEY Markville",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 22.0,
+    "unit": "hour",
+    "text": "$18 - $22 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. Our founder Jeff Fuller started his remarkable journey as a Dishwasher. “Learning from the ground up and understanding what success takes.” - Jeff Fuller As a dishwasher, you are the owner and integral part of the kitchen’s success. The guest experience starts and ends with you. In this role, you are resp",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-markville-markham"
+  },
+  {
+   "id": "wk-4A40FD0305",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/4A40FD0305",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "JOEY King Street",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-king-street-toronto"
+  },
+  {
+   "id": "wk-45171FCAAD",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/45171FCAAD",
+   "title": "Sushi Chef",
+   "role": "chef",
+   "employer": "JOEY Markville",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 28.0,
+    "unit": "hour",
+    "text": "$18 - $28 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. Our sushi chefs are a key component to our success, they are detail-oriented, and have a passion for creating iconic culinary experiences through a consistent and world-class product. In this role, you will produce all sushi menu items while rolling under the pressure of a demanding and fast-paced environ",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-markville-markham"
+  },
+  {
+   "id": "wk-1254BDCB99",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/1254BDCB99",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "JOEY King Street",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-king-street-toronto"
+  },
+  {
+   "id": "wk-F12BDBE8EB",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/F12BDBE8EB",
+   "title": "Line Cook",
+   "role": "line-cook",
+   "employer": "LOCAL Public Eatery, Leaside",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Lin",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-leaside-toronto"
+  },
+  {
+   "id": "wk-F09617D454",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/F09617D454",
+   "title": "Bartender",
+   "role": "bartender",
+   "employer": "LOCAL Public Eatery, Leaside",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Bar",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-leaside-toronto"
+  },
+  {
+   "id": "wk-EC93DA7181",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/EC93DA7181",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "LOCAL Public Eatery, Liberty Village",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Ser",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-liberty-village-toronto"
+  },
+  {
+   "id": "wk-DF7E455B98",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/DF7E455B98",
+   "title": "Chef de Partie",
+   "role": "chef",
+   "employer": "LOCAL Public Eatery, Liberty Village",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 21.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$21 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Che",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-liberty-village-toronto"
+  },
+  {
+   "id": "wk-B06AC79C62",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/B06AC79C62",
+   "title": "Host / Hostess",
+   "role": "host",
+   "employer": "LOCAL Public Eatery, Leaside",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 19.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$19 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. At LOCAL",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-leaside-toronto"
+  },
+  {
+   "id": "wk-8F75BB4A55",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/8F75BB4A55",
+   "title": "Host / Hostess",
+   "role": "host",
+   "employer": "LOCAL Public Eatery, Liberty Village",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 19.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$19 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. At LOCAL",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-liberty-village-toronto"
+  },
+  {
+   "id": "wk-7D8C1FE9D1",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/7D8C1FE9D1",
+   "title": "Chef / Sous Chef",
+   "role": "chef",
+   "employer": "LOCAL Public Eatery, Liberty Village",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. The LOCA",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-liberty-village-toronto"
+  },
+  {
+   "id": "wk-779F2FCE3A",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/779F2FCE3A",
+   "title": "Server",
+   "role": "server",
+   "employer": "LOCAL Public Eatery, Leaside",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Ser",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-leaside-toronto"
+  },
+  {
+   "id": "wk-6BA0391D0E",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/6BA0391D0E",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "LOCAL Public Eatery, Liberty Village",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Lin",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-liberty-village-toronto"
+  },
+  {
+   "id": "wk-51D015A144",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/51D015A144",
+   "title": "Sous Chef",
+   "role": "chef",
+   "employer": "LOCAL Public Eatery, Leaside",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. The LOCA",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-leaside-toronto"
+  },
+  {
+   "id": "wk-0DE8086A72",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/0DE8086A72",
+   "title": "Chef / Sous Chef",
+   "role": "chef",
+   "employer": "LOCAL Public Eatery",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-06-11",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. The LOCA",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-toronto"
+  },
+  {
+   "id": "wk-AD3F8F83F9",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/AD3F8F83F9",
+   "title": "Chef / Sous Chef",
+   "role": "chef",
+   "employer": "LOCAL Public Eatery, Adelaide",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-06-09",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. The LOCA",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-adelaide-toronto"
+  },
+  {
+   "id": "wk-81571351AC",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/81571351AC",
+   "title": "Chef de Partie",
+   "role": "chef",
+   "employer": "LOCAL Public Eatery, Adelaide",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 21.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$21 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-09",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Che",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-adelaide-toronto"
+  },
+  {
+   "id": "wk-80FEA733B5",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/80FEA733B5",
+   "title": "Line Cook / Prep Cook",
+   "role": "prep-cook",
+   "employer": "LOCAL Public Eatery, Adelaide",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-09",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Lin",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-adelaide-toronto"
+  },
+  {
+   "id": "wk-7FDF0368CB",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/7FDF0368CB",
+   "title": "Server / Bartender",
+   "role": "server",
+   "employer": "LOCAL Public Eatery, Adelaide",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 / hour + tips"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-09",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Ser",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-adelaide-toronto"
+  },
+  {
+   "id": "wk-48C3B3352D",
+   "feed": "workable:local-490",
+   "source": "Employer site",
+   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/48C3B3352D",
+   "title": "Host / Hostess & Support",
+   "role": "host",
+   "employer": "LOCAL Public Eatery, Adelaide",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 19.0,
+    "max": 23.0,
+    "unit": "hour",
+    "text": "$19 - $23 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-09",
+   "validThrough": null,
+   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. At LOCAL",
+   "vacancies": null,
+   "employerSite": "https://localpubliceatery.com/",
+   "venueId": "local-public-eatery-adelaide-toronto"
   }
  ],
  "venues": [
@@ -3790,6 +5498,126 @@
    "jobCount": 1
   },
   {
+   "id": "joey-don-mills-toronto",
+   "name": "JOEY Don Mills",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 5
+  },
+  {
+   "id": "joey-eaton-centre-toronto",
+   "name": "JOEY Eaton Centre",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 4
+  },
+  {
+   "id": "joey-king-street-toronto",
+   "name": "JOEY King Street",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 6
+  },
+  {
+   "id": "joey-markville-markham",
+   "name": "JOEY Markville",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 6
+  },
+  {
+   "id": "joey-restaurants-toronto",
+   "name": "JOEY Restaurants",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "joey-sherway-gardens-toronto",
+   "name": "JOEY Sherway Gardens",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 6
+  },
+  {
+   "id": "joey-toronto-toronto",
+   "name": "JOEY Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "joey-yorkdale-toronto",
+   "name": "JOEY Yorkdale",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 6
+  },
+  {
    "id": "kesar-sweets-and-restaurant-inc-l7a-3r9",
    "name": "Kesar Sweets and Restaurant Inc.",
    "location": {
@@ -3848,6 +5676,66 @@
     "Job Bank"
    ],
    "jobCount": 2
+  },
+  {
+   "id": "local-public-eatery-toronto",
+   "name": "LOCAL Public Eatery",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://localpubliceatery.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "local-public-eatery-adelaide-toronto",
+   "name": "LOCAL Public Eatery, Adelaide",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://localpubliceatery.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 5
+  },
+  {
+   "id": "local-public-eatery-leaside-toronto",
+   "name": "LOCAL Public Eatery, Leaside",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://localpubliceatery.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 5
+  },
+  {
+   "id": "local-public-eatery-liberty-village-toronto",
+   "name": "LOCAL Public Eatery, Liberty Village",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://localpubliceatery.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 5
   },
   {
    "id": "lw-rutherford-inc-l6a-4n9",
@@ -4330,6 +6218,21 @@
    "jobCount": 1
   },
   {
+   "id": "soho-house-toronto-m5h-0a4",
+   "name": "Soho House Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "192 Adelaide St W",
+    "postalCode": "M5H 0A4"
+   },
+   "officialSite": "https://www.sohohouse.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 2
+  },
+  {
    "id": "studio-550-m8z-1t8",
    "name": "Studio 550",
    "location": {
@@ -4461,6 +6364,21 @@
    "officialSite": null,
    "sources": [
     "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "the-monocle-caf-toronto",
+   "name": "The Monocle Café",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "776 College Street",
+    "postalCode": null
+   },
+   "officialSite": "https://monocle.com/",
+   "sources": [
+    "Employer site"
    ],
    "jobCount": 1
   },

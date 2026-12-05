@@ -28,7 +28,7 @@ export function Footer() {
         </ul>
       </div>
       <div className="border-t border-line px-4 py-4 text-center text-xs text-ink-muted">
-        © 2026 86list · Job listings are real public postings (Job Bank, Government of Canada),
+        © 2026 86list · Job listings are real public postings (Job Bank and employer careers pages),
         linked to the original · Reviews are individual opinions, not verified facts.
       </div>
     </footer>

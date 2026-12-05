@@ -218,9 +218,9 @@ export function HomeClient() {
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
           <h2 className="font-display text-3xl sm:text-4xl">Jobs, if you&apos;re looking</h2>
           <p className="mt-2 max-w-2xl">
-            Real, current postings across the GTA (last {maxAgeDays} days), pulled from the
-            Government of Canada Job Bank and linked back to the original. Not scraped from
-            Indeed, LinkedIn or Glassdoor. Updated {formatUpdated()}.
+            Real, current postings across the GTA: Government of Canada Job Bank (last {maxAgeDays} days)
+            plus employers&apos; own careers pages that are still open. Every one links back to the
+            original. Not scraped from Indeed, LinkedIn or Glassdoor. Updated {formatUpdated()}.
           </p>
           {median && (
             <p className="mt-3 inline-block border border-ink bg-surface px-3 py-2 text-sm">

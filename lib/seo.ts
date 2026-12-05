@@ -29,6 +29,7 @@ export const roleNoun: Record<JobRole, string> = {
   bartender: 'bartender',
   server: 'server',
   host: 'host',
+  barista: 'barista',
   'prep-cook': 'prep cook',
 };
 export const roleTitle = (r: JobRole) => roleNoun[r].replace(/^./, (c) => c.toUpperCase());
@@ -140,7 +141,7 @@ function roleLanding(r: JobRole): Landing {
     intro: [
       `${plural(js.length, `${roleNoun[r]} job`)} ${js.length === 1 ? 'is' : 'are'} open across the Greater Toronto Area right now, from ${plural(s.employers, 'employer')}. Most are in ${list(cities)}. ${hoursLine(s)}`,
       `${paySentence(s, `${roleNoun[r]} work`)} ${empLine(s)} ${latestLine(s)}`,
-      `Every listing links to the original Government of Canada Job Bank posting. Posted pay is what the employer wrote, not what people actually take home: see what workers report on the pay by role page, and add yours if you've done this job.`,
+      `Every listing links to its original posting on Job Bank or the employer's own careers page. Posted pay is what the employer wrote, not what people actually take home: see what workers report on the pay by role page, and add yours if you've done this job.`,
     ],
     related: [
       { href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` },
@@ -161,7 +162,7 @@ function cityLanding(c: string): Landing {
     intro: [
       `${plural(js.length, 'hospitality job')} ${js.length === 1 ? 'is' : 'are'} posted in ${cityIs(c)} right now by ${plural(s.employers, 'employer')}. By role: ${list(roles)}. ${hoursLine(s)}`,
       `${paySentence(s, `jobs in ${c}`)} ${empLine(s)} ${latestLine(s)}`,
-      `Each listing links to its original Job Bank posting. Worked at one of these places? Leave an anonymous ticket on its venue page so the next person knows what ${c} kitchens and dining rooms are really like.`,
+      `Each listing links to its original posting. Worked at one of these places? Leave an anonymous ticket on its venue page so the next person knows what ${c} kitchens and dining rooms are really like.`,
     ],
     related: [
       ...s.topRoles.map(([r]) => r as JobRole).filter((r) => byBoth(r, c).length >= MIN_ITEMS_TO_INDEX).map((r) => ({ href: `/jobs/${r}-in-${slugify(c)}/`, label: `${roleTitle(r)} jobs in ${c}` })),
@@ -181,7 +182,7 @@ function roleCityLanding(r: JobRole, c: string): Landing {
     intro: [
       `Looking for ${roleNoun[r]} work in ${c}? There ${js.length === 1 ? 'is' : 'are'} ${plural(js.length, 'open posting')} from ${plural(s.employers, 'employer')} today. ${hoursLine(s)}`,
       `${paySentence(s, `${roleNoun[r]} jobs in ${c}`)} ${empLine(s)} ${latestLine(s)}`,
-      `All listings come straight from Job Bank and link back to it. Before you apply, check the venue pages for worker reviews, and see what ${roleNoun[r]}s across the GTA report earning on the pay page.`,
+      `Every listing comes from Job Bank or the employer's own careers page and links back to it. Before you apply, check the venue pages for worker reviews, and see what ${roleNoun[r]}s across the GTA report earning on the pay page.`,
     ],
     related: [
       { href: `/jobs/${r}/`, label: `${roleTitle(r)} jobs across the GTA` },

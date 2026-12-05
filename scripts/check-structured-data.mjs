@@ -56,7 +56,7 @@ for (const file of pages) {
       if (ld.validThrough) {
         if (!ISO_DT.test(ld.validThrough)) err(url, `validThrough not ISO 8601 datetime: ${ld.validThrough}`);
         else if (ld.datePosted && ld.validThrough.slice(0, 10) < ld.datePosted) err(url, 'validThrough is before datePosted');
-      } else warn(url, 'no validThrough (recommended)');
+      } else if (/jobbank\.gc\.ca/.test(ld.sameAs || '')) warn(url, 'no validThrough (recommended)'); // employer boards have no expiry: the posting drops when it leaves the board
       if (ld.employmentType && !EMPLOYMENT.has(ld.employmentType)) err(url, `bad employmentType ${ld.employmentType}`);
       if (!ld.employmentType) warn(url, 'no employmentType (recommended)');
       if (ld.baseSalary) {
@@ -69,7 +69,7 @@ for (const file of pages) {
         if (v.unitText === 'HOUR' && (v.minValue ?? v.value) < 10) err(url, 'implausible hourly salary');
       }
       if (ld.directApply !== false) err(url, 'directApply must be false (apply happens at the source)');
-      if (!/^https:\/\/www\.jobbank\.gc\.ca\//.test(ld.sameAs || '')) err(url, 'sameAs should link the original Job Bank posting');
+      if (!/^https:\/\//.test(ld.sameAs || '')) err(url, 'sameAs should link the original posting (Job Bank or the employer careers page)');
       if (ld.url !== url) err(url, `JobPosting url ${ld.url} != page url`);
       if (!ld.identifier?.value) warn(url, 'no identifier');
       if (/<script|javascript:/i.test(ld.description)) err(url, 'description contains script');
@@ -87,7 +87,7 @@ for (const file of pages) {
     }
   }
 
-  if (/\/jobs\/jb-/.test(url)) {
+  if (/\/jobs\/(jb|wk|gh|bz)-/.test(url)) {
     const noindex = /noindex/.test(metaRobots(html));
     if (!lds.some((l) => l['@type'] === 'JobPosting')) {
       jobPagesNoLd++;
@@ -107,7 +107,7 @@ for (const u of smUrls) {
   const html = readFileSync(f, 'utf8');
   if (canonical(html) !== u) err(u, `canonical ${canonical(html)} != sitemap url`);
   if (launched && /noindex/.test(metaRobots(html))) err(u, 'in sitemap but noindex');
-  if (/\/jobs\/jb-/.test(u) && !withJobPosting.has(u)) err(u, 'expired/no-JobPosting job in sitemap');
+  if (/\/jobs\/(?:jb|wk|gh|bz)-/.test(u) && !withJobPosting.has(u)) err(u, 'expired/no-JobPosting job in sitemap');
 }
 if (new Set(smUrls).size !== smUrls.length) err('sitemap', 'duplicate urls');
 if (!/<lastmod>/.test(sm)) err('sitemap', 'no lastmod');
@@ -118,8 +118,8 @@ console.log(JSON.stringify({
   htmlPages: pages.length,
   sitemapUrls: smUrls.length,
   sitemapByType: {
-    jobPostings: byType(/\/jobs\/jb-/),
-    roleAndCityPages: byType(/\/jobs\/(?!jb-)[^/]+\/$/),
+    jobPostings: byType(/\/jobs\/(?:jb|wk|gh|bz)-/),
+    roleAndCityPages: byType(/\/jobs\/(?!(?:jb|wk|gh|bz)-)[^/]+\/$/),
     venues: byType(/\/venues\//),
     payRolePages: byType(/\/pay\/[^/]+\/$/),
     other: smUrls.length - byType(/\/jobs\/[^/]+\/$/) - byType(/\/venues\//) - byType(/\/pay\/[^/]+\/$/),
