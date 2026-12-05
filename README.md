@@ -45,6 +45,14 @@ bash scripts/deploy.sh                           # build, wrangler pages deploy 
 - Only run `npx wrangler d1 migrations apply 86list --remote` when `migrations/` changed. Secrets (`ADMIN_KEY`, `RL_SALT`) are Pages secrets, set once with `wrangler pages secret put`.
 - `sync-reviewed-venues.mjs` never fails the run: if D1 is unreachable it keeps the existing archive and warns.
 
+### Pay data, featured pins, suggestions, sources
+
+- **Pay data** (migration 0004): optional wage / tips per shift / tip-out % / year on the ticket. Only aggregates leave the DB: `GET /api/pay` (city-wide) and `GET /api/pay?venue=slug`, medians shown only at n >= 5 approved points per role (rounded to $0.25). Shown at `/pay/` and on venue pages. The admin queue shows each review's pay fields for moderation.
+- **Featured pins**: admin page > "Featured pins" (or `POST /api/admin/pins`). The ref must be a real job id or venue slug. The site reads `GET /api/pins` client-side, so expiry works live, no redeploy. Pin only after payment is confirmed.
+- **User-suggested venues**: approving a suggestion in admin gives it a slug and moves its reviews onto it. The page appears at the next sync + deploy (the daily routine already does both).
+- **`?from=label`**: kept in sessionStorage and stored on the review as `src` (a-z0-9-, max 24 chars). Admin shows counts by source.
+- **Web Analytics**: Cloudflare Web Analytics (cookieless) is enabled from the dashboard (Workers & Pages > 86list > Metrics); the API token cannot create RUM sites.
+
 ## Design direction
 
 Deliberately lo-fi, like a cook or server made it: order-ticket and receipt cards, Special Elite + IBM Plex Mono + Caveat (handwriting accent), dashed rules, marker highlight, underlined links, no rounded corners or shadows, door orange as a sparing accent. Tokens live in `app/globals.css`. Keep: body text >= 16px, contrast >= 4.5:1, tap targets >= 44px.
