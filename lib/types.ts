@@ -81,6 +81,8 @@ export type Venue = {
   jobCount: number;
   /** true = no longer in current postings; kept because people reviewed it (lib/generated/reviewed-venues.json) */
   archived?: boolean;
+  /** a worker-suggested place that a moderator confirmed exists */
+  userAdded?: boolean;
 };
 
 export type SourceStatus = {

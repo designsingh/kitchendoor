@@ -20,6 +20,7 @@ const questions = [
   ['Scheduling', 'tap, optional'],
   ['Management', 'tap, optional'],
   ['Safety', 'tap, optional'],
+  ['What it paid: wage, tips, tip-out', 'type, optional'],
   ['Work there again?', 'tap'],
   ['One thing to know', 'type, optional'],
 ];
@@ -158,7 +159,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <h2 className="font-display text-3xl sm:text-4xl">What we&apos;ll ask you</h2>
         <p className="mt-2 max-w-xl">
-          Ten quick questions, mostly one tap each. Only the four marked required matter. Skip the
+          Eleven quick questions, mostly one tap each. Only the four marked required matter. Skip the
           rest if they don&apos;t apply. No names, no email.
         </p>
         <div className="mt-5 max-w-md border border-ink bg-surface px-5 py-5 font-mono text-sm">

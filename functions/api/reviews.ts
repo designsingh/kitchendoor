@@ -1,5 +1,5 @@
 import {
-  AGAIN, bad, floodGuard, Env, json, newId, overLimit, publicReview, rateKey, rating, readJson, ReviewRow, ROLES, str, venuesById, WHENS,
+  AGAIN, bad, floodGuard, Env, json, newId, overLimit, publicReview, num, rateKey, rating, readJson, ReviewRow, ROLES, sourceLabel, str, venuesById, WHENS,
 } from '../_shared';
 
 const PUBLIC_COLS =
@@ -55,6 +55,14 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (body === undefined) return bad('Keep the text under 600 characters.');
   if (body && /https?:\/\/|www\./i.test(body)) return bad('No links in reviews, please.');
 
+  // Optional pay data. Shown only as aggregates (see /api/pay); never next to the review text.
+  const wage = num(b.wage_hourly, 10, 200), tipsShift = num(b.tips_per_shift, 0, 2000), tipout = num(b.tipout_pct, 0, 50, 1);
+  const year = num(b.worked_year, 2015, new Date().getUTCFullYear(), 0);
+  if ([wage, tipsShift, tipout, year].includes(undefined)) {
+    return bad('Check the pay fields: wage $10-$200/hr, tips $0-$2000 per shift, tip-out 0-50%, year 2015 or later.');
+  }
+  const src = sourceLabel(b.from);
+
   // Venue: a listed one (validated against the deployed venue list) or a new suggestion.
   let venueSlug: string | null = null;
   let venueName: string;
@@ -96,9 +104,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   stmts.push(
     env.DB.prepare(
       `INSERT INTO reviews (id, venue_slug, suggestion_id, venue_name, role, worked_when, overall, pay, tips, tips_none,
-         scheduling, management, safety, again, body, own_experience, rl_key, venue_snapshot)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 1, ?16, ?17)`
-    ).bind(id, venueSlug, suggestionId, venueName, role, when, overall, pay, tips, tipsNone ? 1 : 0, scheduling, management, safety, again, body, key, snapshot)
+         scheduling, management, safety, again, body, own_experience, rl_key, venue_snapshot,
+         wage_hourly, tips_per_shift, tipout_pct, worked_year, src)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 1, ?16, ?17, ?18, ?19, ?20, ?21, ?22)`
+    ).bind(id, venueSlug, suggestionId, venueName, role, when, overall, pay, tips, tipsNone ? 1 : 0, scheduling, management, safety, again, body, key, snapshot, wage, tipsShift, tipout, year, src)
   );
   await env.DB.batch(stmts);
   return json({ ok: true, id, status: 'pending' }, 201);

@@ -34,6 +34,20 @@ export function useReviewsLive(): LiveState {
 
 export type SubmitResult = { ok: true } | { ok: false; error: string };
 
+const FROM_KEY = '86list.from';
+
+/** Campaign label from ?from= (e.g. ?from=gbc). Remembered for this tab only, sent only as an aggregate source. */
+export function getFrom(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  try {
+    const q = new URLSearchParams(window.location.search).get('from');
+    if (q) sessionStorage.setItem(FROM_KEY, q.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24));
+    return sessionStorage.getItem(FROM_KEY) || undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export async function submitReview(d: ReviewDraft, honeypot: boolean): Promise<SubmitResult> {
   const payload = {
     venue_id: d.isNewVenue ? undefined : d.venueId,
@@ -48,6 +62,11 @@ export async function submitReview(d: ReviewDraft, honeypot: boolean): Promise<S
     safety: d.safety || undefined,
     again: d.again,
     text: d.text.trim() || undefined,
+    wage_hourly: d.wage.trim() || undefined,
+    tips_per_shift: d.tipsShift.trim() || undefined,
+    tipout_pct: d.tipout.trim() || undefined,
+    worked_year: d.year.trim() || undefined,
+    from: getFrom(),
     own_experience: true,
     botcheck: honeypot || undefined,
   };
@@ -150,3 +169,65 @@ export async function submitFeatured(p: FeaturedPayload): Promise<SubmitResult> 
     return { ok: false, error: "That didn't go through (bad signal?). Your answers are still here: try again." };
   }
 }
+
+export type PayRole = {
+  role: string;
+  n: number;
+  wageMedian: number | null;
+  tipsMedian: number | null;
+  tipsN: number;
+  tipoutMedian: number | null;
+  tipoutN: number;
+};
+export type PayData = { floor: number; scope: 'gta' | 'venue'; totalPoints: number; roles: PayRole[] };
+
+/** Aggregated pay (never individual numbers). null until loaded or if the API isn't there. */
+export function usePay(venue?: string): PayData | null {
+  const [d, setD] = useState<PayData | null>(null);
+  useEffect(() => {
+    let alive = true;
+    checkHealth().then(async (ok) => {
+      if (!ok) return;
+      try {
+        const res = await fetch(`${API_BASE}/pay${venue ? `?venue=${encodeURIComponent(venue)}` : ''}`, { cache: 'no-store' });
+        const j = (await res.json()) as PayData & { ok: boolean };
+        if (alive && j.ok) setD(j);
+      } catch {
+        /* honest empty state */
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, [venue]);
+  return d;
+}
+
+export type Pins = { jobs: Set<string>; venues: Set<string> };
+const NO_PINS: Pins = { jobs: new Set(), venues: new Set() };
+
+/** Active featured pins (expiry enforced by the API, so no redeploy is needed). Empty where there's no API. */
+export function usePins(): Pins {
+  const [p, setP] = useState<Pins>(NO_PINS);
+  useEffect(() => {
+    let alive = true;
+    checkHealth().then(async (ok) => {
+      if (!ok) return;
+      try {
+        const res = await fetch(`${API_BASE}/pins`);
+        const j = (await res.json()) as { ok: boolean; jobs: string[]; venues: string[] };
+        if (alive && j.ok) setP({ jobs: new Set(j.jobs), venues: new Set(j.venues) });
+      } catch {
+        /* no pins */
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return p;
+}
+
+/** A job is featured if it, or its venue, has an active pin. */
+export const isPinned = (p: Pins, job: { id: string; venueId: string | null }) =>
+  p.jobs.has(job.id) || (job.venueId !== null && p.venues.has(job.venueId));

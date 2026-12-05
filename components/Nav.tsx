@@ -4,7 +4,7 @@ const links = [
   { href: '/#rate', label: 'Rate a job' },
   { href: '/jobs/', label: 'Jobs' },
   { href: '/employers/', label: 'Employers' },
-  { href: '/house-rules/', label: 'House rules' },
+  { href: '/pay/', label: 'Pay' },
 ];
 
 /** Minimal chrome: a wordmark and four plain links. No hamburger, no JS. */
