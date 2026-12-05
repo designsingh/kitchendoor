@@ -1,0 +1,26 @@
+import { dsLookup, Env } from '../_shared';
+import { breadcrumb, clientScript, placeBody, placeDescription, placeLd, placeTitle, renderShell, esc } from '../_place';
+import { doodleSvg } from '../../lib/doodles';
+
+/** /place/<id>/: a directory venue, rendered from the DineSafe shards. Venues that have a static page redirect to it. */
+export const onRequestGet: PagesFunction<Env, 'id'> = async ({ request, env, params }) => {
+  const id = String(params.id ?? '').toLowerCase();
+  const r = await dsLookup(env, request, id);
+  if (!r) {
+    return renderShell(env, request, {
+      title: 'Page not found', description: 'We could not find that place.', path: `/place/${esc(id)}/`, robots: 'noindex,follow', ld: [],
+      body: `<div class="mx-auto max-w-xl px-4 py-14 text-center sm:px-6">${doodleSvg('rat', 'mx-auto h-24 w-32 text-ink')}<h1 class="mt-4 font-display text-4xl">86'd. This place isn't in the book.</h1><p class="mt-3">Check the spelling, or <a href="/#rate">search again</a>. Not listed? Add it when you leave a ticket.</p></div>`,
+    }, 404);
+  }
+  if (r.a) return Response.redirect(new URL(`/venues/${r.id}/`, request.url).toString(), 301);
+  const path = `/place/${r.id}/`;
+  return renderShell(env, request, {
+    title: placeTitle(r),
+    description: placeDescription(r),
+    path,
+    robots: r.x ? 'index,follow' : 'noindex,follow',
+    ld: [placeLd(r), breadcrumb([['Home', '/'], [r.p ? `${r.p.slice(0, 3)} places` : 'Places', r.p ? `/places/${r.p.slice(0, 3)}/` : '/places/'], [r.n, path]])],
+    body: placeBody(r),
+    script: clientScript(r.id),
+  });
+};
