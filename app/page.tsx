@@ -1,14 +1,11 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { Suspense, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { jobs as allJobs, venues, formatUpdated, maxAgeDays } from '@/lib/data';
-import { filterJobs, getUniqueCities, getUniqueNeighbourhoods } from '@/lib/filters';
-import { JobFilters } from '@/lib/types';
 import { SiteShell } from '@/components/SiteShell';
-import { JobCard } from '@/components/JobCard';
-import { JobFiltersPanel } from '@/components/JobFilters';
-import { EmptyState } from '@/components/EmptyState';
+import { JobsBoard } from '@/components/JobsBoard';
+import { getUniqueCities, getUniqueNeighbourhoods } from '@/lib/filters';
 import { ReviewTicket, TicketVenue } from '@/components/ReviewTicket';
 import { VenuePicker } from '@/components/VenuePicker';
 import { ReviewCard } from '@/components/ReviewCard';
@@ -34,14 +31,10 @@ export default function HomePage() {
   const board = useBoard();
   const recent = board?.recent ?? [];
 
-  const [filters, setFilters] = useState<JobFilters>({});
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [visible, setVisible] = useState(20);
 
   const cities = useMemo(() => getUniqueCities(allJobs), []);
   const neighbourhoods = useMemo(() => getUniqueNeighbourhoods(allJobs), []);
   const areas = useMemo(() => [...cities, ...neighbourhoods].sort(), [cities, neighbourhoods]);
-  const filteredJobs = useMemo(() => filterJobs(allJobs, filters), [filters]);
 
   const median = useMemo(() => {
     const hourly = allJobs
@@ -236,66 +229,16 @@ export default function HomePage() {
             </p>
           )}
 
-          <div className="mt-6 flex items-center justify-between gap-3 lg:hidden">
-            <p className="font-bold">
-              {filteredJobs.length} {filteredJobs.length === 1 ? 'job' : 'jobs'}
-            </p>
-            <button
-              type="button"
-              className="tap border-2 border-ink bg-surface px-4 font-bold"
-              onClick={() => setFiltersOpen((v) => !v)}
-              aria-expanded={filtersOpen}
-            >
-              {filtersOpen ? 'Hide filters' : 'Filter jobs'}
-            </button>
+          <div className="mt-6">
+            <Suspense fallback={<p className="border-2 border-dashed border-ink-muted p-6">Loading openings…</p>}>
+              <JobsBoard basePath="/" heading={null} syncUrl={false} />
+            </Suspense>
           </div>
-
-          <div className="mt-4 grid gap-6 lg:grid-cols-[260px_1fr]">
-            <div className={`${filtersOpen ? 'block' : 'hidden'} lg:block lg:self-start`}>
-              <JobFiltersPanel
-                filters={filters}
-                onChange={(f) => {
-                  setFilters(f);
-                  setVisible(20);
-                }}
-                cities={cities}
-                neighbourhoods={neighbourhoods}
-                resultCount={filteredJobs.length}
-              />
-            </div>
-            <div className="space-y-3">
-              {filteredJobs.length === 0 ? (
-                <EmptyState
-                  title="No jobs match"
-                  description="Try clearing a filter or a different neighbourhood."
-                  action={
-                    <button
-                      type="button"
-                      onClick={() => setFilters({})}
-                      className="tap border-2 border-ink bg-door px-4 font-bold text-white"
-                    >
-                      Clear filters
-                    </button>
-                  }
-                />
-              ) : (
-                <>
-                  {filteredJobs.slice(0, visible).map((job) => (
-                    <JobCard key={job.id} job={job} />
-                  ))}
-                  {visible < filteredJobs.length && (
-                    <button
-                      type="button"
-                      onClick={() => setVisible((n) => n + 20)}
-                      className="tap w-full border-2 border-ink bg-surface font-bold hover:bg-door-soft"
-                    >
-                      Show more ({filteredJobs.length - visible} left)
-                    </button>
-                  )}
-                </>
-              )}
-            </div>
-          </div>
+          <p className="mt-4 text-sm">
+            <Link href="/jobs/" className="tap inline-flex items-center font-bold">
+              Open the full jobs page →
+            </Link>
+          </p>
           <p className="mt-6 text-sm">
             Hiring?{' '}
             <Link href="/employers/" className="font-bold">

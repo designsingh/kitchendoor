@@ -12,6 +12,7 @@ import {
 import { formatUpdated } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
 import { PayBadge } from '@/components/PayBadge';
+import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 
 const unitText: Record<string, string> = {
   hour: 'HOUR',
@@ -82,12 +83,12 @@ export function JobDetailClient({ job, venue }: { job: Job; venue: Venue | null 
       />
 
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
-        <Link
-          href="/#jobs"
-          className="inline-flex items-center text-sm font-medium text-ink-muted hover:text-door"
-        >
-          ← Back to jobs
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link href="/jobs/" className="tap inline-flex items-center text-sm font-medium">
+            ← Back to jobs
+          </Link>
+          <FeaturedHiringLink />
+        </div>
 
         <header className="mt-6 rounded-2xl border border-line bg-surface p-6 shadow-card sm:p-8">
           {job.pay && (
