@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { ReviewTicket } from '@/components/ReviewTicket';
+import { Doodle } from '@/components/Doodle';
 
 type Place = { id: string; name: string; area: string };
 
@@ -61,7 +62,7 @@ export function TicketPrompt({ place, inline = true, from }: { place: Place; inl
       <aside
         id="ticket-prompt"
         aria-label="Leave a ticket"
-        className="border-2 border-ink bg-[#FFE45C] p-4 sm:p-5"
+        className="relative border-2 border-ink bg-[#FFE45C] p-4 sm:p-5"
         data-from={from}
       >
         <p className="font-hand text-2xl leading-none text-ink">worked here?</p>
@@ -69,6 +70,9 @@ export function TicketPrompt({ place, inline = true, from }: { place: Place; inl
           Leave a ticket about {place.name}
         </h2>
         <p className="mt-1 text-sm">1 minute · anonymous · no sign-up · mostly one tap per question.</p>
+        {!open && (
+          <Doodle name="arrow" size={52} className="pointer-events-none absolute -bottom-8 right-24 hidden -rotate-6 text-ink sm:block" />
+        )}
         {!open && (
           <button
             type="button"

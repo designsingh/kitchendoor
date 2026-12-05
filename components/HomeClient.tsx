@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useMemo, useRef, useState } from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { jobs as allJobs, venues, formatUpdated, maxAgeDays } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
@@ -10,6 +10,10 @@ import { ReviewTicket, TicketVenue } from '@/components/ReviewTicket';
 import { VenuePicker } from '@/components/VenuePicker';
 import { ReviewCard } from '@/components/ReviewCard';
 import { useBoard, useReviewsLive } from '@/lib/reviews-api';
+import { Doodle } from '@/components/Doodle';
+import { TapeNote } from '@/components/TapeNote';
+import { directoryMeta } from '@/lib/directory';
+import { shardOf } from '@/lib/dshash.mjs';
 
 const questions = [
   ['Your job there', 'tap'],
@@ -56,12 +60,34 @@ export function HomeClient() {
     );
   }
 
-  const venuePage = venue?.id ? `/venues/${venue.id}/` : null;
+  const localIds = useMemo(() => new Set(venues.map((v) => v.id)), []);
+  const venuePage = venue?.id ? (localIds.has(venue.id) ? `/venues/${venue.id}/` : `/place/${venue.id}/`) : null;
+  // every Toronto place from DineSafe, plus the GTA places that only show up in job postings
+  const placesInBook = directoryMeta.total + Math.max(0, venues.length - directoryMeta.withStaticPage);
+
+  // /?venue=<id>#rate (from "Start my ticket" on a directory page): open the ticket for that place
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('venue');
+    if (!id || !/^[a-z0-9-]{1,120}$/.test(id)) return;
+    const local = venues.find((v) => v.id === id);
+    if (local) {
+      setTimeout(() => pick({ id: local.id, name: local.name, area: [local.location.neighbourhood, local.location.city].filter(Boolean).join(', '), isNew: false }), 0);
+      return;
+    }
+    fetch(`/data/ds/s/${shardOf(id)}.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((shard: Record<string, { n: string; st: string; p?: string }> | null) => {
+        const d = shard?.[id];
+        if (d) pick({ id, name: d.n, area: [d.st, d.p?.slice(0, 3)].filter(Boolean).join(', '), isNew: false });
+      })
+      .catch(() => {});
+  }, []);
 
   return (
     <SiteShell>
       {/* ───────── Hero: rate your job ───────── */}
-      <section id="rate" className="mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
+      <section id="rate" className="relative mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
+        <Doodle name="spike" size={52} className="pointer-events-none absolute right-4 top-6 text-ink-muted sm:right-6 sm:top-9 sm:h-auto sm:w-16" />
         <p className="font-hand text-3xl leading-none text-door">psst. staff only.</p>
         <h1 className="mt-2 font-display text-[2.6rem] leading-[1.05] sm:text-6xl">
           Rate your <span className="mark-hl">restaurant job.</span>
@@ -91,9 +117,10 @@ export function HomeClient() {
             <VenuePicker venues={venues} areas={areas} onPick={pick} />
           )}
         </div>
-        <p className="mt-2 text-sm text-ink-muted">
-          {venues.length} real places in the book so far, all with current job postings. Yours not
-          here? Add it.
+        <TapeNote className="mt-4">heard, chef: no sign-up, no names, nobody finds out it was you.</TapeNote>
+        <p className="mt-3 text-sm text-ink-muted">
+          {placesInBook.toLocaleString('en-CA')} places in the book: every restaurant, café and bar the City of
+          Toronto inspects, plus GTA kitchens that are hiring. Yours not here? Add it.
         </p>
 
         {venue && (
@@ -110,16 +137,19 @@ export function HomeClient() {
       {/* ───────── The board: real numbers, honest empties ───────── */}
       <section aria-labelledby="board-h" className="border-y-2 border-dashed border-ink bg-surface-2">
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-          <h2 id="board-h" className="font-hand text-3xl leading-none text-ink">
-            the board
-          </h2>
+          <div className="flex items-end justify-between gap-3">
+            <h2 id="board-h" className="font-hand text-3xl leading-none text-ink">
+              the board
+            </h2>
+            <Doodle name="jar" size={48} className="text-ink-muted" />
+          </div>
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
             <div className="border border-ink bg-surface p-3">
               <dd className="font-display text-3xl">{board ? board.total : live === 'checking' ? '…' : 0}</dd>
               <dt className="text-xs sm:text-sm">reviews on the wall</dt>
             </div>
             <div className="border border-ink bg-surface p-3">
-              <dd className="font-display text-3xl">{venues.length}</dd>
+              <dd className="font-display text-3xl">{placesInBook.toLocaleString('en-CA')}</dd>
               <dt className="text-xs sm:text-sm">places in the book</dt>
             </div>
             <div className="border border-ink bg-surface p-3">
@@ -132,7 +162,7 @@ export function HomeClient() {
           {recent.length === 0 ? (
             <div className="mt-2 border-2 border-dashed border-ink-muted bg-surface p-5">
               <p className="font-hand text-2xl leading-tight">
-                nobody&apos;s written on the board yet.
+                the pass is clear. nobody&apos;s fired a ticket yet.
               </p>
               <p className="mt-1">
                 {live === 'live'
@@ -162,7 +192,9 @@ export function HomeClient() {
           Eleven quick questions, mostly one tap each. Only the four marked required matter. Skip the
           rest if they don&apos;t apply. No names, no email.
         </p>
-        <div className="mt-5 max-w-md border border-ink bg-surface px-5 py-5 font-mono text-sm">
+        <div className="relative mt-5 max-w-md border border-ink bg-surface px-5 py-5 font-mono text-sm">
+          <Doodle name="knife" size={60} className="pointer-events-none absolute -right-20 top-2 hidden -rotate-12 text-ink-muted md:block" />
+          <Doodle name="ladle" size={56} className="pointer-events-none absolute -right-16 bottom-6 hidden rotate-6 text-ink-muted md:block" />
           <p className="text-center font-bold tracking-widest">*** 86LIST ***</p>
           <p className="text-center text-ink-muted">ORDER TICKET · ANONYMOUS</p>
           <div className="my-3 border-t-2 border-dashed border-ink-muted" />
@@ -181,7 +213,7 @@ export function HomeClient() {
             <span>TOTAL TIME</span>
             <span>~60 SEC</span>
           </p>
-          <p className="mt-3 text-center text-ink-muted">THANK YOU. BEHIND!</p>
+          <p className="mt-3 text-center text-ink-muted">HEARD, CHEF. BEHIND!</p>
         </div>
       </section>
 
@@ -216,7 +248,10 @@ export function HomeClient() {
       {/* ───────── Jobs, lower down ───────── */}
       <section id="jobs" className="border-t-2 border-dashed border-ink bg-surface-2">
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-          <h2 className="font-display text-3xl sm:text-4xl">Jobs, if you&apos;re looking</h2>
+          <div className="flex items-center gap-3">
+            <h2 className="font-display text-3xl sm:text-4xl">Jobs, if you&apos;re looking</h2>
+            <Doodle name="pan" size={48} className="hidden text-ink-muted sm:block" />
+          </div>
           <p className="mt-2 max-w-2xl">
             Real, current postings across the GTA: Government of Canada Job Bank (last {maxAgeDays} days)
             plus employers&apos; own careers pages that are still open. Every one links back to the
@@ -231,7 +266,7 @@ export function HomeClient() {
           )}
 
           <div className="mt-6">
-            <Suspense fallback={<p className="border-2 border-dashed border-ink-muted p-6">Loading openings…</p>}>
+            <Suspense fallback={<p className="border-2 border-dashed border-ink-muted p-6">Plating the openings…</p>}>
               <JobsBoard basePath="/" heading={null} syncUrl={false} />
             </Suspense>
           </div>

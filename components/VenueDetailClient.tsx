@@ -11,12 +11,18 @@ import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { isPinned, useApprovedReviews, usePay, usePins, useReviewsLive } from '@/lib/reviews-api';
 import { PayTable } from '@/components/PayTable';
 import { TicketPrompt } from '@/components/TicketPrompt';
+import { GuestVsStaff } from '@/components/GuestVsStaff';
+import { Inspections } from '@/components/Inspections';
+import { Doodle } from '@/components/Doodle';
+import { inspectionsFor } from '@/lib/directory';
 
 export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJobs: Job[] }) {
   const live = useReviewsLive();
   const reviews = useApprovedReviews(venue.id) ?? [];
   const pay = usePay(venue.id);
   const pins = usePins();
+  const insp = inspectionsFor(venue.id);
+  const staffStat = reviews.length ? { n: reviews.length, avg: reviews.reduce((a, r) => a + r.overall, 0) / reviews.length } : null;
 
   const area = venue.location.neighbourhood
     ? `${venue.location.neighbourhood}, ${venue.location.city}`
@@ -32,7 +38,8 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
           ← Back to search
         </Link>
 
-        <header className="mt-3 border-2 border-ink bg-surface p-5 sm:p-6">
+        <header className="relative mt-3 border-2 border-ink bg-surface p-5 sm:p-6">
+          <Doodle name="ring" size={56} className="pointer-events-none absolute right-3 top-3 hidden text-ink-muted opacity-60 sm:block" />
           <p className="font-hand text-2xl leading-none text-door">the file on…</p>
           <h1 className="mt-1 font-display text-3xl sm:text-4xl">{venue.name}</h1>
           <p className="mt-2">{address}</p>
@@ -58,6 +65,8 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
           <TicketPrompt place={{ id: venue.id, name: venue.name, area }} from="venue" />
         </div>
 
+        <GuestVsStaff venueId={venue.id} staff={staffStat} />
+
         <section className="mt-8" aria-labelledby="rev-h">
           <h2 id="rev-h" className="font-display text-2xl sm:text-3xl">
             What people say
@@ -71,7 +80,8 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
           {reviews.length === 0 ? (
             <div className="mt-3">
               <EmptyState
-                title="No reviews yet. Be the first."
+                doodle="spike"
+                title="No tickets on the spike yet. Be the first."
                 description={
                   live === 'live'
                     ? 'Worked here? Tap "Start my ticket" above. Takes about a minute and nobody will know it was you.'
@@ -105,6 +115,8 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
           <strong>Worked at {venue.name}?</strong>{' '}
           <a href="#ticket-prompt" className="font-bold">Leave a ticket (1 min, anonymous) ↑</a>
         </p>
+
+        {insp && <Inspections rec={insp} />}
 
         {venueJobs.length > 0 && (
           <section className="mt-10" aria-labelledby="jobs-h">

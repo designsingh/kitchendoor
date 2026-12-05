@@ -166,7 +166,7 @@ export function EmployersClient() {
           ) : state === 'sent' ? (
             <div className="ticket mt-4 p-5" role="status">
               <p className="font-hand text-3xl text-door">order up!</p>
-              <h3 className="font-display text-2xl">Request received.</h3>
+              <h3 className="font-display text-2xl">Heard, chef. Request received.</h3>
               <p className="mt-2">
                 Thanks. We&apos;ll follow up by email with a $49 CAD payment link or invoice.
                 Nothing has been charged. Once it&apos;s paid, we set up your Featured spot.
