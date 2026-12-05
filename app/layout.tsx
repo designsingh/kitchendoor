@@ -1,31 +1,34 @@
 import type { Metadata } from "next";
-import { Inter, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Special_Elite, IBM_Plex_Mono, Caveat } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument",
+// Typewriter for big type, plain mono for everything you read, marker for the odd scribble.
+const specialElite = Special_Elite({
+  variable: "--font-elite",
   subsets: ["latin"],
   weight: "400",
   display: "swap",
 });
 
-const jetBrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex",
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  subsets: ["latin"],
+  weight: ["600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://86list.ca"),
-  title: "86list — Workplace Intel for GTA Hospitality",
+  title: "86list: rate your restaurant job (Toronto & GTA)",
   description:
-    "Anonymous workplace reviews, tip transparency, and jobs for Toronto & GTA restaurant and bar workers.",
+    "Worked in a Toronto or GTA kitchen, bar or dining room? Rate it anonymously in about 60 seconds: pay, tips, scheduling, management, safety. No sign-up. Real jobs listed too.",
   alternates: {
     canonical: "/",
   },
@@ -46,7 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrumentSerif.variable} ${jetBrainsMono.variable} h-full`}
+      className={`${specialElite.variable} ${plexMono.variable} ${caveat.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink antialiased">
         {children}

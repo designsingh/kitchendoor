@@ -2,44 +2,33 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-line bg-surface-2">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+    <footer className="mt-auto border-t-2 border-dashed border-ink bg-surface-2">
+      <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 text-sm sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <p className="font-display text-2xl text-ink">86list</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-            The list they can&apos;t 86. Workplace intel from people who work the line. Toronto &amp; GTA hospitality only.
+          <p className="font-display text-2xl">
+            <span className="text-door">86</span>list
+          </p>
+          <p className="mt-2 max-w-sm leading-relaxed">
+            Made for people who work the line and the floor in Toronto and the GTA. Rate your
+            restaurant job. Find out what it&apos;s really like before you start. Be kind, be
+            specific, behind!
           </p>
         </div>
-        <div>
-          <p className="text-sm font-semibold text-ink">Explore</p>
-          <ul className="mt-3 space-y-2 text-sm text-ink-soft">
-            <li>
-              <Link href="/" className="hover:text-door">
-                Jobs &amp; venues
-              </Link>
-            </li>
-            <li>
-              <Link href="/employers" className="hover:text-door">
-                For employers
-              </Link>
-            </li>
-            <li>
-              <Link href="/fraud-policy" className="hover:text-door">
-                Fraud policy
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-sm font-semibold text-ink">About</p>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted">
-            Preview. Job listings are real public postings from Job Bank (Government of Canada) and
-            employer careers sites, linked to the original. Every listing has a fraud report link.
-          </p>
-        </div>
+        <ul className="space-y-1">
+          <li className="font-bold">Around the kitchen</li>
+          <li><Link href="/#rate" className="tap inline-flex items-center">Rate a job (60 sec)</Link></li>
+          <li><Link href="/#jobs" className="tap inline-flex items-center">Jobs</Link></li>
+          <li><Link href="/employers/" className="tap inline-flex items-center">For employers</Link></li>
+        </ul>
+        <ul className="space-y-1">
+          <li className="font-bold">Fine print</li>
+          <li><Link href="/house-rules/" className="tap inline-flex items-center">House rules &amp; takedowns</Link></li>
+          <li><Link href="/fraud-policy/" className="tap inline-flex items-center">Report a fake job (ESA)</Link></li>
+        </ul>
       </div>
-      <div className="border-t border-line py-4 text-center text-xs text-ink-muted">
-        © 2026 86list. Preview: reviews open soon.
+      <div className="border-t border-line px-4 py-4 text-center text-xs text-ink-muted">
+        © 2026 86list · Job listings are real public postings (Job Bank, Government of Canada),
+        linked to the original · Reviews are individual opinions, not verified facts.
       </div>
     </footer>
   );

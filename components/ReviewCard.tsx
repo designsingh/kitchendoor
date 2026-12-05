@@ -1,54 +1,37 @@
 import { Review } from '@/lib/types';
-import { roleLabels } from '@/lib/filters';
-import { RatingBar } from './RatingBar';
+import { reviewRoles, ratedQuestions, againOptions } from '@/lib/reviews';
 
-interface ReviewCardProps {
-  review: Review;
-}
-
-export function ReviewCard({ review }: ReviewCardProps) {
+/** A published review, shown as a little ticket. Only ever rendered for real, moderated reviews. */
+export function ReviewCard({ review }: { review: Review }) {
+  const role = reviewRoles.find((r) => r.value === review.role)?.label ?? review.role;
+  const again = againOptions.find((a) => a.value === review.again)?.label;
   return (
-    <article className="rounded-xl border border-dashed border-door-muted bg-surface p-5 shadow-card sm:p-6">
-      <header className="mb-5 flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="font-display text-lg text-ink">{roleLabels[review.role]}</h3>
-          <p className="text-sm text-ink-muted">{review.employmentDuration}</p>
-        </div>
+    <article className="ticket p-4">
+      <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-dashed border-ink-muted pb-2">
+        <p className="font-bold">
+          {role} · <span aria-label={`${review.overall} out of 5`}>{review.overall}/5</span>
+        </p>
         <time className="text-xs text-ink-muted" dateTime={review.postedDate}>
-          {new Date(review.postedDate).toLocaleDateString('en-CA', {
-            year: 'numeric',
-            month: 'short',
-            day: 'numeric',
-          })}
+          {review.postedDate}
         </time>
       </header>
-
-      <div className="grid gap-3 sm:grid-cols-2">
-        <RatingBar label="Kitchen conditions" value={review.ratings.kitchenConditions} />
-        <RatingBar label="Staff treatment" value={review.ratings.staffTreatment} />
-        <RatingBar label="Pay accuracy" value={review.ratings.payAccuracy} />
-        <RatingBar label="Scheduling" value={review.ratings.scheduling} />
-        <RatingBar label="Work-life balance" value={review.ratings.workLifeBalance} />
-      </div>
-
-      <div className="mt-5 space-y-4 border-t border-line pt-5">
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-success">Pros</p>
-          <p className="font-mono text-sm leading-relaxed text-ink-soft">{review.pros}</p>
-        </div>
-        <div>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-danger">Cons</p>
-          <p className="font-mono text-sm leading-relaxed text-ink-soft">{review.cons}</p>
-        </div>
-        {review.advice && (
-          <div>
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-muted">
-              Advice
-            </p>
-            <p className="font-mono text-sm leading-relaxed text-ink-soft">{review.advice}</p>
-          </div>
+      <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {ratedQuestions.map((q) => {
+          const v = review[q.key];
+          if (v === undefined) return null;
+          return (
+            <li key={q.key}>
+              <span className="capitalize">{q.key}</span>: <strong>{v === 'none' ? 'n/a' : `${v}/5`}</strong>
+            </li>
+          );
+        })}
+        {again && (
+          <li>
+            Work there again: <strong>{again}</strong>
+          </li>
         )}
-      </div>
+      </ul>
+      {review.text && <p className="mt-3 whitespace-pre-line">{review.text}</p>}
     </article>
   );
 }

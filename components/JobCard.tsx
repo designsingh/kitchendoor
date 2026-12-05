@@ -7,11 +7,11 @@ import { SourceLine } from './SourceLine';
 export function JobCard({ job }: { job: Job }) {
   const employment = formatEmployment(job);
   return (
-    <Link href={`/jobs/${job.id}/`} className="block focus-visible:rounded-xl">
-      <article className="group rounded-xl border border-line bg-surface p-5 shadow-card hover-lift hover:border-door/30">
+    <Link href={`/jobs/${job.id}/`} className="block no-underline">
+      <article className="group border border-ink bg-surface p-4 hover-lift hover:bg-door-soft/60 sm:p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-xl capitalize text-ink transition-colors group-hover:text-door">
+            <h3 className="font-display text-xl capitalize text-ink underline decoration-1 underline-offset-4 group-hover:text-door">
               {job.title}
             </h3>
             <p className="mt-1 text-sm font-medium text-ink-soft">{job.employer}</p>
