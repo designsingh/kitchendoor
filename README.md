@@ -26,20 +26,24 @@ Reviews are stored in our own Cloudflare D1 database (`86list`, id `d3318d91-a0c
 - Public API: `GET /api/health`, `POST /api/reviews` (listed venue or `new_venue`), `POST /api/venues` (suggest a place), `POST /api/reports` (takedown/dispute), `GET /api/reviews?venue=<slug>` and `GET /api/reviews` (board). GET returns **approved only**, month-level dates.
 - Moderation: `/admin/` (noindex) + `GET /api/admin/queue`, `POST /api/admin/moderate` (approve/reject/resolve; text is never edited). Auth: `Authorization: Bearer <ADMIN_KEY>` (a Pages secret; Cloudflare Access is not used).
 - The client checks `/api/health` at runtime. On Cloudflare the form is live; anywhere without the API (the old GitHub Pages deploy) it says "reviews open soon" and sends nothing. Kill switch: `REVIEWS_ENABLED` in `lib/review-config.ts`. `TAKEDOWN_EMAIL` there is optional; while empty, `/house-rules/` offers only the on-site report form and says so.
-- Venue validation uses the venue list bundled from `lib/generated/jobs.json` at deploy time, so redeploy after each job refresh.
+- Venue validation uses the venue list bundled at deploy time: `lib/generated/jobs.json` plus `lib/generated/reviewed-venues.json` (venues with any pending/approved review, kept even after their postings expire), so redeploy after each job refresh.
+- Featured requests: `POST /api/featured` -> `featured_requests` table, listed in `/admin/` (mark contacted / close). Nothing is charged on-site; we follow up with a $49 CAD payment link or invoice.
 
-### Deploy (Cloudflare Pages, project `86list`)
+### Daily routine and deploy
+
+Order matters (needs `CLOUDFLARE_API_TOKEN` in the env, never printed; `CLOUDFLARE_ACCOUNT_ID=b65a9d72bb9cafd87ea3e4a3def4818a`):
 
 ```bash
-export CLOUDFLARE_API_TOKEN=...            # never commit
-export CLOUDFLARE_ACCOUNT_ID=b65a9d72bb9cafd87ea3e4a3def4818a
-npm run build
-npx wrangler d1 migrations apply 86list --remote   # only when migrations/ changed
-npx wrangler pages deploy out --project-name 86list --branch main
+python3 scripts/ingest-jobs/ingest.py            # refresh lib/generated/jobs.json
+node scripts/sync-reviewed-venues.mjs            # D1 -> lib/generated/reviewed-venues.json (keeps venues that have reviews)
+git add lib/generated && git commit -m "Refresh Job Bank listings" && git push origin main
+bash scripts/deploy.sh                           # build, wrangler pages deploy (86list.pages.dev), push out/ to gh-pages (86list.ca until DNS moves)
 ```
 
-Secrets (set once, never committed): `npx wrangler pages secret put ADMIN_KEY --project-name 86list` and the same for `RL_SALT`.
-Daily job refresh: run the ingest, commit `lib/generated/jobs.json` to main, `npm run build`, then `wrangler pages deploy` (replaces the old push of `out/` to `gh-pages`).
+- `scripts/deploy.sh` builds once, runs `npx wrangler pages deploy out --project-name 86list --branch main`, then pushes the same `out/` to `gh-pages` with `CNAME` (86list.ca) and `.nojekyll`. Once the 86list.ca nameservers move to Cloudflare and the custom domain is attached to the Pages project, drop the gh-pages half.
+- The GitHub Pages build has no `/api`: the site detects that and shows "reviews / Featured requests opening soon" instead of a live form.
+- Only run `npx wrangler d1 migrations apply 86list --remote` when `migrations/` changed. Secrets (`ADMIN_KEY`, `RL_SALT`) are Pages secrets, set once with `wrangler pages secret put`.
+- `sync-reviewed-venues.mjs` never fails the run: if D1 is unreachable it keeps the existing archive and warns.
 
 ## Design direction
 
