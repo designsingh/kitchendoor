@@ -41,6 +41,7 @@ bash scripts/deploy.sh                           # build, wrangler pages deploy 
 ```
 
 - `scripts/deploy.sh` builds once, runs `npx wrangler pages deploy out --project-name 86list --branch main`, then pings IndexNow (Bing and other IndexNow engines) with the sitemap URLs. The ping is fail-soft and never fails the deploy. GitHub Pages is not used.
+- `www.86list.ca` is a separate Worker (`workers/86list-www`, script name `86list-www`) that 301s to `https://86list.ca`. It is not part of the daily `deploy.sh`. Redeploy only if the redirect changes: `cd workers/86list-www && npx wrangler deploy --domains www.86list.ca`.
 - The client checks `/api/health` at runtime. On Cloudflare Pages the review form is live; a copy of the static files without Functions would show "reviews / Featured requests opening soon" and send nothing.
 - Only run `npx wrangler d1 migrations apply 86list --remote` when `migrations/` changed. Secrets (`ADMIN_KEY`, `RL_SALT`) are Pages secrets, set once with `wrangler pages secret put`.
 - `sync-reviewed-venues.mjs` never fails the run: if D1 is unreachable it keeps the existing archive and warns.

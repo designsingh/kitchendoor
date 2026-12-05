@@ -1,0 +1,5 @@
+name = "86list-www"
+main = "src/index.js"
+compatibility_date = "2026-12-05"
+account_id = "b65a9d72bb9cafd87ea3e4a3def4818a"
+workers_dev = true
