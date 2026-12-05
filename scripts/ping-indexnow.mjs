@@ -19,7 +19,15 @@ async function main() {
     console.warn('indexnow: no out/sitemap.xml, skip');
     return;
   }
-  const urls = urlsFromSitemap(readFileSync(sitemapPath, 'utf8'));
+  // out/sitemap.xml is a sitemap INDEX over out/sitemap/<n>.xml: ping the page URLs, not the child sitemap files (IndexNow takes max 10,000)
+  let urls = urlsFromSitemap(readFileSync(sitemapPath, 'utf8'));
+  if (urls.some((u) => /\/sitemap\/\d+\.xml$/.test(u))) {
+    urls = urls.flatMap((u) => {
+      const f = join(ROOT, 'out', u.replace('https://86list.ca/', ''));
+      return existsSync(f) ? urlsFromSitemap(readFileSync(f, 'utf8')) : [];
+    });
+  }
+  urls = urls.slice(0, 10000);
   if (!urls.length) {
     console.warn('indexnow: sitemap empty, skip');
     return;
