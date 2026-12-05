@@ -420,7 +420,7 @@ export function ReviewTicket({
           <p className="font-bold">Anonymous, for real.</p>
           <p className="mt-1">
             We don&apos;t ask for your name, email or an account, and we publish nothing but what
-            is on this ticket (no timestamp, no IP). Nothing online is 100%, though: if
+            is on this ticket (the month, never the exact time, and no IP). Nothing online is 100%, though: if
             you&apos;re the only dishwasher on Tuesdays, a detail in your text can give you away.
             Post from your own phone, not the restaurant wifi or the POS.
           </p>
