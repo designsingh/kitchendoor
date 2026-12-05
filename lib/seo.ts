@@ -1,0 +1,217 @@
+import { generatedAt, jobs } from './data';
+import { roleLabels, formatPay, formatPlace } from './filters';
+import { MIN_ITEMS_TO_INDEX } from './site';
+import reviewStatsJson from './generated/review-stats.json';
+import { Job, JobRole, Venue } from './types';
+
+/**
+ * Everything the search pages say comes from the real postings in lib/generated/jobs.json and (once they exist)
+ * approved-review aggregates in lib/generated/review-stats.json. No page is generated for a role/city with no
+ * real jobs, and thin pages are noindex + left out of the sitemap.
+ */
+
+export const slugify = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+/** Today (America/Toronto) as YYYY-MM-DD, evaluated at build time. */
+export const todayISO = (): string => process.env.SEO_TODAY || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+
+export const isExpired = (j: Pick<Job, 'validThrough'>): boolean => !!j.validThrough && j.validThrough < todayISO();
+export const liveJobs: Job[] = jobs.filter((j) => !isExpired(j));
+
+/** Date of the last data refresh (YYYY-MM-DD, Toronto), used as sitemap lastmod for list pages. */
+export const dataDate = new Date(generatedAt).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
+
+export const roleNoun: Record<JobRole, string> = {
+  'line-cook': 'line cook',
+  chef: 'chef and sous chef',
+  dishwasher: 'dishwasher',
+  bartender: 'bartender',
+  server: 'server',
+  host: 'host',
+  'prep-cook': 'prep cook',
+};
+export const roleTitle = (r: JobRole) => roleNoun[r].replace(/^./, (c) => c.toUpperCase());
+
+/* ───────── reviews (aggregate only, from the last sync) ───────── */
+
+type ReviewStat = { n: number; avg: number };
+const reviewStats = reviewStatsJson as Record<string, ReviewStat>;
+export const reviewStatFor = (venueId: string): ReviewStat | null => reviewStats[venueId] ?? null;
+
+/* ───────── numbers ───────── */
+
+const median = (xs: number[]) => {
+  const a = [...xs].sort((x, y) => x - y);
+  const m = a.length / 2;
+  return a.length % 2 ? a[(a.length - 1) / 2] : (a[m - 1] + a[m]) / 2;
+};
+const $ = (n: number) => (Number.isInteger(n) ? `$${n.toLocaleString('en-CA')}` : `$${n.toFixed(2)}`);
+
+export function jobStats(list: Job[]) {
+  const hourly = list.filter((j) => j.pay?.unit === 'hour').map((j) => j.pay!);
+  const yearly = list.filter((j) => j.pay?.unit === 'year').map((j) => j.pay!);
+  const count = <K extends string>(keys: K[]) => {
+    const m = new Map<K, number>();
+    keys.forEach((k) => m.set(k, (m.get(k) ?? 0) + 1));
+    return [...m.entries()].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  };
+  return {
+    n: list.length,
+    employers: new Set(list.map((j) => j.employer.toLowerCase())).size,
+    topEmployers: count(list.map((j) => j.employer)).slice(0, 3),
+    topCities: count(list.map((j) => j.location.city)).slice(0, 4),
+    topRoles: count(list.map((j) => j.role)).slice(0, 4),
+    fullTime: list.filter((j) => j.employmentType === 'full-time').length,
+    partTime: list.filter((j) => j.employmentType === 'part-time').length,
+    payStated: list.filter((j) => j.pay).length,
+    hourly: hourly.length
+      ? { n: hourly.length, low: Math.min(...hourly.map((p) => p.min)), high: Math.max(...hourly.map((p) => p.max)), median: median(hourly.map((p) => (p.min + p.max) / 2)) }
+      : null,
+    yearly: yearly.length
+      ? { n: yearly.length, low: Math.min(...yearly.map((p) => p.min)), high: Math.max(...yearly.map((p) => p.max)), median: median(yearly.map((p) => (p.min + p.max) / 2)) }
+      : null,
+    latest: list.map((j) => j.postedDate).sort().at(-1) ?? null,
+  };
+}
+export type JobStats = ReturnType<typeof jobStats>;
+
+const list = (xs: string[]) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+
+function paySentence(s: JobStats, subject: string): string {
+  if (!s.hourly && !s.yearly) return `None of these postings state a wage, so there is no posted pay to compare for ${subject}. That itself is worth knowing before you apply.`;
+  const bits: string[] = [];
+  if (s.hourly)
+    bits.push(
+      `${plural(s.hourly.n, 'posting')} state${s.hourly.n === 1 ? 's' : ''} an hourly wage, ${s.hourly.low === s.hourly.high ? `at ${$(s.hourly.low)}` : `from ${$(s.hourly.low)} to ${$(s.hourly.high)}`} an hour (middle of the postings: ${$(s.hourly.median)})`
+    );
+  if (s.yearly)
+    bits.push(`${plural(s.yearly.n, 'posting')} give${s.yearly.n === 1 ? 's' : ''} a yearly salary, ${$(s.yearly.low)} to ${$(s.yearly.high)}`);
+  return `${bits.join('; ')}. ${s.n - s.payStated > 0 ? `${plural(s.n - s.payStated, 'posting')} leave pay out.` : 'Every posting states pay.'}`;
+}
+
+/* ───────── landing pages: role, city, role-in-city ───────── */
+
+export type Landing = {
+  kind: 'role' | 'city' | 'role-city';
+  slug: string;
+  title: string;
+  h1: string;
+  description: string;
+  intro: string[];
+  jobs: Job[];
+  stats: JobStats;
+  indexable: boolean;
+  role?: JobRole;
+  city?: string;
+  /** internal links to sibling pages (all real, all generated) */
+  related: { href: string; label: string }[];
+};
+
+const roleList = (Object.keys(roleLabels) as JobRole[]).filter((r) => liveJobs.some((j) => j.role === r));
+const cityList = [...new Set(liveJobs.map((j) => j.location.city))];
+
+const byRole = (r: JobRole) => liveJobs.filter((j) => j.role === r);
+const byCity = (c: string) => liveJobs.filter((j) => j.location.city === c);
+const byBoth = (r: JobRole, c: string) => liveJobs.filter((j) => j.role === r && j.location.city === c);
+
+const cityIs = (c: string) => (c === 'Toronto' ? 'Toronto' : `${c} (GTA)`);
+const empLine = (s: JobStats) => {
+  // only mention employers when some actually have more than one opening (otherwise "most openings" would be a tie)
+  const multi = s.topEmployers.filter(([, n]) => n > 1);
+  return multi.length ? `Employers with the most openings: ${list(multi.map(([e, n]) => `${e} (${n})`))}.` : '';
+};
+const latestLine = (s: JobStats) => (s.latest ? `The newest posting here went up on ${s.latest}.` : '');
+const hoursLine = (s: JobStats) =>
+  s.fullTime || s.partTime
+    ? `${s.fullTime ? plural(s.fullTime, 'role') + ' full-time' : ''}${s.fullTime && s.partTime ? ' and ' : ''}${s.partTime ? plural(s.partTime, 'role') + ' part-time' : ''}.`
+    : '';
+
+function roleLanding(r: JobRole): Landing {
+  const js = byRole(r), s = jobStats(js);
+  const cities = s.topCities.map(([c, n]) => `${c} (${n})`);
+  return {
+    kind: 'role', slug: r, role: r, jobs: js, stats: s,
+    indexable: js.length >= MIN_ITEMS_TO_INDEX,
+    title: `${plural(js.length, `${roleTitle(r)} job`)} in Toronto & the GTA`,
+    h1: `${roleTitle(r)} jobs in Toronto & the GTA`,
+    description: `${plural(js.length, `real ${roleNoun[r]} job`)} across the GTA from ${plural(s.employers, 'employer')}${s.hourly ? `, posted wages ${$(s.hourly.low)}–${$(s.hourly.high)}/hr` : ''}. Pay, tips and what workers say about each place.`,
+    intro: [
+      `${plural(js.length, `${roleNoun[r]} job`)} ${js.length === 1 ? 'is' : 'are'} open across the Greater Toronto Area right now, from ${plural(s.employers, 'employer')}. Most are in ${list(cities)}. ${hoursLine(s)}`,
+      `${paySentence(s, `${roleNoun[r]} work`)} ${empLine(s)} ${latestLine(s)}`,
+      `Every listing links to the original Government of Canada Job Bank posting. Posted pay is what the employer wrote, not what people actually take home: see what workers report on the pay by role page, and add yours if you've done this job.`,
+    ],
+    related: [
+      { href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` },
+      ...s.topCities.map(([c]) => c).filter((c) => byBoth(r, c).length >= MIN_ITEMS_TO_INDEX).map((c) => ({ href: `/jobs/${r}-in-${slugify(c)}/`, label: `${roleTitle(r)} jobs in ${c}` })),
+    ],
+  };
+}
+
+function cityLanding(c: string): Landing {
+  const js = byCity(c), s = jobStats(js);
+  const roles = s.topRoles.map(([r, n]) => `${n} ${roleNoun[r as JobRole]}`);
+  return {
+    kind: 'city', slug: slugify(c), city: c, jobs: js, stats: s,
+    indexable: js.length >= MIN_ITEMS_TO_INDEX,
+    title: `${plural(js.length, 'restaurant & kitchen job')} in ${c}`,
+    h1: `Restaurant & kitchen jobs in ${c}`,
+    description: `${plural(js.length, `real hospitality job`)} in ${c} from ${plural(s.employers, 'employer')}: ${list(roles.slice(0, 3))}. Stated pay, and honest worker reviews of the places hiring.`,
+    intro: [
+      `${plural(js.length, 'hospitality job')} ${js.length === 1 ? 'is' : 'are'} posted in ${cityIs(c)} right now by ${plural(s.employers, 'employer')}. By role: ${list(roles)}. ${hoursLine(s)}`,
+      `${paySentence(s, `jobs in ${c}`)} ${empLine(s)} ${latestLine(s)}`,
+      `Each listing links to its original Job Bank posting. Worked at one of these places? Leave an anonymous ticket on its venue page so the next person knows what ${c} kitchens and dining rooms are really like.`,
+    ],
+    related: [
+      ...s.topRoles.map(([r]) => r as JobRole).filter((r) => byBoth(r, c).length >= MIN_ITEMS_TO_INDEX).map((r) => ({ href: `/jobs/${r}-in-${slugify(c)}/`, label: `${roleTitle(r)} jobs in ${c}` })),
+      ...s.topRoles.map(([r]) => ({ href: `/jobs/${r}/`, label: `${roleTitle(r as JobRole)} jobs, whole GTA` })),
+    ],
+  };
+}
+
+function roleCityLanding(r: JobRole, c: string): Landing {
+  const js = byBoth(r, c), s = jobStats(js);
+  return {
+    kind: 'role-city', slug: `${r}-in-${slugify(c)}`, role: r, city: c, jobs: js, stats: s,
+    indexable: js.length >= MIN_ITEMS_TO_INDEX,
+    title: `${plural(js.length, `${roleTitle(r)} job`)} in ${c}`,
+    h1: `${roleTitle(r)} jobs in ${c}`,
+    description: `${plural(js.length, `${roleNoun[r]} job`)} in ${c}, ON from ${plural(s.employers, 'employer')}${s.hourly ? `. Posted wages ${$(s.hourly.low)}–${$(s.hourly.high)}/hr` : ''}. Real postings, with what workers say about each place.`,
+    intro: [
+      `Looking for ${roleNoun[r]} work in ${c}? There ${js.length === 1 ? 'is' : 'are'} ${plural(js.length, 'open posting')} from ${plural(s.employers, 'employer')} today. ${hoursLine(s)}`,
+      `${paySentence(s, `${roleNoun[r]} jobs in ${c}`)} ${empLine(s)} ${latestLine(s)}`,
+      `All listings come straight from Job Bank and link back to it. Before you apply, check the venue pages for worker reviews, and see what ${roleNoun[r]}s across the GTA report earning on the pay page.`,
+    ],
+    related: [
+      { href: `/jobs/${r}/`, label: `${roleTitle(r)} jobs across the GTA` },
+      { href: `/jobs/${slugify(c)}/`, label: `All jobs in ${c}` },
+      { href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` },
+    ],
+  };
+}
+
+export const landings: Landing[] = [
+  ...roleList.map(roleLanding),
+  ...cityList.map(cityLanding),
+  ...roleList.flatMap((r) => cityList.filter((c) => byBoth(r, c).length >= MIN_ITEMS_TO_INDEX).map((c) => roleCityLanding(r, c))),
+];
+export const landingBySlug = new Map(landings.map((l) => [l.slug, l]));
+
+/* ───────── pay-by-role pages (posted wages are real data; community numbers load live) ───────── */
+
+export const payRoles: JobRole[] = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host'];
+export type PayPageData = { role: JobRole; stats: JobStats; indexable: boolean };
+export const payPageFor = (role: JobRole): PayPageData => {
+  const stats = jobStats(byRole(role));
+  // indexable only when there are enough posted wages to say something real; community data is live and not in the static HTML
+  return { role, stats, indexable: stats.payStated >= MIN_ITEMS_TO_INDEX };
+};
+
+/* ───────── venues ───────── */
+
+export const venueJobs = (v: Venue) => liveJobs.filter((j) => j.venueId === v.id);
+export const venueIndexable = (v: Venue) => venueJobs(v).length > 0 || (reviewStatFor(v.id)?.n ?? 0) > 0;
+export const venueArea = (v: Venue) => formatPlace(v.location as Job['location']);
+
+export { formatPay };

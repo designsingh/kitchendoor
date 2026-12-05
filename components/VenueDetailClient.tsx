@@ -5,12 +5,12 @@ import { Job, Venue } from '@/lib/types';
 import { formatUpdated } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
 import { ReviewCard } from '@/components/ReviewCard';
-import { ReviewTicket } from '@/components/ReviewTicket';
 import { EmptyState } from '@/components/EmptyState';
 import { JobCard } from '@/components/JobCard';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { isPinned, useApprovedReviews, usePay, usePins, useReviewsLive } from '@/lib/reviews-api';
 import { PayTable } from '@/components/PayTable';
+import { TicketPrompt } from '@/components/TicketPrompt';
 
 export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJobs: Job[] }) {
   const live = useReviewsLive();
@@ -54,17 +54,27 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
           </p>
         </header>
 
+        <div className="mt-5">
+          <TicketPrompt place={{ id: venue.id, name: venue.name, area }} from="venue" />
+        </div>
+
         <section className="mt-8" aria-labelledby="rev-h">
           <h2 id="rev-h" className="font-display text-2xl sm:text-3xl">
             What people say
           </h2>
+          {reviews.length > 0 && (
+            <p className="mt-1 text-sm font-bold">
+              {(reviews.reduce((a, r) => a + r.overall, 0) / reviews.length).toFixed(1)}/5 overall ·{' '}
+              {reviews.length} {reviews.length === 1 ? 'worker review' : 'worker reviews'}
+            </p>
+          )}
           {reviews.length === 0 ? (
             <div className="mt-3">
               <EmptyState
                 title="No reviews yet. Be the first."
                 description={
                   live === 'live'
-                    ? 'Worked here? Fill in the ticket below. Takes about a minute and nobody will know it was you.'
+                    ? 'Worked here? Tap "Start my ticket" above. Takes about a minute and nobody will know it was you.'
                     : 'Reviews open soon. Nobody has reviewed this place yet, so there is nothing to show (and we will never make something up).'
                 }
               />
@@ -91,11 +101,10 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
           </div>
         </section>
 
-        <section className="mt-8" aria-label="Rate this place">
-          <ReviewTicket
-            venue={{ id: venue.id, name: venue.name, area, isNew: false }}
-          />
-        </section>
+        <p className="mt-8 border-2 border-dashed border-ink-muted bg-surface p-4 text-sm">
+          <strong>Worked at {venue.name}?</strong>{' '}
+          <a href="#ticket-prompt" className="font-bold">Leave a ticket (1 min, anonymous) ↑</a>
+        </p>
 
         {venueJobs.length > 0 && (
           <section className="mt-10" aria-labelledby="jobs-h">

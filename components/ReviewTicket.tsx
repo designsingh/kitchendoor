@@ -15,6 +15,7 @@ import {
   whenOptions,
 } from '@/lib/reviews';
 import { submitReview, useReviewsLive } from '@/lib/reviews-api';
+import { ShareReceipt } from '@/components/ShareReceipt';
 import { ReviewRole, WorkAgain } from '@/lib/types';
 
 export type TicketVenue = {
@@ -138,6 +139,7 @@ export function ReviewTicket({
           Know someone who worked there too?{' '}
           <span className="mark-hl">Send them this site. More tickets = more truth.</span>
         </p>
+        <ShareReceipt venueId={d.isNewVenue ? null : d.venueId} venueName={d.venueName} />
         {onChangePlace && (
           <button
             type="button"

@@ -3,11 +3,13 @@ import Link from 'next/link';
 import { SiteShell } from '@/components/SiteShell';
 import { TAKEDOWN_EMAIL } from '@/lib/review-config';
 import { ReportForm } from '@/components/ReportForm';
+import { pageMeta } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: '86list house rules & takedowns',
+export const metadata: Metadata = pageMeta({
+  title: 'House rules & takedowns',
   description: 'How reviews on 86list work: what you can post, how we moderate, and how to report or dispute one.',
-};
+  path: '/house-rules/',
+});
 
 export default function HouseRulesPage() {
   return (

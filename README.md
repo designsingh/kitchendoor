@@ -53,6 +53,34 @@ bash scripts/deploy.sh                           # build, wrangler pages deploy 
 - **`?from=label`**: kept in sessionStorage and stored on the review as `src` (a-z0-9-, max 24 chars). Admin shows counts by source.
 - **Web Analytics**: Cloudflare Web Analytics (cookieless) is enabled from the dashboard (Workers & Pages > 86list > Metrics); the API token cannot create RUM sites.
 
+## Launching (search indexing) and the SEO engine
+
+**Everything is noindex until the launch flag is flipped.** One flag, `lib/launch.json`:
+
+```json
+{ "launched": false }
+```
+
+| | `launched: false` (now) | `launched: true` |
+|---|---|---|
+| `<meta name="robots">` | `noindex, nofollow` on every page | `index, follow` (thin pages and `/admin/` stay noindex) |
+| `robots.txt` | `Disallow: /` | `Allow: /`, `Disallow: /admin/ /api/`, `Sitemap: https://86list.ca/sitemap.xml` |
+| `X-Robots-Tag` header (`out/_headers`, written by `scripts/write-headers.mjs` after every build) | `noindex, nofollow` on everything | only on `/admin/*` |
+
+**To launch:** set `"launched": true` in `lib/launch.json`, open a PR, merge, then `bash scripts/deploy.sh`. For a one-off preview build without committing: `NEXT_PUBLIC_LAUNCHED=true npm run build`. Then follow `/workspace/86list-growth/launch-checklist.md` (domain on Cloudflare, Search Console, sitemap). To roll back, set it to `false` and redeploy (de-indexing already-crawled pages takes time).
+
+What the build generates, all from real data (`lib/seo.ts`):
+
+- **Job pages** `/jobs/<id>/`: `JobPosting` JSON-LD (title, description, datePosted, validThrough, employmentType, baseSalary when stated, hiringOrganization, jobLocation, `directApply: false`, original Job Bank link in `sameAs`). A posting whose `validThrough` has passed at build time gets no JobPosting, a visible "expired" notice, noindex, and no sitemap entry. The page also checks the date in the browser, since it is static between deploys.
+- **Landing pages** `/jobs/<role>/`, `/jobs/<city>/`, `/jobs/<role>-in-<city>/`. Copy (title, H1, intro) is built from the actual postings (counts, employers, stated wages), so no two are alike. Role-in-city pages exist only with 3+ jobs. Any landing page with fewer than `MIN_ITEMS_TO_INDEX` (3, in `lib/site.ts`) items is built but noindex and left out of the sitemap.
+- **Venue pages**: `LocalBusiness` JSON-LD; `AggregateRating` only when `lib/generated/review-stats.json` (written by `scripts/sync-reviewed-venues.mjs` from approved D1 reviews) has data for that venue. Indexed when the venue has a current job or an approved review.
+- **Pay pages** `/pay/` and `/pay/<role>/`: honest empty states; indexed per role only when 3+ current postings state a wage. Community medians load live (n >= 5).
+- `app/sitemap.ts` (`/sitemap.xml`, with lastmod), canonical URLs on `https://86list.ca`, Open Graph/Twitter tags, `app/icon.svg` + `favicon.ico` + `apple-icon.png`, and lo-fi order-ticket share cards (`opengraph-image.tsx` in `/`, `/pay`, `/pay/[role]`, `/venues/[id]`, `/jobs/[slug]`; fonts in `assets/fonts`).
+- After a review is sent, a receipt-style share card (venue name off by default; Web Share API, copy link fallback). `?from=share` is stored as the source.
+- Check: `npm run build && node scripts/check-structured-data.mjs` validates all JobPosting/LocalBusiness markup (required + recommended fields), that expired jobs have none, and that every sitemap URL is built, canonical, and indexable. Set `SEO_TODAY=YYYY-MM-DD` to simulate a build date and test expiry.
+
+Daily routine is unchanged (ingest, sync, commit `lib/generated`, deploy): the sitemap, landing pages and expiry are all recomputed on each build.
+
 ## Design direction
 
 Deliberately lo-fi, like a cook or server made it: order-ticket and receipt cards, Special Elite + IBM Plex Mono + Caveat (handwriting accent), dashed rules, marker highlight, underlined links, no rounded corners or shadows, door orange as a sparing accent. Tokens live in `app/globals.css`. Keep: body text >= 16px, contrast >= 4.5:1, tap targets >= 44px.

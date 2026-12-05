@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import { pageMeta } from '@/lib/site';
+import { payRoles, roleTitle } from '@/lib/seo';
 import { SiteShell } from '@/components/SiteShell';
-import { PayByRole } from './PayByRole';
+import { PayByRole } from '@/components/PayByRole';
 
-export const metadata: Metadata = {
-  title: 'Pay by role in Toronto & the GTA | 86list',
-  description: 'What people in restaurant jobs say they are paid, by role. Medians only, from reviews we have read.',
-};
+export const metadata: Metadata = pageMeta({
+  title: 'Restaurant pay by role in Toronto & the GTA: wages, tips, tip-out',
+  description: 'What cooks, servers, bartenders and dishwashers in the GTA say they are paid: median wages, tips per shift and tip-out, by role. Medians only, shown once 5 workers have shared.',
+  path: '/pay/',
+});
 
 export default function PayPage() {
   return (
@@ -19,6 +23,14 @@ export default function PayPage() {
           role have shared.
         </p>
         <PayByRole />
+        <nav aria-label="Pay by role" className="mt-8">
+          <h2 className="font-display text-2xl">Pay by role</h2>
+          <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+            {payRoles.map((r) => (
+              <li key={r}><Link href={`/pay/${r}/`} className="tap inline-flex items-center">{roleTitle(r)} pay</Link></li>
+            ))}
+          </ul>
+        </nav>
         <h2 className="mt-10 font-display text-2xl">How to read this</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
           <li>Numbers are self-reported by workers, and each review is read by a person before its numbers count. They are not verified payroll data.</li>
