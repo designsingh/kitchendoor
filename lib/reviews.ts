@@ -62,6 +62,11 @@ export type ReviewDraft = {
   safety: number;
   again: WorkAgain | '';
   text: string;
+  /** optional pay data; strings so the inputs stay controlled */
+  wage: string;
+  tipsShift: string;
+  tipout: string;
+  year: string;
 };
 
 export const emptyDraft: ReviewDraft = {
@@ -79,6 +84,10 @@ export const emptyDraft: ReviewDraft = {
   safety: 0,
   again: '',
   text: '',
+  wage: '',
+  tipsShift: '',
+  tipout: '',
+  year: '',
 };
 
 export const TEXT_MAX = 600;
@@ -92,4 +101,21 @@ export function missingRequired(d: ReviewDraft, ownExperience: boolean): string[
   if (!d.again) m.push('would you work here again');
   if (!ownExperience) m.push('the "this is my own experience" tick');
   return m;
+}
+
+export const PAY_LIMITS = { wageMin: 10, wageMax: 200, tipsMax: 2000, tipoutMax: 50, yearMin: 2015 };
+
+/** Problems with the optional pay fields (blank is fine). */
+export function payProblems(d: ReviewDraft): string[] {
+  const out: string[] = [];
+  const chk = (raw: string, min: number, max: number, name: string) => {
+    if (!raw.trim()) return;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < min || n > max) out.push(name);
+  };
+  chk(d.wage, PAY_LIMITS.wageMin, PAY_LIMITS.wageMax, `hourly wage ($${PAY_LIMITS.wageMin}-$${PAY_LIMITS.wageMax})`);
+  chk(d.tipsShift, 0, PAY_LIMITS.tipsMax, `tips per shift ($0-$${PAY_LIMITS.tipsMax})`);
+  chk(d.tipout, 0, PAY_LIMITS.tipoutMax, `tip-out (0-${PAY_LIMITS.tipoutMax}%)`);
+  chk(d.year, PAY_LIMITS.yearMin, new Date().getFullYear(), `year (${PAY_LIMITS.yearMin} or later)`);
+  return out;
 }

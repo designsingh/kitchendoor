@@ -142,10 +142,16 @@ export default function EmployersPage() {
             Featured listing: $49 CAD / 7 days
           </h2>
           <p className="mt-2">
-            We set this up by hand for now: your job goes to the top of the jobs list with a
-            Featured badge for 7 days. Ask below, and we&apos;ll follow up with a $49 CAD payment
-            link or invoice. <strong>Nothing is charged on this site.</strong>
+            We set this up by hand for now: for 7 days your job is pinned to the top of the jobs
+            list with a &quot;Featured&quot; badge. Ask below, and we&apos;ll follow up with a $49
+            CAD payment link or invoice. <strong>Nothing is charged on this site.</strong>
           </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+            <li>We can only feature a job that is already on 86list. Listings come from public postings (Job Bank), and we never make up or write a posting for you.</li>
+            <li>Featuring changes where your job sits, not what it says: the pay, the apply link and the source stay as posted, and it is not endorsed or verified by us.</li>
+            <li>The Featured spot starts once we&apos;ve confirmed payment and set it up (a person does this), and ends by itself after 7 days.</li>
+            <li>It does not affect reviews of your place in any way.</li>
+          </ul>
 
           {live === 'checking' ? (
             <p className="mt-4 text-ink-muted" role="status">Checking the line…</p>
@@ -326,6 +332,7 @@ export default function EmployersPage() {
               ['Do I need to disclose tip pools?', 'Not always legally required, but tip-out %, pool rules and whether tips are withheld are exactly what workers filter for.'],
               ['Who must show a pay range under Ontario rules?', 'Employers with 25 or more employees. Tips are excluded from the stated range. Minimum wage is $17.95/hr.'],
               ['What if we use AI to screen résumés?', 'Tick the AI-use box in the builder so the posting carries a clear disclosure.'],
+              ['My job isn\'t on 86list. Can I still be featured?', 'Not yet. We only feature postings that already appear on the site from a public source, and we never publish text we wrote for you. Post it on Job Bank first; it shows up after our next sync.'],
               ['Can I reply to a review of my place?', 'Yes. See the house rules for replies, disputes and takedowns.'],
             ].map(([q, a]) => (
               <div key={q} className="border border-ink bg-surface p-4">

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { API_BASE } from '@/lib/review-config';
 
 type Row = Record<string, string | number | null>;
-type Queue = { reviews: Row[]; suggestions: Row[]; reports: Row[]; featured: Row[]; counts: { status: string; n: number }[] };
+type Queue = { reviews: Row[]; suggestions: Row[]; reports: Row[]; featured: Row[]; pins: Row[]; sources: Row[]; counts: { status: string; n: number }[] };
 
 const KEY = '86list.adminKey';
 
@@ -15,6 +15,8 @@ export default function AdminPage() {
   const [q, setQ] = useState<Queue | null>(null);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState('');
+  const [pin, setPin] = useState({ kind: 'job', ref: '', days: '7' });
+  const [pinMsg, setPinMsg] = useState('');
 
   const load = useCallback(async (k: string) => {
     setErr('');
@@ -51,6 +53,19 @@ export default function AdminPage() {
     setBusy('');
     if (!res || !res.ok) setErr('That action failed.');
     await load(key);
+  }
+
+  async function pinAct(body: Record<string, unknown>) {
+    setPinMsg('');
+    const res = await fetch(`${API_BASE}/admin/pins`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }).catch(() => null);
+    if (!res) return setPinMsg('API not reachable.');
+    const j = (await res.json().catch(() => ({}))) as { error?: string; label?: string; expires_at?: string };
+    setPinMsg(res.ok ? `Done${j.label ? `: ${j.label} until ${j.expires_at}` : ''}.` : j.error ?? 'Failed.');
+    if (res.ok) await load(key);
   }
 
   if (!key) {
@@ -106,6 +121,14 @@ export default function AdminPage() {
             <p className="mt-1">
               overall {r.overall} · pay {r.pay ?? '-'} · tips {r.tips_none ? 'none' : r.tips ?? '-'} · sched {r.scheduling ?? '-'} · mgmt {r.management ?? '-'} · safety {r.safety ?? '-'} · again: {r.again}
             </p>
+            <p className="mt-1 border border-dashed border-ink-muted px-2 py-1">
+              <span className="font-bold">Pay data (shown only as aggregates):</span>{' '}
+              {r.wage_hourly == null && r.tips_per_shift == null && r.tipout_pct == null
+                ? 'none given'
+                : `wage ${r.wage_hourly != null ? `$${r.wage_hourly}/hr` : '-'} · tips ${r.tips_per_shift != null ? `$${r.tips_per_shift}/shift` : '-'} · tip-out ${r.tipout_pct != null ? `${r.tipout_pct}%` : '-'}`}
+              {r.worked_year ? ` · year ${r.worked_year}` : ''}
+              {r.src ? ` · from=${r.src}` : ''}
+            </p>
             <p className="mt-2 whitespace-pre-wrap border-l-4 border-line pl-3">{r.body ?? '(no text)'}</p>
             <div className="mt-3 flex gap-2">
               <button disabled={busy === r.id} className={`${btn} bg-success-soft`} onClick={() => act('review', String(r.id), 'approve')}>Approve</button>
@@ -149,11 +172,62 @@ export default function AdminPage() {
               {f.status === 'pending' && (
                 <button disabled={busy === f.id} className={`${btn} bg-success-soft`} onClick={() => act('featured', String(f.id), 'contacted')}>Mark contacted</button>
               )}
+              {typeof f.job_link === 'string' && /\/jobs\/([^/\s?#]+)/.test(f.job_link) && (
+                <button
+                  className={`${btn} bg-success-soft`}
+                  onClick={() => pinAct({ action: 'add', kind: 'job', ref: /\/jobs\/([^/\s?#]+)/.exec(String(f.job_link))![1], days: 7, request_id: f.id })}
+                >
+                  Pin this job (7 days)
+                </button>
+              )}
               <button disabled={busy === f.id} className={btn} onClick={() => act('featured', String(f.id), 'closed')}>Close</button>
             </div>
           </article>
         ))}
       </div>
+
+      <h2 className="mt-8 font-bold uppercase tracking-wide">Featured pins ({q?.pins.length ?? '…'} active)</h2>
+      <p className="mt-1 text-sm text-ink-muted">
+        Pin only after payment is confirmed. The job id or venue slug must exist on the site. Pins end by themselves.
+      </p>
+      <form
+        className="mt-2 flex flex-wrap items-end gap-2 border-2 border-ink bg-surface p-3 text-sm"
+        onSubmit={(e) => {
+          e.preventDefault();
+          void pinAct({ action: 'add', kind: pin.kind, ref: pin.ref.trim(), days: Number(pin.days) });
+        }}
+      >
+        <label className="font-bold">Kind
+          <select value={pin.kind} onChange={(e) => setPin({ ...pin, kind: e.target.value })} className="mt-1 block h-11 border border-ink bg-surface px-2 font-normal">
+            <option value="job">job</option>
+            <option value="venue">venue</option>
+          </select>
+        </label>
+        <label className="min-w-40 flex-1 font-bold">Job id or venue slug
+          <input value={pin.ref} onChange={(e) => setPin({ ...pin, ref: e.target.value })} className="mt-1 block h-11 w-full border border-ink bg-surface px-2 font-normal" />
+        </label>
+        <label className="font-bold">Days
+          <input type="number" min={1} max={30} value={pin.days} onChange={(e) => setPin({ ...pin, days: e.target.value })} className="mt-1 block h-11 w-20 border border-ink bg-surface px-2 font-normal" />
+        </label>
+        <button className={`${btn} bg-success-soft`}>Pin</button>
+      </form>
+      {pinMsg && <p role="status" className="mt-2 text-sm">{pinMsg}</p>}
+      <div className="mt-2 space-y-2">
+        {q?.pins.map((p) => (
+          <div key={String(p.id)} className="flex flex-wrap items-center justify-between gap-2 border border-ink bg-surface p-3 text-sm">
+            <span><span className="font-bold">{p.kind}</span> · {p.label} · ends {p.expires_at}</span>
+            <button className={btn} onClick={() => pinAct({ action: 'remove', id: p.id })}>Unpin now</button>
+          </div>
+        ))}
+        {q && q.pins.length === 0 && <p className="border-2 border-dashed border-ink-muted p-3">No active pins.</p>}
+      </div>
+
+      <h2 className="mt-8 font-bold uppercase tracking-wide">Where reviews came from (?from=)</h2>
+      <p className="mt-1 text-sm text-ink-muted">
+        {q && q.sources.length > 0
+          ? q.sources.map((s) => `${s.source}: ${s.n} (${s.approved ?? 0} approved)`).join(' · ')
+          : 'No reviews yet.'}
+      </p>
 
       <h2 className="mt-8 font-bold uppercase tracking-wide">Reports &amp; takedown requests ({q?.reports.length ?? '…'})</h2>
       {q && q.reports.length === 0 && <p className="mt-2 border-2 border-dashed border-ink-muted p-3">Nothing open.</p>}

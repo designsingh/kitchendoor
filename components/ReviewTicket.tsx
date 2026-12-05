@@ -6,6 +6,8 @@ import {
   againOptions,
   emptyDraft,
   missingRequired,
+  payProblems,
+  PAY_LIMITS,
   ratedQuestions,
   reviewRoles,
   ReviewDraft,
@@ -97,7 +99,8 @@ export function ReviewTicket({
   const live = useReviewsLive();
   const honey = useRef<HTMLInputElement>(null);
 
-  const missing = missingRequired(d, own);
+  const payBad = payProblems(d);
+  const missing = [...missingRequired(d, own), ...payBad.map((p) => `a valid ${p}`)];
   const set = <K extends keyof ReviewDraft>(k: K, v: ReviewDraft[K]) =>
     setD((prev) => ({ ...prev, [k]: v }));
 
@@ -127,6 +130,9 @@ export function ReviewTicket({
             house rules
           </Link>
           ).
+        </p>
+        <p className="mt-4">
+          See what people in your role get paid on the <Link href="/pay/" className="font-semibold">pay by role</Link> page.
         </p>
         <p className="mt-4">
           Know someone who worked there too?{' '}
@@ -279,9 +285,81 @@ export function ReviewTicket({
           </fieldset>
         ))}
 
-        {/* 9 again */}
+        {/* 9 pay (optional, aggregate-only) */}
         <fieldset>
-          <Q n={9} required>
+          <Q n={9}>What did the job pay? Only if you want to.</Q>
+          <p className="mb-3 text-sm text-ink-muted">
+            Real numbers are the most useful thing on this site. They are never shown next to your
+            review; only <Link href="/pay/">the median by role</Link>, and only once at least 5 people
+            have shared. Skip any box you don&apos;t want to fill.
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block text-sm font-bold">
+              Base hourly wage (CAD, before tips)
+              <input
+                inputMode="decimal"
+                type="number"
+                min={PAY_LIMITS.wageMin}
+                max={PAY_LIMITS.wageMax}
+                step="0.25"
+                value={d.wage}
+                onChange={(e) => set('wage', e.target.value)}
+                placeholder="e.g. 17.60"
+                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+              />
+            </label>
+            <label className="block text-sm font-bold">
+              Average tips per shift (CAD, after tip-out)
+              <input
+                inputMode="decimal"
+                type="number"
+                min={0}
+                max={PAY_LIMITS.tipsMax}
+                step="1"
+                value={d.tipsShift}
+                onChange={(e) => set('tipsShift', e.target.value)}
+                placeholder="e.g. 85"
+                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+              />
+            </label>
+            <label className="block text-sm font-bold">
+              Tip-out / tip pool (% of your tips you hand over)
+              <input
+                inputMode="decimal"
+                type="number"
+                min={0}
+                max={PAY_LIMITS.tipoutMax}
+                step="0.5"
+                value={d.tipout}
+                onChange={(e) => set('tipout', e.target.value)}
+                placeholder="e.g. 3"
+                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+              />
+            </label>
+            <label className="block text-sm font-bold">
+              Roughly what year did you work there?
+              <input
+                inputMode="numeric"
+                type="number"
+                min={PAY_LIMITS.yearMin}
+                max={new Date().getFullYear()}
+                step="1"
+                value={d.year}
+                onChange={(e) => set('year', e.target.value)}
+                placeholder={String(new Date().getFullYear())}
+                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+              />
+            </label>
+          </div>
+          <p className="mt-2 text-xs text-ink-muted">
+            If you were the only person in your role there, think twice before sharing pay: a small
+            group can be worked out from a number.
+          </p>
+        </fieldset>
+
+        {/* 10 again */}
+        <fieldset>
+          <Q n={10} required>
             Would you work there again?
           </Q>
           <div className="grid grid-cols-3 gap-2">
@@ -299,10 +377,10 @@ export function ReviewTicket({
           </div>
         </fieldset>
 
-        {/* 10 text */}
+        {/* 11 text */}
         <div>
           <label htmlFor={`${uid}-text`} className="mb-2 block text-base font-bold">
-            <span className="mr-2 font-normal text-ink-muted">10.</span>
+            <span className="mr-2 font-normal text-ink-muted">11.</span>
             One thing the next person should know
             <span className="ml-2 text-xs font-normal text-ink-muted">(optional)</span>
           </label>

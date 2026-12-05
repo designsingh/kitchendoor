@@ -9,11 +9,14 @@ import { ReviewTicket } from '@/components/ReviewTicket';
 import { EmptyState } from '@/components/EmptyState';
 import { JobCard } from '@/components/JobCard';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
-import { useApprovedReviews, useReviewsLive } from '@/lib/reviews-api';
+import { isPinned, useApprovedReviews, usePay, usePins, useReviewsLive } from '@/lib/reviews-api';
+import { PayTable } from '@/components/PayTable';
 
 export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJobs: Job[] }) {
   const live = useReviewsLive();
   const reviews = useApprovedReviews(venue.id) ?? [];
+  const pay = usePay(venue.id);
+  const pins = usePins();
 
   const area = venue.location.neighbourhood
     ? `${venue.location.neighbourhood}, ${venue.location.city}`
@@ -43,7 +46,9 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
             )}
           </p>
           <p className="mt-3 text-xs leading-relaxed text-ink-muted">
-            {venue.archived
+            {venue.userAdded
+              ? 'Added by workers and confirmed by 86list. No job postings listed.'
+              : venue.archived
               ? 'No current job postings. Kept on the list because people have reviewed this place.'
               : `Listed because this employer has a current public job posting. Source: ${venue.sources.join(' / ')} · last updated ${formatUpdated()}`}
           </p>
@@ -73,6 +78,19 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
           )}
         </section>
 
+        <section className="mt-8" aria-labelledby="pay-h">
+          <h2 id="pay-h" className="font-display text-2xl sm:text-3xl">
+            Pay here
+          </h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            Medians from what workers here shared. We only show a number once 5 or more people in
+            the same role have shared, so nobody can be picked out.
+          </p>
+          <div className="mt-3">
+            <PayTable data={pay} scope="venue" />
+          </div>
+        </section>
+
         <section className="mt-8" aria-label="Rate this place">
           <ReviewTicket
             venue={{ id: venue.id, name: venue.name, area, isNew: false }}
@@ -87,7 +105,7 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
             <FeaturedHiringLink className="mt-1" />
             <div className="mt-3 space-y-3">
               {venueJobs.map((job) => (
-                <JobCard key={job.id} job={job} />
+                <JobCard key={job.id} job={job} featured={isPinned(pins, job)} />
               ))}
             </div>
           </section>

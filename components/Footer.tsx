@@ -18,6 +18,7 @@ export function Footer() {
           <li className="font-bold">Around the kitchen</li>
           <li><Link href="/#rate" className="tap inline-flex items-center">Rate a job (60 sec)</Link></li>
           <li><Link href="/#jobs" className="tap inline-flex items-center">Jobs</Link></li>
+          <li><Link href="/pay/" className="tap inline-flex items-center">Pay by role</Link></li>
           <li><Link href="/employers/" className="tap inline-flex items-center">For employers</Link></li>
         </ul>
         <ul className="space-y-1">

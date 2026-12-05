@@ -4,11 +4,16 @@ import { formatDate, formatEmployment, formatPay, formatPlace, roleLabels } from
 import { PayBadge } from './PayBadge';
 import { SourceLine } from './SourceLine';
 
-export function JobCard({ job }: { job: Job }) {
+export function JobCard({ job, featured = false }: { job: Job; featured?: boolean }) {
   const employment = formatEmployment(job);
   return (
     <Link href={`/jobs/${job.id}/`} className="block no-underline">
-      <article className="group border border-ink bg-surface p-3 hover-lift hover:bg-door-soft/60 sm:p-5">
+      <article className={`group border bg-surface p-3 hover-lift hover:bg-door-soft/60 sm:p-5 ${featured ? 'border-2 border-dashed border-door' : 'border-ink'}`}>
+        {featured && (
+          <p className="-mt-1 mb-2 inline-block border border-ink bg-[#FFE45C] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">
+            ★ Featured
+          </p>
+        )}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0 flex-1">
             <h3 className="font-display text-xl capitalize text-ink underline decoration-1 underline-offset-4 group-hover:text-door">

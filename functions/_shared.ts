@@ -12,6 +12,8 @@ type GenVenue = { id: string; name: string; location: { neighbourhood?: string |
 type GenVenueFull = GenVenue & { officialSite?: string | null; sources?: string[] };
 // current postings + archived venues that have reviews (same union the site is built from)
 const venueList = [...(generated as unknown as { venues: GenVenueFull[] }).venues, ...(reviewed as unknown as GenVenueFull[])];
+type GenJob = { id: string; title: string; employer: string; venueId: string | null };
+export const jobsById = new Map(((generated as unknown as { jobs: GenJob[] }).jobs).map((j) => [j.id, j] as const));
 export const venuesById = new Map(venueList.map((v) => [v.id, v] as const));
 
 export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'other-boh', 'other-foh'];
@@ -155,4 +157,36 @@ export async function floodGuard(env: Env, table: 'reviews' | 'venue_suggestions
   const since = new Date(Date.now() - minutes * 60_000).toISOString().slice(0, 19) + 'Z';
   const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE created_at >= ?1`).bind(since).first<{ n: number }>();
   return (row?.n ?? 0) >= limit;
+}
+
+/** Number in [min, max], null if blank, undefined if invalid. */
+export function num(v: unknown, min: number, max: number, decimals = 2): number | null | undefined {
+  if (v === undefined || v === null || v === '') return null;
+  const n = typeof v === 'string' ? Number(v) : v;
+  if (typeof n !== 'number' || !Number.isFinite(n) || n < min || n > max) return undefined;
+  const f = 10 ** decimals;
+  return Math.round(n * f) / f;
+}
+
+/** Short lowercase label from ?from= (campaign attribution only). Anything odd becomes null. */
+export function sourceLabel(v: unknown): string | null {
+  if (typeof v !== 'string') return null;
+  const s = v.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+  return s || null;
+}
+
+export function median(xs: number[]): number {
+  const a = [...xs].sort((x, y) => x - y);
+  const m = a.length / 2;
+  return a.length % 2 ? a[(a.length - 1) / 2] : (a[m - 1] + a[m]) / 2;
+}
+
+/** Published figures are rounded to the nearest quarter dollar so one odd number can't identify anyone. */
+export const roundQuarter = (n: number) => Math.round(n * 4) / 4;
+
+/** Minimum number of approved pay points before any aggregate is shown (city-wide per role, or per venue+role). */
+export const PAY_FLOOR = 5;
+
+export function slugify(s: string): string {
+  return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'place';
 }

@@ -9,6 +9,7 @@ import {
   getUniqueNeighbourhoods,
 } from '@/lib/filters';
 import { JobFilters } from '@/lib/types';
+import { usePins, isPinned } from '@/lib/reviews-api';
 import { JOBS_PER_PAGE, paginate, parsePageParam, jobsListHref } from '@/lib/pagination';
 import { JobCard } from '@/components/JobCard';
 import { JobFiltersPanel } from '@/components/JobFilters';
@@ -38,7 +39,12 @@ export function JobsBoard({
 
   const cities = useMemo(() => getUniqueCities(allJobs), []);
   const neighbourhoods = useMemo(() => getUniqueNeighbourhoods(allJobs), []);
-  const filteredJobs = useMemo(() => filterJobs(allJobs, filters), [filters]);
+  const pins = usePins();
+  // Featured jobs (admin-pinned, with an expiry the API enforces) float to the top; order is otherwise unchanged.
+  const filteredJobs = useMemo(() => {
+    const f = filterJobs(allJobs, filters);
+    return [...f.filter((j) => isPinned(pins, j)), ...f.filter((j) => !isPinned(pins, j))];
+  }, [filters, pins]);
 
   const urlPage = parsePageParam(searchParams.get('page'));
   const [localPage, setLocalPage] = useState(1);
@@ -124,7 +130,7 @@ export function JobsBoard({
           ) : (
             <>
               {slice.items.map((job) => (
-                <JobCard key={job.id} job={job} />
+                <JobCard key={job.id} job={job} featured={isPinned(pins, job)} />
               ))}
               <JobPagination
                 basePath={basePath}
