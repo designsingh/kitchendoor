@@ -1,0 +1,1 @@
+self.__SSG_MANIFEST=new Set(["\u002Fjobs\u002F[slug]","\u002Fjobs\u002F[slug]\u002Fopengraph-image","\u002Fpay\u002F[role]","\u002Fpay\u002F[role]\u002Fopengraph-image","\u002Fvenues\u002F[id]","\u002Fvenues\u002F[id]\u002Fopengraph-image"]);self.__SSG_MANIFEST_CB&&self.__SSG_MANIFEST_CB()
