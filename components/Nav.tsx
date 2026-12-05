@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 const links = [
   { href: '/#rate', label: 'Rate a job' },
-  { href: '/#jobs', label: 'Jobs' },
+  { href: '/jobs/', label: 'Jobs' },
   { href: '/employers/', label: 'Employers' },
   { href: '/house-rules/', label: 'House rules' },
 ];

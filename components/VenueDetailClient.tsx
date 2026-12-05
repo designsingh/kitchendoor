@@ -8,6 +8,7 @@ import { ReviewCard } from '@/components/ReviewCard';
 import { ReviewTicket } from '@/components/ReviewTicket';
 import { EmptyState } from '@/components/EmptyState';
 import { JobCard } from '@/components/JobCard';
+import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { useApprovedReviews, useReviewsLive } from '@/lib/reviews-api';
 
 export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJobs: Job[] }) {
@@ -82,6 +83,7 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
             <h2 id="jobs-h" className="font-display text-2xl sm:text-3xl">
               Open roles here
             </h2>
+            <FeaturedHiringLink className="mt-1" />
             <div className="mt-3 space-y-3">
               {venueJobs.map((job) => (
                 <JobCard key={job.id} job={job} />
