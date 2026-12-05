@@ -5,9 +5,9 @@ export function Footer() {
     <footer className="mt-auto border-t border-line bg-surface-2">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
         <div>
-          <p className="font-display text-2xl text-ink">Kitchen Door</p>
+          <p className="font-display text-2xl text-ink">86list</p>
           <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-            Workplace intel from people who work the line. Toronto &amp; GTA hospitality only.
+            The list they can&apos;t 86. Workplace intel from people who work the line. Toronto &amp; GTA hospitality only.
           </p>
         </div>
         <div>
@@ -39,7 +39,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-line py-4 text-center text-xs text-ink-muted">
-        © 2026 Kitchen Door. Preview: reviews open soon.
+        © 2026 86list. Preview: reviews open soon.
       </div>
     </footer>
   );

@@ -87,11 +87,12 @@ export default function HomePage() {
             Toronto &amp; GTA hospitality
           </p>
           <h1 className="max-w-3xl font-display text-4xl leading-[1.1] text-ink sm:text-5xl lg:text-6xl">
-            Know the room before you walk through the kitchen door.
+            Know the room before you walk in.
           </h1>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-soft sm:text-lg">
             Real kitchen and front-of-house jobs across Toronto and the GTA, with pay shown
-            exactly as posted. Anonymous workplace reviews open soon.
+            exactly as posted. If a kitchen 86s the truth, it doesn&apos;t belong on this list.
+            Anonymous workplace reviews open soon.
           </p>
 
           <form

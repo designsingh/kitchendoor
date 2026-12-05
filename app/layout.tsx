@@ -22,9 +22,13 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kitchen Door — Workplace Intel for GTA Hospitality",
+  metadataBase: new URL("https://86list.ca"),
+  title: "86list — Workplace Intel for GTA Hospitality",
   description:
     "Anonymous workplace reviews, tip transparency, and jobs for Toronto & GTA restaurant and bar workers.",
+  alternates: {
+    canonical: "/",
+  },
   robots: {
     index: false,
     follow: false,

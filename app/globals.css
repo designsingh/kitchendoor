@@ -4,7 +4,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ── Kitchen Door Design Tokens ── */
+/* ── 86list Design Tokens ── */
 @theme inline {
   /* Brand */
   --color-door: #C2410C;

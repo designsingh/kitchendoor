@@ -8,7 +8,7 @@ export default function FraudPolicyPage() {
         <p className="text-sm font-semibold uppercase tracking-[0.14em] text-door">About / policy</p>
         <h1 className="mt-3 font-display text-4xl text-ink sm:text-5xl">Fraud reporting policy</h1>
         <p className="mt-4 text-lg leading-relaxed text-ink-soft">
-          Kitchen Door operates as a job posting platform under Ontario’s Employment Standards Act.
+          86list operates as a job posting platform under Ontario’s Employment Standards Act.
           We take fraudulent listings seriously so hospitality workers can trust what they see.
         </p>
 
@@ -82,14 +82,14 @@ export default function FraudPolicyPage() {
 
           <section className="rounded-xl border border-line bg-surface-2 p-4 text-sm text-ink-muted">
             <p>
-              <strong className="text-ink">About Kitchen Door.</strong> Built for Toronto &amp; GTA
+              <strong className="text-ink">About 86list.</strong> Built for Toronto &amp; GTA
               hospitality workers. This is a preview: job listings are real public postings copied
               from Job Bank (Government of Canada) and employer careers sites, each linked to its
               original source.
             </p>
             <p className="mt-2">
               To report a suspicious listing now, use the report link on the listing: it opens the
-              original posting, where the source can act on it. A direct Kitchen Door contact will
+              original posting, where the source can act on it. A direct 86list contact will
               be added before public launch.
             </p>
           </section>
@@ -97,7 +97,7 @@ export default function FraudPolicyPage() {
 
         <p className="mt-8">
           <Link href="/" className="text-sm font-semibold text-door hover:text-door-hover">
-            ← Back to Kitchen Door
+            ← Back to 86list
           </Link>
         </p>
       </div>

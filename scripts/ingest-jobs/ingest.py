@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kitchen Door job ingestion.
+"""86list job ingestion.
 
 Pulls REAL, current GTA hospitality job postings from legitimate public sources
 and writes lib/generated/jobs.json, which the Next.js app reads at build time.
@@ -42,7 +42,7 @@ STATE_DIR = os.path.join(os.path.dirname(__file__), "state")
 DETAIL_CACHE = os.path.join(STATE_DIR, "jobbank-details.json")
 LIST_CACHE = os.path.join(STATE_DIR, "jobbank-list.json")
 
-UA = "KitchenDoorIngest/0.1 (+https://designsingh.github.io/kitchendoor/; job-board preview)"
+UA = "86listIngest/0.1 (+https://86list.ca/; job-board preview)"
 TZ = ZoneInfo("America/Toronto")
 MAX_AGE_DAYS = 30
 JOBBANK_DELAY = 5.2  # robots.txt Crawl-delay: 5

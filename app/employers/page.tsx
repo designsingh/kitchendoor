@@ -104,8 +104,8 @@ export default function EmployersPage() {
                 Ontario’s pay-transparency rules for job postings apply to{' '}
                 <strong className="text-ink">employers with 25 or more employees</strong>. Expected
                 compensation ranges must be shown;{' '}
-                <strong className="text-ink">tips are excluded from the pay range</strong>. Kitchen
-                Door still encourages every venue — including smaller ones — to disclose wages and
+                <strong className="text-ink">tips are excluded from the pay range</strong>. 86list
+                still encourages every venue — including smaller ones — to disclose wages and
                 tip policy. Current Ontario general minimum wage is{' '}
                 <span className="font-mono font-semibold text-ink">$17.95/hr</span>.
               </p>
@@ -293,7 +293,7 @@ export default function EmployersPage() {
             {[
               {
                 q: 'Do I need to disclose tip pools?',
-                a: 'Not always legally required, but tip-out %, pool rules, and whether tips are withheld are exactly what Kitchen Door workers filter for.',
+                a: 'Not always legally required, but tip-out %, pool rules, and whether tips are withheld are exactly what 86list workers filter for.',
               },
               {
                 q: 'Who must show a pay range under Ontario 2026 rules?',

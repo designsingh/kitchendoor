@@ -1,8 +1,8 @@
-# Kitchen Door
+# 86list
 
 Jobs and (soon) anonymous workplace reviews for Toronto & GTA hospitality workers.
 
-**Real data only.** Every job is a real, current public posting pulled by `scripts/ingest-jobs/ingest.py` and linked to its original source. Venues are only the real employers/locations that appear in those postings. Reviews start empty; nothing is invented. The preview runs on GitHub Pages at `/kitchendoor` with `noindex` and `robots.txt` disallow.
+**Real data only.** Every job is a real, current public posting pulled by `scripts/ingest-jobs/ingest.py` and linked to its original source. Venues are only the real employers/locations that appear in those postings. Reviews start empty; nothing is invented. The preview runs at [https://86list.ca](https://86list.ca) with `noindex` and `robots.txt` disallow.
 
 ## Refreshing job data
 
@@ -16,7 +16,7 @@ npm run build                                  # rebuild ./out with the new lib/
 - Detail-page cache: `scripts/ingest-jobs/state/` (gitignored), so daily runs only fetch new postings.
 - Sources: Government of Canada Job Bank (only postings the employer published directly on Job Bank; robots.txt Crawl-delay 5 s is respected) and the Workable public widget API for employers that use it (JOEY Restaurants). Indeed, LinkedIn, Glassdoor and postings Job Bank mirrors from them are never used.
 - Rules: GTA locations only, hospitality roles only (cook, chef, prep, dishwasher/kitchen helper, server, bartender, host), dropped after 30 days or past the posting's expiry date, deduped by employer + title + location. Pay is shown only when the posting states it, otherwise "Pay not disclosed".
-- Deploy after a refresh: `npm run build`, then push `out/` to the `gh-pages` branch (add an empty `out/.nojekyll`).
+- Deploy after a refresh: `npm run build`, then push `out/` to the `gh-pages` branch (add an empty `out/.nojekyll`). The build copies `public/CNAME` (`86list.ca`) into `out/CNAME`; leave that file in the deploy so the custom domain keeps working.
 
 ## Stack
 
@@ -28,7 +28,6 @@ npm run build                                  # rebuild ./out with the new lib/
 ```bash
 npm install
 npm run dev
-# Dev ignores basePath convenience; production paths use /kitchendoor
 ```
 
 ## Static build (GitHub Pages)
@@ -36,10 +35,10 @@ npm run dev
 ```bash
 npm ci
 npm run build
-# Output in ./out — served under /kitchendoor/
+# Output in ./out — served at the domain root (https://86list.ca)
 ```
 
-Config: `basePath` + `assetPrefix` `/kitchendoor`, `trailingSlash: true`, `images.unoptimized: true`.
+Config: `trailingSlash: true`, `images.unoptimized: true`. No `basePath` or `assetPrefix` — the site is served from the 86list.ca root. `public/CNAME` contains `86list.ca`.
 
 ## Routes
 

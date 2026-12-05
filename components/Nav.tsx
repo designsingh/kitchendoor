@@ -32,7 +32,7 @@ export function Nav() {
             </svg>
           </span>
           <span className="font-display text-xl text-ink group-hover:text-door transition-colors">
-            Kitchen Door
+            86list
           </span>
         </Link>
 
