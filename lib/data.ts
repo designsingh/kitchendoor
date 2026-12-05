@@ -1,5 +1,5 @@
 import generated from './generated/jobs.json';
-import { Job, Review, SourceStatus, Venue } from './types';
+import { Job, SourceStatus, Venue } from './types';
 
 /**
  * All data here comes from scripts/ingest-jobs/ingest.py, which pulls real,
@@ -22,8 +22,7 @@ export const sources: SourceStatus[] = data.sources;
 export const jobs: Job[] = data.jobs;
 export const venues: Venue[] = data.venues;
 
-/** Reviews start empty: only real, submitted reviews will ever appear here. */
-export const reviews: Review[] = [];
+/** Reviews live in Cloudflare D1 and are fetched client-side (lib/reviews-api.ts); approved ones only. */
 
 export function formatUpdated(iso: string = generatedAt): string {
   const d = new Date(iso);

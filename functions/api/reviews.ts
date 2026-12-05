@@ -1,0 +1,103 @@
+import {
+  AGAIN, bad, floodGuard, Env, json, newId, overLimit, publicReview, rateKey, rating, readJson, ReviewRow, ROLES, str, venuesById, WHENS,
+} from '../_shared';
+
+const PUBLIC_COLS =
+  'id, venue_slug, suggestion_id, venue_name, role, worked_when, overall, pay, tips, tips_none, scheduling, management, safety, again, body, status, created_at';
+
+/** GET /api/reviews?venue=slug -> approved reviews for that venue.
+ *  GET /api/reviews              -> board: newest approved reviews + counts. Pending/rejected never leave the DB here. */
+export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  const url = new URL(request.url);
+  const venue = url.searchParams.get('venue');
+  if (venue !== null) {
+    if (!/^[a-z0-9-]{1,120}$/.test(venue)) return bad('Bad venue id');
+    const { results } = await env.DB.prepare(
+      `SELECT ${PUBLIC_COLS} FROM reviews WHERE venue_slug = ?1 AND status = 'approved' ORDER BY created_at DESC LIMIT 200`
+    )
+      .bind(venue)
+      .all<ReviewRow>();
+    return json({ ok: true, reviews: results.map(publicReview), count: results.length });
+  }
+  const [recent, counts] = await env.DB.batch([
+    env.DB.prepare(`SELECT ${PUBLIC_COLS} FROM reviews WHERE status = 'approved' ORDER BY created_at DESC LIMIT 5`),
+    env.DB.prepare(
+      `SELECT COUNT(*) AS total, COUNT(DISTINCT COALESCE(venue_slug, suggestion_id)) AS places FROM reviews WHERE status = 'approved'`
+    ),
+  ]);
+  const c = (counts.results[0] ?? { total: 0, places: 0 }) as { total: number; places: number };
+  return json({ ok: true, recent: (recent.results as ReviewRow[]).map(publicReview), total: c.total, places: c.places });
+};
+
+/** POST /api/reviews: validate, honeypot, light rate limit, insert as pending. */
+export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  const b = await readJson(request);
+  if (!b) return bad('Send JSON, under 8 KB.');
+
+  // Honeypot: real people never tick the hidden box. Pretend success so bots learn nothing.
+  if (b.botcheck) return json({ ok: true, status: 'pending' }, 202);
+
+  if (b.own_experience !== true) return bad('Please confirm this is your own experience.');
+  const role = typeof b.role === 'string' && ROLES.includes(b.role) ? b.role : null;
+  if (!role) return bad('Pick your role.');
+  const overall = rating(b.overall);
+  if (!overall) return bad('Give an overall rating from 1 to 5.');
+  const again = typeof b.again === 'string' && AGAIN.includes(b.again) ? b.again : null;
+  if (!again) return bad('Would you work there again? Pick one.');
+  const when = b.when ? (typeof b.when === 'string' && WHENS.includes(b.when) ? b.when : undefined) : null;
+  if (when === undefined) return bad('Bad "when" value.');
+
+  const pay = rating(b.pay), scheduling = rating(b.scheduling), management = rating(b.management), safety = rating(b.safety);
+  const tipsNone = b.tips === 'none';
+  const tips = tipsNone ? null : rating(b.tips);
+  if ([pay, tips, scheduling, management, safety].includes(undefined)) return bad('Ratings must be 1 to 5.');
+  const body = str(b.text, 600);
+  if (body === undefined) return bad('Keep the text under 600 characters.');
+  if (body && /https?:\/\/|www\./i.test(body)) return bad('No links in reviews, please.');
+
+  // Venue: a listed one (validated against the deployed venue list) or a new suggestion.
+  let venueSlug: string | null = null;
+  let venueName: string;
+  let newVenue: { name: string; area: string; address: string | null } | null = null;
+  if (typeof b.venue_id === 'string' && b.venue_id) {
+    const v = venuesById.get(b.venue_id);
+    if (!v) return bad("We couldn't find that place. Refresh the page and try again.");
+    venueSlug = v.id;
+    venueName = v.name;
+  } else {
+    const nv = (b.new_venue ?? {}) as Record<string, unknown>;
+    const name = str(nv.name, 80), area = str(nv.area, 60), address = str(nv.address, 120);
+    if (!name || name.length < 2) return bad('Add the name of the place.');
+    if (!area || area.length < 2) return bad('Add the neighbourhood or city.');
+    if (address === undefined) return bad('Address is too long.');
+    newVenue = { name, area, address };
+    venueName = name;
+  }
+
+  const key = await rateKey(request, env);
+  if (await floodGuard(env, 'reviews', 60, 10)) return bad('We are getting a lot of submissions right now. Try again in a few minutes.', 429);
+  if ((await overLimit(env, 'reviews', key, 5, 60)) || (await overLimit(env, 'reviews', key, 15, 24 * 60))) {
+    return bad("That's a lot of reviews from one connection. Take a breather and try later.", 429);
+  }
+
+  const id = newId();
+  const stmts: D1PreparedStatement[] = [];
+  let suggestionId: string | null = null;
+  if (newVenue) {
+    suggestionId = newId();
+    stmts.push(
+      env.DB.prepare('INSERT INTO venue_suggestions (id, name, area, address, rl_key) VALUES (?1, ?2, ?3, ?4, ?5)').bind(
+        suggestionId, newVenue.name, newVenue.area, newVenue.address, key
+      )
+    );
+  }
+  stmts.push(
+    env.DB.prepare(
+      `INSERT INTO reviews (id, venue_slug, suggestion_id, venue_name, role, worked_when, overall, pay, tips, tips_none,
+         scheduling, management, safety, again, body, own_experience, rl_key)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 1, ?16)`
+    ).bind(id, venueSlug, suggestionId, venueName, role, when, overall, pay, tips, tipsNone ? 1 : 0, scheduling, management, safety, again, body, key)
+  );
+  await env.DB.batch(stmts);
+  return json({ ok: true, id, status: 'pending' }, 201);
+};

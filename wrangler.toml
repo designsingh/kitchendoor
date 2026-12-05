@@ -1,0 +1,15 @@
+# Cloudflare Pages project "86list": static Next export in ./out + Pages Functions in ./functions.
+# Deploy: npm run build && npx wrangler pages deploy out --project-name 86list --branch main
+name = "86list"
+pages_build_output_dir = "out"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "86list"
+database_id = "d3318d91-a0c0-4c96-a438-1a43366356f2"
+migrations_dir = "migrations"
+
+# Secrets (set with `wrangler pages secret put`, never committed):
+#   ADMIN_KEY  long random key for /admin/ and /api/admin/*
+#   RL_SALT    random salt for hashing IPs into daily rate-limit keys (raw IPs are never stored)

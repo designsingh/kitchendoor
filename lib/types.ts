@@ -46,21 +46,28 @@ export type Job = {
   employerSite: string | null;
 };
 
+export type ReviewRole = JobRole | 'other-boh' | 'other-foh';
+
+export type WorkAgain = 'yes' | 'maybe' | 'no';
+
+/** A published (moderated) review. There are none yet: nothing here is ever invented. */
 export type Review = {
   id: string;
   venueId: string | null;
-  role: JobRole;
-  employmentDuration: string;
-  ratings: {
-    kitchenConditions: number;
-    staffTreatment: number;
-    payAccuracy: number;
-    scheduling: number;
-    workLifeBalance: number;
-  };
-  pros: string;
-  cons: string;
-  advice?: string;
+  venueName?: string;
+  role: ReviewRole;
+  /** when they worked there: 'now' | 'under-1y' | '1-3y' */
+  when?: string;
+  overall: number;
+  /** each 1-5, omitted when skipped; tips may be 'none' (no tips at this place) */
+  pay?: number;
+  tips?: number | 'none';
+  scheduling?: number;
+  management?: number;
+  safety?: number;
+  again: WorkAgain;
+  text?: string;
+  /** YYYY-MM: month only, never a precise time */
   postedDate: string;
 };
 

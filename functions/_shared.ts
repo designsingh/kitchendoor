@@ -1,0 +1,155 @@
+// Shared helpers for 86list Pages Functions. No route handlers in this file.
+import generated from '../lib/generated/jobs.json';
+
+export interface Env {
+  DB: D1Database;
+  ADMIN_KEY?: string;
+  RL_SALT?: string;
+}
+
+type GenVenue = { id: string; name: string; location: { neighbourhood?: string | null; city: string } };
+const venueList = (generated as unknown as { venues: GenVenue[] }).venues;
+export const venuesById = new Map(venueList.map((v) => [v.id, v]));
+
+export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'other-boh', 'other-foh'];
+export const WHENS = ['now', 'under-1y', '1-3y'];
+export const AGAIN = ['yes', 'maybe', 'no'];
+
+export function json(data: unknown, status = 200, extra: Record<string, string> = {}): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      'x-robots-tag': 'noindex, nofollow',
+      ...extra,
+    },
+  });
+}
+
+export const bad = (error: string, status = 400) => json({ ok: false, error }, status);
+
+/** Read a small JSON body (max 8 KB). Requires application/json so cross-site form posts can't hit us without CORS. */
+export async function readJson(request: Request): Promise<Record<string, unknown> | null> {
+  const ct = request.headers.get('content-type') ?? '';
+  if (!ct.includes('application/json')) return null;
+  const text = await request.text();
+  if (text.length > 8192) return null;
+  try {
+    const v = JSON.parse(text);
+    return v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Trimmed string or null; rejects over-long input by returning undefined. */
+export function str(v: unknown, max: number): string | null | undefined {
+  if (v === undefined || v === null || v === '') return null;
+  if (typeof v !== 'string') return undefined;
+  const s = v.replace(/\u0000/g, '').trim();
+  if (!s) return null;
+  return s.length > max ? undefined : s;
+}
+
+export function rating(v: unknown): number | null | undefined {
+  if (v === undefined || v === null || v === '' || v === 0) return null;
+  const n = typeof v === 'string' ? Number(v) : v;
+  return typeof n === 'number' && Number.isInteger(n) && n >= 1 && n <= 5 ? n : undefined;
+}
+
+const enc = new TextEncoder();
+
+async function hmacHex(key: string, msg: string): Promise<string> {
+  const k = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', k, enc.encode(msg));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** IPv6 clients rotate addresses inside their /64, so rate-limit on the /64 prefix; IPv4 as-is. */
+function netKey(ip: string): string {
+  if (!ip.includes(':')) return ip;
+  const [head, tail = ''] = ip.split('::');
+  const h = head ? head.split(':') : [];
+  const t = tail ? tail.split(':') : [];
+  const full = ip.includes('::') ? [...h, ...Array(8 - h.length - t.length).fill('0'), ...t] : h;
+  return full.slice(0, 4).map((x) => x.toLowerCase().padStart(4, '0')).join(':') + '::/64';
+}
+
+/** Daily-rotating, irreversible rate-limit key. The raw IP is never stored or logged. */
+export async function rateKey(request: Request, env: Env): Promise<string> {
+  const ip = netKey(request.headers.get('cf-connecting-ip') ?? 'unknown');
+  const day = new Date().toISOString().slice(0, 10);
+  return (await hmacHex(env.RL_SALT || 'rl-salt-missing', `${ip}|${day}`)).slice(0, 32);
+}
+
+/** true if this key already made `limit` rows in `table` within the last `minutes`. */
+export async function overLimit(env: Env, table: 'reviews' | 'venue_suggestions' | 'reports', key: string, limit: number, minutes: number): Promise<boolean> {
+  const since = new Date(Date.now() - minutes * 60_000).toISOString().slice(0, 19) + 'Z';
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE rl_key = ?1 AND created_at >= ?2`)
+    .bind(key, since)
+    .first<{ n: number }>();
+  return (row?.n ?? 0) >= limit;
+}
+
+export const newId = () => crypto.randomUUID();
+
+/** Constant-time admin key check (Authorization: Bearer <key>). */
+export async function isAdmin(request: Request, env: Env): Promise<boolean> {
+  const expected = env.ADMIN_KEY;
+  if (!expected || expected.length < 32) return false;
+  const got = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
+  if (!got) return false;
+  // compare HMACs of both so length differences don't leak timing
+  const [a, b] = await Promise.all([hmacHex(expected, got), hmacHex(expected, expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+export type ReviewRow = {
+  id: string;
+  venue_slug: string | null;
+  suggestion_id: string | null;
+  venue_name: string;
+  role: string;
+  worked_when: string | null;
+  overall: number;
+  pay: number | null;
+  tips: number | null;
+  tips_none: number;
+  scheduling: number | null;
+  management: number | null;
+  safety: number | null;
+  again: string;
+  body: string | null;
+  status: string;
+  created_at: string;
+};
+
+/** Public shape: month only, no precise time, no rate-limit key. */
+export function publicReview(r: ReviewRow) {
+  return {
+    id: r.id,
+    venueId: r.venue_slug,
+    venueName: r.venue_name,
+    role: r.role,
+    when: r.worked_when ?? undefined,
+    overall: r.overall,
+    pay: r.pay ?? undefined,
+    tips: r.tips_none ? 'none' : r.tips ?? undefined,
+    scheduling: r.scheduling ?? undefined,
+    management: r.management ?? undefined,
+    safety: r.safety ?? undefined,
+    again: r.again,
+    text: r.body ?? undefined,
+    postedDate: r.created_at.slice(0, 7),
+  };
+}
+
+/** Site-wide flood guard, independent of IP (some networks rotate egress IPs per request). */
+export async function floodGuard(env: Env, table: 'reviews' | 'venue_suggestions' | 'reports', limit: number, minutes: number): Promise<boolean> {
+  const since = new Date(Date.now() - minutes * 60_000).toISOString().slice(0, 19) + 'Z';
+  const row = await env.DB.prepare(`SELECT COUNT(*) AS n FROM ${table} WHERE created_at >= ?1`).bind(since).first<{ n: number }>();
+  return (row?.n ?? 0) >= limit;
+}
