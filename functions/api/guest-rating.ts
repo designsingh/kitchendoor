@@ -9,16 +9,28 @@ import { dsLookup, Env, venuesById } from '../_shared';
  *
  * Terms + quota protection:
  *  - Google's Places policy lets us store only the place_id. place_id is resolved ONCE per venue with Text Search
- *    (fieldmask places.id only = IDs-only SKU) and kept in D1. A wrong-looking match is verified against the Place Details
+ *    (fieldmask places.id only = Text Search Essentials IDs Only SKU, free) and kept in D1. A wrong-looking match is verified against the Place Details
  *    name/address and recorded as 'mismatch' (never shown). No-result and mismatch are remembered for 14 days.
  *  - rating + userRatingCount are fetched live from Place Details on every view with a minimal fieldmask. They are NOT stored
  *    anywhere (not D1, not the build, not any cache), and the response is no-store.
  *  - Bots/crawlers (user-agent check) get { ok: false } without touching Google.
- *  - Every paid call first increments a D1 daily counter; past DAILY_CAP the endpoint answers { ok: false } and the page hides
+ *  - Every Google call first increments a D1 daily counter (Details and Text Search separately, see the budget note below); past the cap the endpoint answers { ok: false } and the page hides
  *    the block. A Google 429 or any other error also just hides the block.
  *  - The key lives in a Pages secret and is never sent to the browser.
  */
-const DAILY_CAP = 240; // Google quota is about 300/day; leave headroom for manual testing
+/*
+ * Cost budget (verified Dec 5, 2026 against https://developers.google.com/maps/billing-and-pricing/pricing and
+ * https://developers.google.com/maps/documentation/places/web-service/data-fields):
+ *  - Place Details with rating / userRatingCount in the field mask bills as "Places API Place Details Enterprise"
+ *    (the highest SKU of any requested field wins; displayName = Pro and formattedAddress = Essentials ride along free).
+ *    Free usage cap: 1,000 billable events per calendar month per billing account, then $20 USD per 1,000.
+ *  - Text Search with only places.id in the field mask bills as "Places API Text Search Essentials (IDs Only)": unlimited, $0.
+ * So Place Details is the scarce budget: 28/day x 31 days = 868/month, under the 1,000 free cap with ~13% margin for manual
+ * testing and anything else on the same billing account. Text Search is free but still counted, in its own counter
+ * ('s:' rows in google_budget), purely as an abuse brake.
+ */
+const DETAILS_DAILY_CAP = 28;
+const SEARCH_DAILY_CAP = 300;
 const BOT_RE = /bot|crawl|spider|slurp|facebookexternalhit|preview|fetch|monitor|lighthouse|headless|python|curl|wget|go-http|java|okhttp|axios|node/i;
 const RETRY_DAYS = 14;
 
@@ -32,10 +44,12 @@ const tokens = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ')
     .filter((w) => w && !['the', 'and', 'inc', 'ltd', 'restaurant', 'bar', 'cafe', 'grill', 'kitchen', 'toronto'].includes(w));
 
-async function spend(env: Env): Promise<boolean> {
+/** Count one call against today's budget BEFORE making it. 'details' = Place Details Enterprise (key 'YYYY-MM-DD'), 'search' = Text Search IDs Only (key 's:YYYY-MM-DD'). */
+async function spend(env: Env, kind: 'details' | 'search'): Promise<boolean> {
   const day = new Date().toISOString().slice(0, 10);
-  const r = await env.DB.prepare('INSERT INTO google_budget (day, n) VALUES (?1, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n').bind(day).first<{ n: number }>();
-  return !!r && r.n <= DAILY_CAP;
+  const key = kind === 'search' ? `s:${day}` : day;
+  const r = await env.DB.prepare('INSERT INTO google_budget (day, n) VALUES (?1, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1 RETURNING n').bind(key).first<{ n: number }>();
+  return !!r && r.n <= (kind === 'search' ? SEARCH_DAILY_CAP : DETAILS_DAILY_CAP);
 }
 
 type Place = { name: string; street: string | null; postal: string | null; city: string };
@@ -73,7 +87,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     let placeId = row?.status === 'ok' ? row.place_id : null;
     if (!placeId) {
-      if (!(await spend(env))) return hide('quota');
+      if (!(await spend(env, 'search'))) return hide('quota');
       const q = [place.name, place.street, place.city, 'ON', place.postal].filter(Boolean).join(', ');
       const r = await g('https://places.googleapis.com/v1/places:searchText', {
         method: 'POST',
@@ -90,7 +104,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
       await env.DB.prepare("INSERT INTO google_places (venue_slug, place_id, status) VALUES (?1, ?2, 'ok') ON CONFLICT(venue_slug) DO UPDATE SET place_id = ?2, status = 'ok', checked_at = strftime('%Y-%m-%dT%H:%M:%SZ','now')").bind(slug, placeId).run();
     }
 
-    if (!(await spend(env))) return hide('quota');
+    if (!(await spend(env, 'details'))) return hide('quota');
     // displayName + formattedAddress ride along only to verify the match; rating fields set the SKU anyway.
     const d = await g(`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`, {
       headers: { 'X-Goog-Api-Key': key, 'X-Goog-FieldMask': 'rating,userRatingCount,displayName,formattedAddress' },

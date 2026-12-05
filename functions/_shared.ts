@@ -196,7 +196,7 @@ export function slugify(s: string): string {
 }
 
 /** A venue from the DineSafe directory (static JSON shards shipped with the deploy), or null. */
-export type DsRecord = { id: string; n: string; st: string; u?: string; p?: string; k: string; t: string; ts?: string; a?: 1; x: 0 | 1; i: DsInspection[] };
+export type DsRecord = { id: string; n: string; st: string; u?: string; p?: string; k: string; t: string; ts?: string; a?: 1; i: DsInspection[] };
 export type DsInspection = { d: string; s: string; i?: [string, string?][]; o?: string };
 export async function dsLookup(env: Env, request: Request, id: string): Promise<DsRecord | null> {
   if (!/^[a-z0-9-]{1,120}$/.test(id)) return null;

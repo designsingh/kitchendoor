@@ -9,5 +9,10 @@
 export const REVIEWS_ENABLED = true;
 export const API_BASE = '/api';
 
-/** Optional public email for takedown requests. Empty = we only offer the on-site report form (and say so). */
-export const TAKEDOWN_EMAIL = '';
+/**
+ * Optional public email for takedown requests, read at BUILD time from the TAKEDOWN_EMAIL (or NEXT_PUBLIC_TAKEDOWN_EMAIL)
+ * environment variable, e.g. `TAKEDOWN_EMAIL=you@example.com bash scripts/deploy.sh`, or in a gitignored .env.production.local.
+ * Unset (or not an email) = we only offer the on-site report form and say so. Never invent an address here.
+ */
+const rawTakedown = (process.env.TAKEDOWN_EMAIL ?? process.env.NEXT_PUBLIC_TAKEDOWN_EMAIL ?? '').trim();
+export const TAKEDOWN_EMAIL = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(rawTakedown) ? rawTakedown : '';

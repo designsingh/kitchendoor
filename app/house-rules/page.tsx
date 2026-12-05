@@ -45,12 +45,19 @@ export default function HouseRulesPage() {
         </ul>
 
         <h2 id="takedown" className="mt-8 font-display text-2xl">Owners: report a review or ask for a takedown</h2>
+        <p className="mt-3">
+          The full run-down, for owners and for anyone named in a review, is on the <Link href="/takedown/">takedowns page</Link>. The short version:
+        </p>
         <ul className="mt-3 list-disc space-y-2 pl-5">
           <li>There is no owner-reply feature yet, and reviews don&apos;t carry a &quot;disputed&quot; label. What we have today is the report form below, and we don&apos;t charge for it.</li>
           <li>If a review breaks these rules (names someone, makes a false factual claim, is about the wrong place, was written by someone who never worked there), tell us which review and which rule. A person reads every report and takes the review down if it breaks a rule. If it doesn&apos;t, it stays.</li>
           <li>Please don&apos;t try to work out who wrote a review, or retaliate against staff you suspect.</li>
         </ul>
         <ReportForm takedownEmail={TAKEDOWN_EMAIL} />
+
+        <p className="mt-4 text-sm">
+          What we collect and what we don&apos;t is on the <Link href="/privacy/">privacy page</Link>.
+        </p>
 
         <h2 className="mt-8 font-display text-2xl">Jobs</h2>
         <p className="mt-3">
