@@ -333,7 +333,7 @@ export function EmployersClient() {
               ['Who must show a pay range under Ontario rules?', 'Employers with 25 or more employees. Tips are excluded from the stated range. Minimum wage is $17.95/hr.'],
               ['What if we use AI to screen résumés?', 'Tick the AI-use box in the builder so the posting carries a clear disclosure.'],
               ['My job isn\'t on 86list. Can I still be featured?', 'Not yet. We only feature postings that already appear on the site from a public source, and we never publish text we wrote for you. Post it on Job Bank first; it shows up after our next sync.'],
-              ['Can I reply to a review of my place?', 'Yes. See the house rules for replies, disputes and takedowns.'],
+              ['Can I reply to a review of my place?', 'Not on the site yet: there are no owner replies. If a review breaks the house rules (names someone, states something false, wrong place), use the report form on the house rules page and a person will read it and take the review down if it breaks a rule.'],
             ].map(([q, a]) => (
               <div key={q} className="border border-ink bg-surface p-4">
                 <dt className="font-bold">{q}</dt>

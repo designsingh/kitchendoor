@@ -64,7 +64,7 @@ export function address(r: DsRecord) {
 }
 
 /** Guests-vs-staff block: hidden until the browser script has both halves. The Google half is fetched live; see functions/api/guest-rating.ts. */
-export const guestBlock = (id: string) => `<section id="gs-block" class="mt-8 hidden" aria-labelledby="gs-h" data-venue="${esc(id)}">
+export const guestBlock = (id: string) => `<div id="gs-sentinel" aria-hidden="true" style="height:1px"></div><section id="gs-block" class="mt-8 hidden" aria-labelledby="gs-h" data-venue="${esc(id)}">
 <h2 id="gs-h" class="font-display text-2xl sm:text-3xl">Front of house vs back of house</h2>
 <p class="mt-1 text-sm text-ink-muted">Guests rate the plate. Staff know the schedule, the tips and the walk-in.</p>
 <div class="mt-3 grid gap-3 sm:grid-cols-2">
@@ -76,12 +76,11 @@ export const guestBlock = (id: string) => `<section id="gs-block" class="mt-8 hi
 
 /** Inline script: reviews + guest block. No framework. All text via textContent. */
 export const clientScript = (id: string) => `<script>(function(){var id=${JSON.stringify(id)};
-var roles={'line-cook':'Line cook','prep-cook':'Prep cook',dishwasher:'Dishwasher',chef:'Chef / sous',server:'Server',bartender:'Bartender',host:'Host','other-boh':'Back of house','other-foh':'Front of house'};
+var roles={'line-cook':'Line cook','prep-cook':'Prep cook',dishwasher:'Dishwasher',chef:'Chef / sous',server:'Server',bartender:'Bartender',host:'Host',barista:'Barista',counter:'Counter / cashier','other-boh':'Back of house','other-foh':'Front of house'};
 var again={yes:'Yes',maybe:'Maybe',no:'No'};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function plural(n,a,b){return n.toLocaleString('en-CA')+' '+(n===1?a:b)}
 var staff=fetch('/api/reviews?venue='+encodeURIComponent(id)).then(function(r){return r.json()}).catch(function(){return null});
-var guest=fetch('/api/guest-rating?venue='+encodeURIComponent(id)).then(function(r){return r.json()}).catch(function(){return null});
 staff.then(function(d){
   var box=document.getElementById('rev-list'),sum=document.getElementById('rev-sum');if(!box)return;
   var rs=d&&d.ok?d.reviews:[];window.__staff=rs;
@@ -93,14 +92,21 @@ staff.then(function(d){
     if(r.again)a.appendChild(el('p','mt-2 text-sm','Work there again: '+(again[r.again]||r.again)));
     if(r.text)a.appendChild(el('p','mt-3 whitespace-pre-line',r.text));box.appendChild(a)})
 });
-Promise.all([staff,guest]).then(function(v){
-  var g=v[1];if(!g||!g.ok)return; // quota, no match, error: hide the block
-  var rs=(window.__staff||[]);
-  var gs=document.getElementById('gs-g'),ss=document.getElementById('gs-s');
-  gs.textContent=g.rating.toFixed(1)+'\\u2605 from '+plural(g.count,'Google review','Google reviews');
-  ss.textContent=rs.length?(rs.reduce(function(a,r){return a+r.overall},0)/rs.length).toFixed(1)+' from '+plural(rs.length,'staff ticket','staff tickets'):'No staff tickets yet';
-  document.getElementById('gs-link').href=g.url;document.getElementById('gs-block').classList.remove('hidden')
-});
+function showGuest(){
+  // live Google rating, fetched only now that the block is near the viewport; never stored, never cached
+  fetch('/api/guest-rating?venue='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null}).then(function(g){
+    if(!g||!g.ok)return; // bot, quota, 429, no match, error: block stays hidden
+    staff.then(function(){
+      var rs=(window.__staff||[]);
+      var gs=document.getElementById('gs-g'),ss=document.getElementById('gs-s');
+      gs.textContent=g.rating.toFixed(1)+'\\u2605 from '+plural(g.count,'Google review','Google reviews');
+      ss.textContent=rs.length?(rs.reduce(function(a,r){return a+r.overall},0)/rs.length).toFixed(1)+' from '+plural(rs.length,'staff ticket','staff tickets'):'No staff tickets yet';
+      document.getElementById('gs-link').href=g.url;document.getElementById('gs-block').classList.remove('hidden')
+    })
+  })
+}
+var sent=document.getElementById('gs-sentinel');
+if(sent){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();showGuest()}},{rootMargin:'300px'});io.observe(sent)}else showGuest()}
 })();</script>`;
 
 export function placeBody(r: DsRecord): string {

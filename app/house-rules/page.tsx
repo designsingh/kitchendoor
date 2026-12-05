@@ -7,7 +7,7 @@ import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
   title: 'House rules & takedowns',
-  description: 'How reviews on 86list work: what you can post, how we moderate, and how to report or dispute one.',
+  description: 'How reviews on 86list work: what you can post, how we moderate, and how to report one.',
   path: '/house-rules/',
 });
 
@@ -44,10 +44,10 @@ export default function HouseRulesPage() {
           <li>New places someone adds are checked to make sure they exist before they are listed.</li>
         </ul>
 
-        <h2 id="takedown" className="mt-8 font-display text-2xl">Owners: reply, dispute or ask for a takedown</h2>
+        <h2 id="takedown" className="mt-8 font-display text-2xl">Owners: report a review or ask for a takedown</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5">
-          <li>You can post a reply that appears under the review. We will not charge for this.</li>
-          <li>If a review breaks these rules (names someone, makes a false factual claim, is about the wrong place, was written by someone who never worked there), tell us which review and which rule. We look at it promptly and either remove it or mark it as disputed.</li>
+          <li>There is no owner-reply feature yet, and reviews don&apos;t carry a &quot;disputed&quot; label. What we have today is the report form below, and we don&apos;t charge for it.</li>
+          <li>If a review breaks these rules (names someone, makes a false factual claim, is about the wrong place, was written by someone who never worked there), tell us which review and which rule. A person reads every report and takes the review down if it breaks a rule. If it doesn&apos;t, it stays.</li>
           <li>Please don&apos;t try to work out who wrote a review, or retaliate against staff you suspect.</li>
         </ul>
         <ReportForm takedownEmail={TAKEDOWN_EMAIL} />

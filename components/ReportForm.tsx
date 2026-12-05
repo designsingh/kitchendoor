@@ -38,7 +38,7 @@ export function ReportForm({ takedownEmail }: { takedownEmail: string }) {
   if (state === 'sent') {
     return (
       <p className="mt-4 border-2 border-ink bg-surface p-4" role="status">
-        Heard. A person will look at it and either remove the review or mark it disputed.
+        Heard. A person will read it and take the review down if it breaks the house rules.
       </p>
     );
   }
@@ -57,7 +57,7 @@ export function ReportForm({ takedownEmail }: { takedownEmail: string }) {
         }
       }}
     >
-      <p className="font-bold">Report or dispute a review</p>
+      <p className="font-bold">Report a review</p>
       <label className="block text-sm font-bold" htmlFor="rep-venue">
         Which place?
       </label>

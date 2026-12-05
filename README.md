@@ -112,7 +112,7 @@ Config: `trailingSlash: true`, `images.unoptimized: true`. No `basePath` or `ass
 - `/` — Home, reviews-first: venue search (92 real venues) + "add a place" -> 60-second order-ticket review form, "the board" (real counts, honest empty recent-reviews), what we ask, jobs + filters lower down
 - `/jobs/[id]/` — Job detail, Apply link to the original source, JobPosting JSON-LD (no review markup), fraud report link
 - `/venues/[id]/` — Real employer location, its open postings, empty review state + the same review ticket
-- `/house-rules/` — Review rules, moderation, takedown/reply policy + report form
+- `/house-rules/` — Review rules, moderation, takedown policy + report form (no owner replies or disputed labels exist yet)
 - `/admin/` — Private moderation queue (admin key; noindex)
 - `/employers/` — Free builder (localStorage) + $49/7-day Featured placeholder
 - `/fraud-policy/` — ESA fraud policy / about

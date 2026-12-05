@@ -481,7 +481,7 @@ export function ReviewTicket({
           <p className="mt-3 text-xs text-ink-muted">
             Reviews are one person&apos;s experience, not verified facts. We read each one before it
             goes up, never edit the words, and take a review down if it breaks the{' '}
-            <Link href="/house-rules/">house rules</Link>. Owners can reply.
+            <Link href="/house-rules/">house rules</Link>.
           </p>
         </div>
       </div>

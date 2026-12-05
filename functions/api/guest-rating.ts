@@ -4,26 +4,28 @@ import { dsLookup, Env, venuesById } from '../_shared';
  * GET /api/guest-rating?venue=<slug>  ->  { ok, rating, count, url } | { ok: false }
  *
  * "What guests see" half of the venue page comparison, from Google Places API (New).
- * Called only by the browser on a single venue page view (never at build time, never on list pages).
+ * Called only by a real browser on a single venue page view, once the comparison block scrolls into view
+ * (never at build time, never on list pages, never for crawlers).
  *
- * Quota / terms protection:
- *  - place_id is resolved ONCE per venue with Text Search (fieldmask places.id only = free "IDs only" SKU) and kept in D1.
- *    A wrong-looking match is verified against the Place Details name/address and recorded as 'mismatch' (never shown).
- *    No-result and mismatch are remembered for 14 days so they don't re-spend calls.
- *  - rating + userRatingCount are fetched live with a minimal fieldmask and are NOT stored in D1 or the build. The only copy
- *    is a 3 hour edge cache (Cache API), well inside Google's rule against longer caching.
+ * Terms + quota protection:
+ *  - Google's Places policy lets us store only the place_id. place_id is resolved ONCE per venue with Text Search
+ *    (fieldmask places.id only = IDs-only SKU) and kept in D1. A wrong-looking match is verified against the Place Details
+ *    name/address and recorded as 'mismatch' (never shown). No-result and mismatch are remembered for 14 days.
+ *  - rating + userRatingCount are fetched live from Place Details on every view with a minimal fieldmask. They are NOT stored
+ *    anywhere (not D1, not the build, not any cache), and the response is no-store.
+ *  - Bots/crawlers (user-agent check) get { ok: false } without touching Google.
  *  - Every paid call first increments a D1 daily counter; past DAILY_CAP the endpoint answers { ok: false } and the page hides
- *    the block. The key lives in a Pages secret and is never sent to the browser.
- *  - Fails soft on everything: missing key, quota, no match, Google error, timeout.
+ *    the block. A Google 429 or any other error also just hides the block.
+ *  - The key lives in a Pages secret and is never sent to the browser.
  */
 const DAILY_CAP = 240; // Google quota is about 300/day; leave headroom for manual testing
-const EDGE_TTL = 3 * 3600;
+const BOT_RE = /bot|crawl|spider|slurp|facebookexternalhit|preview|fetch|monitor|lighthouse|headless|python|curl|wget|go-http|java|okhttp|axios|node/i;
 const RETRY_DAYS = 14;
 
 const hide = (reason: string) =>
   new Response(JSON.stringify({ ok: false, reason }), {
     status: 200,
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'public, max-age=300', 'x-robots-tag': 'noindex, nofollow' },
+    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' },
   });
 
 const tokens = (s: string) =>
@@ -57,14 +59,10 @@ async function g(url: string, init: RequestInit) {
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
   const { request, env } = context;
+  if (BOT_RE.test(request.headers.get('user-agent') ?? '') || !request.headers.get('user-agent')) return hide('bot');
   const key = env.GOOGLE_PLACES_API_KEY;
   const slug = new URL(request.url).searchParams.get('venue') ?? '';
   if (!key || !/^[a-z0-9-]{1,120}$/.test(slug)) return hide('off');
-
-  const cache = (caches as unknown as { default: Cache }).default;
-  const cacheKey = new Request(`https://86list.ca/api/guest-rating?venue=${slug}`);
-  const hit = await cache.match(cacheKey);
-  if (hit) return hit;
 
   try {
     const place = await placeFor(env, request, slug);
@@ -121,9 +119,8 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         count: p.userRatingCount,
         url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.displayName?.text ?? place.name)}&query_place_id=${encodeURIComponent(placeId)}`,
       }),
-      { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': `public, max-age=600, s-maxage=${EDGE_TTL}`, 'x-robots-tag': 'noindex, nofollow' } }
+      { headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex, nofollow' } }
     );
-    context.waitUntil(cache.put(cacheKey, res.clone()));
     return res;
   } catch {
     return hide('error');

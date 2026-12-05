@@ -19,9 +19,10 @@ function checkHealth(): Promise<boolean> {
   return healthPromise;
 }
 
-/** Is the review API reachable from this deploy? */
+/** Is the review API reachable from this deploy? Reviews are live on 86list.ca, so the page starts in the open state (the
+ *  static HTML must not claim "reviews aren't open yet") and only flips to 'off' if the health check fails. */
 export function useReviewsLive(): LiveState {
-  const [s, setS] = useState<LiveState>('checking');
+  const [s, setS] = useState<LiveState>(REVIEWS_ENABLED ? 'live' : 'off');
   useEffect(() => {
     let alive = true;
     checkHealth().then((ok) => alive && setS(ok ? 'live' : 'off'));

@@ -238,7 +238,7 @@ export function HomeClient() {
             <h3 className="font-display text-xl">Fair to everyone</h3>
             <p className="mt-2 text-[15px]">
               One person&apos;s experience, not gospel. A person reads each review before it goes
-              up, we never edit your words, and owners can reply.{' '}
+              up, we never edit your words, and anything that breaks the house rules comes down.{' '}
               <Link href="/house-rules/">Read the house rules</Link>.
             </p>
           </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { API_BASE } from '@/lib/review-config';
 
 type Guest = { rating: number; count: number; url: string };
@@ -13,19 +13,37 @@ const n = (x: number) => x.toLocaleString('en-CA');
  */
 export function GuestVsStaff({ venueId, staff }: { venueId: string; staff: { n: number; avg: number } | null }) {
   const [g, setG] = useState<Guest | null>(null);
+  const sentinel = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let alive = true;
-    fetch(`${API_BASE}/guest-rating?venue=${encodeURIComponent(venueId)}`)
-      .then((r) => r.json())
-      .then((d: { ok?: boolean } & Partial<Guest>) => {
-        if (alive && d.ok && typeof d.rating === 'number' && d.count) setG({ rating: d.rating, count: d.count, url: d.url! });
-      })
-      .catch(() => {});
+    // Live fetch (Google's terms: nothing but the place_id may be stored), so only start once the block is near the viewport.
+    const load = () =>
+      fetch(`${API_BASE}/guest-rating?venue=${encodeURIComponent(venueId)}`, { cache: 'no-store' })
+        .then((r) => r.json())
+        .then((d: { ok?: boolean } & Partial<Guest>) => {
+          if (alive && d.ok && typeof d.rating === 'number' && d.count) setG({ rating: d.rating, count: d.count, url: d.url! });
+        })
+        .catch(() => {}); // 429 / quota / bot / no match: block stays hidden
+    const el = sentinel.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      load();
+      return () => {
+        alive = false;
+      };
+    }
+    const io = new IntersectionObserver((e) => {
+      if (e[0].isIntersecting) {
+        io.disconnect();
+        load();
+      }
+    }, { rootMargin: '300px' });
+    io.observe(el);
     return () => {
       alive = false;
+      io.disconnect();
     };
   }, [venueId]);
-  if (!g) return null;
+  if (!g) return <div ref={sentinel} aria-hidden="true" style={{ height: 1 }} />;
   return (
     <section className="mt-8" aria-labelledby="gs-h">
       <h2 id="gs-h" className="font-display text-2xl sm:text-3xl">Front of house vs back of house</h2>

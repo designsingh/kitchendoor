@@ -20,7 +20,7 @@ type GenJob = { id: string; title: string; employer: string; venueId: string | n
 export const jobsById = new Map(((generated as unknown as { jobs: GenJob[] }).jobs).map((j) => [j.id, j] as const));
 export const venuesById = new Map(venueList.map((v) => [v.id, v] as const));
 
-export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'other-boh', 'other-foh'];
+export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'barista', 'counter', 'other-boh', 'other-foh'];
 export const WHENS = ['now', 'under-1y', '1-3y'];
 export const AGAIN = ['yes', 'maybe', 'no'];
 
