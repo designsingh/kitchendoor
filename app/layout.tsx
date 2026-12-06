@@ -48,6 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col bg-cream text-ink antialiased">
         <SourceCapture />
         {children}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "e079bcee4b924c25bd62e21714f7feb8"}'
+        />
       </body>
     </html>
   );
