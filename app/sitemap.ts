@@ -21,7 +21,7 @@ export async function generateSitemaps() {
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = dataDate;
-  const fixed = ['/', '/jobs/', '/pay/', '/employers/', '/house-rules/', '/fraud-policy/', '/privacy/', '/takedown/'];
+  const fixed = ['/', '/jobs/', '/pay/', '/employers/', '/house-rules/', '/fraud-policy/', '/privacy/', '/takedown/', '/guides/tip-out-ontario/'];
   return [
     ...fixed.map((p) => ({ url: abs(p), lastModified })),
     ...(directoryMeta.total > 0
