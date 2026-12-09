@@ -329,6 +329,11 @@ export default function TipOutGuide() {
           there know. See <Link href="/pay/server/">server pay in Toronto &amp; the GTA</Link>, or{' '}
           <Link href="/pay/">pay by role</Link> for bartenders, cooks and hosts.
         </p>
+        <p className="mt-3">
+          Looking for work? See our guide on <Link href="/guides/restaurant-jobs-toronto/">how to get a restaurant job in
+          Toronto</Link>: where openings are posted, Smart Serve and Food Handler certificates, trial shifts, and what to
+          ask before you accept.
+        </p>
         <div className="ticket mt-6 p-5">
           <p className="font-hand text-3xl leading-none text-door">worked somewhere? tell the next person</p>
           <p className="mt-3">

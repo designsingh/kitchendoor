@@ -22,6 +22,9 @@ export function JobsIndexClient({ browse }: { browse: { role: { href: string; la
               ← Rate a restaurant job
             </Link>
             <FeaturedHiringLink />
+            <Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">
+              Guide: how to get a restaurant job in Toronto
+            </Link>
           </div>
         </div>
       </div>
