@@ -91,7 +91,7 @@ export function JobsBoard({
         </div>
         <button
           type="button"
-          className="tap inline-flex items-center border-2 border-ink bg-surface px-4 text-sm font-bold text-ink lg:hidden"
+          className="tap inline-flex items-center rounded-md border border-line-strong bg-surface px-4 text-sm font-bold text-ink lg:hidden"
           onClick={() => setFiltersOpen((v) => !v)}
           aria-expanded={filtersOpen}
         >
@@ -115,14 +115,13 @@ export function JobsBoard({
         <div className="space-y-3">
           {filteredJobs.length === 0 ? (
             <EmptyState
-              doodle="mop"
               title="86'd: no jobs match"
               description="Nothing on the pass for that. Clear a filter or try a different neighbourhood."
               action={
                 <button
                   type="button"
                   onClick={() => updateFilters({})}
-                  className="tap border-2 border-ink bg-door px-4 font-bold text-white hover:bg-door-hover"
+                  className="tap rounded-md border border-door bg-door px-4 font-bold text-white hover:bg-door-hover"
                 >
                   Clear filters
                 </button>

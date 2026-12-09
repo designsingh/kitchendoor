@@ -24,7 +24,7 @@ export function ReportForm({ takedownEmail }: { takedownEmail: string }) {
 
   if (live !== 'live') {
     return (
-      <div className="mt-4 border-2 border-dashed border-ink-muted bg-surface p-4">
+      <div className="mt-4 rounded-lg border border-line bg-surface p-4">
         <p>
           {live === 'checking'
             ? 'Checking…'
@@ -37,7 +37,7 @@ export function ReportForm({ takedownEmail }: { takedownEmail: string }) {
 
   if (state === 'sent') {
     return (
-      <p className="mt-4 border-2 border-ink bg-surface p-4" role="status">
+      <p className="mt-4 rounded-lg border border-line bg-surface p-4" role="status">
         Heard. A person will read it and take the review down if it breaks the house rules.
       </p>
     );
@@ -45,7 +45,7 @@ export function ReportForm({ takedownEmail }: { takedownEmail: string }) {
 
   return (
     <form
-      className="mt-4 space-y-3 border-2 border-ink bg-surface p-4"
+      className="mt-4 space-y-3 rounded-lg border border-line bg-surface p-4"
       onSubmit={async (e) => {
         e.preventDefault();
         setState('sending');
@@ -61,21 +61,21 @@ export function ReportForm({ takedownEmail }: { takedownEmail: string }) {
       <label className="block text-sm font-bold" htmlFor="rep-venue">
         Which place?
       </label>
-      <input id="rep-venue" value={venue} onChange={(e) => setVenue(e.target.value)} maxLength={120} className="h-12 w-full border border-ink bg-surface px-3" />
+      <input id="rep-venue" value={venue} onChange={(e) => setVenue(e.target.value)} maxLength={120} className="h-12 w-full rounded-md border border-line-strong bg-surface px-3" />
       <label className="block text-sm font-bold" htmlFor="rep-reason">
         Which review, and which rule does it break? <span className="text-door">*</span>
       </label>
-      <textarea id="rep-reason" required minLength={5} maxLength={1000} rows={4} value={reason} onChange={(e) => setReason(e.target.value)} className="w-full border border-ink bg-surface px-3 py-2" />
+      <textarea id="rep-reason" required minLength={5} maxLength={1000} rows={4} value={reason} onChange={(e) => setReason(e.target.value)} className="w-full rounded-md border border-line-strong bg-surface px-3 py-2" />
       <label className="block text-sm font-bold" htmlFor="rep-contact">
         How can we reach you? (optional, only if you want a reply)
       </label>
-      <input id="rep-contact" value={contact} onChange={(e) => setContact(e.target.value)} maxLength={200} className="h-12 w-full border border-ink bg-surface px-3" />
+      <input id="rep-contact" value={contact} onChange={(e) => setContact(e.target.value)} maxLength={200} className="h-12 w-full rounded-md border border-line-strong bg-surface px-3" />
       {state === 'error' && (
-        <p role="alert" className="border-2 border-danger bg-danger-soft px-3 py-2 text-sm text-danger">
+        <p role="alert" className="rounded-md border border-danger bg-danger-soft px-3 py-2 text-sm text-danger">
           {err}
         </p>
       )}
-      <button type="submit" disabled={state === 'sending'} className="tap border-2 border-ink bg-door px-5 font-bold text-white hover:bg-door-hover">
+      <button type="submit" disabled={state === 'sending'} className="tap rounded-md border border-door bg-door px-5 font-bold text-white hover:bg-door-hover">
         {state === 'sending' ? 'Sending…' : 'Send report'}
       </button>
       <p className="text-xs text-ink-muted">

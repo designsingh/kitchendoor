@@ -48,7 +48,7 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
     <SiteShell>
       <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Pay', path: '/pay/' }, { name: `${roleTitle(r)} pay`, path: `/pay/${r}/` }])} />
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">what it really pays</p>
+        <p className="eyebrow text-door">what it really pays</p>
         <h1 className="mt-2 font-display text-4xl">{roleTitle(r)} pay in Toronto &amp; the GTA</h1>
 
         <h2 className="mt-6 font-display text-2xl">What workers report</h2>
@@ -57,7 +57,7 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
           median only once at least 5 people have shared, and never one person&apos;s numbers.
         </p>
         <PayByRole role={r} />
-        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+        <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
           <strong>Worked as a {roleNoun[r]} here?</strong> Add yours (optional, anonymous, no sign-up) when you{' '}
           <Link href="/#rate">leave a ticket</Link>. The more people share, the more useful this page gets.
         </p>
@@ -87,7 +87,7 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
         )}
 
         {['server', 'bartender', 'host'].includes(r) && (
-          <p className="mt-6 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+          <p className="mt-6 rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
             <strong>Guide:</strong> <Link href="/guides/tip-out-ontario/">Tip-out in Ontario</Link>: % of tips vs % of
             sales, how tip pools work, and whether an employer can keep tips under the Employment Standards Act.
           </p>

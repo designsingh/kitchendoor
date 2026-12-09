@@ -30,7 +30,7 @@ const emptyFeatured: FeaturedForm = {
   notes: '',
 };
 
-const input = 'mt-1 h-12 w-full border border-ink bg-surface px-3 text-base text-ink';
+const input = 'mt-1 h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base text-ink';
 const label = 'block text-sm font-bold';
 
 export function EmployersClient() {
@@ -124,9 +124,9 @@ export function EmployersClient() {
 
   return (
     <SiteShell>
-      <div className="border-b-2 border-ink">
+      <div className="border-b border-line">
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
-          <p className="font-hand text-3xl leading-none text-door">for owners &amp; managers</p>
+          <p className="eyebrow text-door">for owners &amp; managers</p>
           <h1 className="mt-1 font-display text-4xl sm:text-5xl">Hiring? Get your job seen.</h1>
           <p className="mt-3 max-w-2xl text-lg">
             Post free with clear pay and tips (workers look for that first), or ask for a Featured
@@ -156,7 +156,7 @@ export function EmployersClient() {
           {live === 'checking' ? (
             <p className="mt-4 text-ink-muted" role="status">Checking the line…</p>
           ) : live !== 'live' ? (
-            <div className="mt-4 border-2 border-dashed border-ink-muted bg-surface p-4" role="status">
+            <div className="mt-4 rounded-lg border border-line bg-surface p-4" role="status">
               <p className="font-bold">Featured requests are opening soon.</p>
               <p className="mt-1 text-sm">
                 This version of the site can&apos;t take requests yet, so there&apos;s nothing to
@@ -165,7 +165,7 @@ export function EmployersClient() {
             </div>
           ) : state === 'sent' ? (
             <div className="ticket mt-4 p-5" role="status">
-              <p className="font-hand text-3xl text-door">order up!</p>
+              <p className="font-display text-2xl text-door">order up!</p>
               <h3 className="font-display text-2xl">Heard, chef. Request received.</h3>
               <p className="mt-2">
                 Thanks. We&apos;ll follow up by email with a $49 CAD payment link or invoice.
@@ -174,7 +174,7 @@ export function EmployersClient() {
             </div>
           ) : (
             <form onSubmit={onFeatured} noValidate className="ticket mt-4">
-              <div className="border-b-2 border-dashed border-ink-muted bg-surface-2 px-4 py-3 text-sm font-bold uppercase tracking-wide">
+              <div className="border-b border-line bg-surface-2 px-4 py-3 text-sm font-bold uppercase tracking-wide">
                 Featured request · $49 CAD · 7 days
               </div>
               <div className="space-y-4 px-4 py-5 sm:px-6">
@@ -223,17 +223,17 @@ export function EmployersClient() {
                 </div>
                 <div>
                   <label htmlFor="fn" className={label}>Anything else? (optional)</label>
-                  <textarea id="fn" rows={3} maxLength={1000} className="mt-1 w-full border border-ink bg-surface px-3 py-2 text-base" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
+                  <textarea id="fn" rows={3} maxLength={1000} className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-base" value={f.notes} onChange={(e) => setF({ ...f, notes: e.target.value })} />
                 </div>
                 <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
                   <label>Leave this empty <input ref={honey} type="checkbox" tabIndex={-1} autoComplete="off" /></label>
                 </div>
                 {state === 'error' && (
-                  <p role="alert" className="border-2 border-danger bg-danger-soft px-3 py-2 text-sm font-bold text-danger">
+                  <p role="alert" className="rounded-md border border-danger bg-danger-soft px-3 py-2 text-sm font-bold text-danger">
                     {serverErr} Your answers are still here.
                   </p>
                 )}
-                <button type="submit" disabled={state === 'sending'} className="tap w-full border-2 border-ink bg-door px-6 py-3 text-lg font-bold text-white hover:bg-door-hover disabled:opacity-60 sm:w-auto">
+                <button type="submit" disabled={state === 'sending'} className="tap w-full rounded-md border border-door bg-door px-6 py-3 text-lg font-bold text-white hover:bg-door-hover disabled:opacity-60 sm:w-auto">
                   {state === 'sending' ? 'Sending…' : 'Request a Featured spot'}
                 </button>
                 <p className="text-xs text-ink-muted">
@@ -246,7 +246,7 @@ export function EmployersClient() {
         </section>
 
         {/* Free builder */}
-        <section aria-labelledby="free-h" className="border-t-2 border-dashed border-ink pt-8">
+        <section aria-labelledby="free-h" className="border-t border-line pt-8">
           <h2 id="free-h" className="font-display text-3xl">Free posting builder</h2>
           <p className="mt-2">
             Guided fields so your listing is clear on pay and tips, the stuff workers actually
@@ -265,7 +265,7 @@ export function EmployersClient() {
               <li key={item} className="flex gap-2"><span aria-hidden>✓</span><span>{item}</span></li>
             ))}
           </ul>
-          <div className="mt-4 border-2 border-dashed border-ink-muted bg-surface p-4 text-sm">
+          <div className="mt-4 rounded-lg border border-line bg-surface p-4 text-sm">
             <p className="font-bold">Ontario pay transparency</p>
             <p className="mt-1">
               Ontario&apos;s pay-transparency rules for job postings apply to employers with 25 or
@@ -276,7 +276,7 @@ export function EmployersClient() {
           </div>
 
           {!showBuilder ? (
-            <button type="button" onClick={() => setShowBuilder(true)} className="tap mt-5 border-2 border-ink bg-surface px-5 font-bold hover:bg-door-soft">
+            <button type="button" onClick={() => setShowBuilder(true)} className="tap mt-5 rounded-md border border-line-strong bg-surface px-5 font-bold hover:bg-door-soft">
               Open the draft builder
             </button>
           ) : (
@@ -317,15 +317,15 @@ export function EmployersClient() {
                 This is an actual vacancy
               </label>
               <div className="flex flex-wrap items-center gap-3">
-                <button type="submit" className="tap border-2 border-ink bg-ink px-5 font-bold text-cream">Save draft in this browser</button>
-                <button type="button" onClick={() => setShowBuilder(false)} className="tap border-2 border-ink bg-surface px-5 font-bold">Close</button>
+                <button type="submit" className="tap rounded-md border border-door bg-door px-5 font-bold text-white">Save draft in this browser</button>
+                <button type="button" onClick={() => setShowBuilder(false)} className="tap rounded-md border border-line-strong bg-surface px-5 font-bold">Close</button>
                 {savedNote && <span className="text-sm font-bold" role="status">Saved in this browser only.</span>}
               </div>
             </form>
           )}
         </section>
 
-        <section aria-labelledby="faq-h" className="border-t-2 border-dashed border-ink pt-8">
+        <section aria-labelledby="faq-h" className="border-t border-line pt-8">
           <h2 id="faq-h" className="font-display text-3xl">FAQ</h2>
           <dl className="mt-4 space-y-4">
             {[
@@ -335,7 +335,7 @@ export function EmployersClient() {
               ['My job isn\'t on 86list. Can I still be featured?', 'Not yet. We only feature postings that already appear on the site from a public source, and we never publish text we wrote for you. Post it on Job Bank first; it shows up after our next sync.'],
               ['Can I reply to a review of my place?', 'Not on the site yet: there are no owner replies. If a review breaks the house rules (names someone, states something false, wrong place), use the report form on the house rules page and a person will read it and take the review down if it breaks a rule.'],
             ].map(([q, a]) => (
-              <div key={q} className="border border-ink bg-surface p-4">
+              <div key={q} className="rounded-lg border border-line bg-surface p-4">
                 <dt className="font-bold">{q}</dt>
                 <dd className="mt-1 text-sm">{a}</dd>
               </div>

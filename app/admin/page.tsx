@@ -84,15 +84,15 @@ export default function AdminPage() {
           }}
         >
           <label htmlFor="k" className="block text-sm font-bold">Admin key</label>
-          <input id="k" type="password" autoComplete="off" value={input} onChange={(e) => setInput(e.target.value)} className="h-12 w-full border-2 border-ink bg-surface px-3" />
-          <button className="tap border-2 border-ink bg-ink px-5 font-bold text-cream">Open</button>
+          <input id="k" type="password" autoComplete="off" value={input} onChange={(e) => setInput(e.target.value)} className="h-12 w-full rounded-lg border border-line bg-surface px-3" />
+          <button className="tap rounded-md border border-door bg-door px-5 font-bold text-white">Open</button>
           {err && <p role="alert" className="text-danger">{err}</p>}
         </form>
       </main>
     );
   }
 
-  const btn = 'tap border-2 border-ink px-4 font-bold disabled:opacity-50';
+  const btn = 'tap rounded-md border border-line-strong px-4 font-bold disabled:opacity-50';
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-6">
@@ -110,10 +110,10 @@ export default function AdminPage() {
       {err && <p role="alert" className="mt-2 text-danger">{err}</p>}
 
       <h2 className="mt-6 font-bold uppercase tracking-wide">Pending reviews ({q?.reviews.length ?? '…'})</h2>
-      {q && q.reviews.length === 0 && <p className="mt-2 border-2 border-dashed border-ink-muted p-3">Nothing waiting.</p>}
+      {q && q.reviews.length === 0 && <p className="mt-2 rounded-lg border border-line p-3">Nothing waiting.</p>}
       <div className="mt-2 space-y-3">
         {q?.reviews.map((r) => (
-          <article key={String(r.id)} className="border-2 border-ink bg-surface p-3 text-sm">
+          <article key={String(r.id)} className="rounded-lg border border-line bg-surface p-3 text-sm">
             <p className="font-bold">
               {r.venue_name} {r.suggestion_id ? <span className="text-door">(NEW PLACE: check it exists)</span> : <span className="text-ink-muted">({r.venue_slug})</span>}
             </p>
@@ -121,7 +121,7 @@ export default function AdminPage() {
             <p className="mt-1">
               overall {r.overall} · pay {r.pay ?? '-'} · tips {r.tips_none ? 'none' : r.tips ?? '-'} · sched {r.scheduling ?? '-'} · mgmt {r.management ?? '-'} · safety {r.safety ?? '-'} · again: {r.again}
             </p>
-            <p className="mt-1 border border-dashed border-ink-muted px-2 py-1">
+            <p className="mt-1 border border-line px-2 py-1">
               <span className="font-bold">Pay data (shown only as aggregates):</span>{' '}
               {r.wage_hourly == null && r.tips_per_shift == null && r.tipout_pct == null
                 ? 'none given'
@@ -139,10 +139,10 @@ export default function AdminPage() {
       </div>
 
       <h2 className="mt-8 font-bold uppercase tracking-wide">Suggested places ({q?.suggestions.length ?? '…'})</h2>
-      {q && q.suggestions.length === 0 && <p className="mt-2 border-2 border-dashed border-ink-muted p-3">Nothing waiting.</p>}
+      {q && q.suggestions.length === 0 && <p className="mt-2 rounded-lg border border-line p-3">Nothing waiting.</p>}
       <div className="mt-2 space-y-3">
         {q?.suggestions.map((s) => (
-          <article key={String(s.id)} className="border-2 border-ink bg-surface p-3 text-sm">
+          <article key={String(s.id)} className="rounded-lg border border-line bg-surface p-3 text-sm">
             <p className="font-bold">{s.name}</p>
             <p>{s.area}{s.address ? ` · ${s.address}` : ''} · <span className="text-ink-muted">{s.created_at}</span></p>
             <div className="mt-3 flex gap-2">
@@ -154,10 +154,10 @@ export default function AdminPage() {
       </div>
 
       <h2 className="mt-8 font-bold uppercase tracking-wide">Featured requests ({q?.featured.length ?? '…'})</h2>
-      {q && q.featured.length === 0 && <p className="mt-2 border-2 border-dashed border-ink-muted p-3">Nothing open.</p>}
+      {q && q.featured.length === 0 && <p className="mt-2 rounded-lg border border-line p-3">Nothing open.</p>}
       <div className="mt-2 space-y-3">
         {q?.featured.map((f) => (
-          <article key={String(f.id)} className="border-2 border-ink bg-surface p-3 text-sm">
+          <article key={String(f.id)} className="rounded-lg border border-line bg-surface p-3 text-sm">
             <p className="font-bold">
               {f.business_name} <span className={f.status === 'pending' ? 'text-door' : 'text-ink-muted'}>[{f.status}]</span>
             </p>
@@ -191,35 +191,35 @@ export default function AdminPage() {
         Pin only after payment is confirmed. The job id or venue slug must exist on the site. Pins end by themselves.
       </p>
       <form
-        className="mt-2 flex flex-wrap items-end gap-2 border-2 border-ink bg-surface p-3 text-sm"
+        className="mt-2 flex flex-wrap items-end gap-2 rounded-lg border border-line bg-surface p-3 text-sm"
         onSubmit={(e) => {
           e.preventDefault();
           void pinAct({ action: 'add', kind: pin.kind, ref: pin.ref.trim(), days: Number(pin.days) });
         }}
       >
         <label className="font-bold">Kind
-          <select value={pin.kind} onChange={(e) => setPin({ ...pin, kind: e.target.value })} className="mt-1 block h-11 border border-ink bg-surface px-2 font-normal">
+          <select value={pin.kind} onChange={(e) => setPin({ ...pin, kind: e.target.value })} className="mt-1 block h-11 rounded-md border border-line-strong bg-surface px-2 font-normal">
             <option value="job">job</option>
             <option value="venue">venue</option>
           </select>
         </label>
         <label className="min-w-40 flex-1 font-bold">Job id or venue slug
-          <input value={pin.ref} onChange={(e) => setPin({ ...pin, ref: e.target.value })} className="mt-1 block h-11 w-full border border-ink bg-surface px-2 font-normal" />
+          <input value={pin.ref} onChange={(e) => setPin({ ...pin, ref: e.target.value })} className="mt-1 block h-11 w-full rounded-md border border-line-strong bg-surface px-2 font-normal" />
         </label>
         <label className="font-bold">Days
-          <input type="number" min={1} max={30} value={pin.days} onChange={(e) => setPin({ ...pin, days: e.target.value })} className="mt-1 block h-11 w-20 border border-ink bg-surface px-2 font-normal" />
+          <input type="number" min={1} max={30} value={pin.days} onChange={(e) => setPin({ ...pin, days: e.target.value })} className="mt-1 block h-11 w-20 rounded-md border border-line-strong bg-surface px-2 font-normal" />
         </label>
         <button className={`${btn} bg-success-soft`}>Pin</button>
       </form>
       {pinMsg && <p role="status" className="mt-2 text-sm">{pinMsg}</p>}
       <div className="mt-2 space-y-2">
         {q?.pins.map((p) => (
-          <div key={String(p.id)} className="flex flex-wrap items-center justify-between gap-2 border border-ink bg-surface p-3 text-sm">
+          <div key={String(p.id)} className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-line bg-surface p-3 text-sm">
             <span><span className="font-bold">{p.kind}</span> · {p.label} · ends {p.expires_at}</span>
             <button className={btn} onClick={() => pinAct({ action: 'remove', id: p.id })}>Unpin now</button>
           </div>
         ))}
-        {q && q.pins.length === 0 && <p className="border-2 border-dashed border-ink-muted p-3">No active pins.</p>}
+        {q && q.pins.length === 0 && <p className="rounded-lg border border-line p-3">No active pins.</p>}
       </div>
 
       <h2 className="mt-8 font-bold uppercase tracking-wide">Where reviews came from (?from=)</h2>
@@ -230,10 +230,10 @@ export default function AdminPage() {
       </p>
 
       <h2 className="mt-8 font-bold uppercase tracking-wide">Reports &amp; takedown requests ({q?.reports.length ?? '…'})</h2>
-      {q && q.reports.length === 0 && <p className="mt-2 border-2 border-dashed border-ink-muted p-3">Nothing open.</p>}
+      {q && q.reports.length === 0 && <p className="mt-2 rounded-lg border border-line p-3">Nothing open.</p>}
       <div className="mt-2 space-y-3">
         {q?.reports.map((p) => (
-          <article key={String(p.id)} className="border-2 border-ink bg-surface p-3 text-sm">
+          <article key={String(p.id)} className="rounded-lg border border-line bg-surface p-3 text-sm">
             <p className="font-bold">{p.venue ?? '(no place given)'} {p.review_id ? `· review ${p.review_id}` : ''}</p>
             <p className="mt-1 whitespace-pre-wrap">{p.reason}</p>
             <p className="mt-1 text-ink-muted">contact: {p.contact ?? '-'} · {p.created_at}</p>

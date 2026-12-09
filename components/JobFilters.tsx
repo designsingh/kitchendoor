@@ -31,7 +31,7 @@ function Field({
 }
 
 const selectClass =
-  'h-11 w-full border border-ink bg-surface px-3 text-sm text-ink';
+  'h-11 w-full rounded-md border border-line-strong bg-surface px-3 text-sm text-ink';
 
 export function JobFiltersPanel({
   filters,
@@ -44,7 +44,7 @@ export function JobFiltersPanel({
 
   return (
     <aside
-      className="border border-ink bg-surface p-4 sm:p-5"
+      className="rounded-lg border border-line bg-surface p-4 sm:p-5"
       aria-label="Job filters"
     >
       <div className="mb-4 flex items-center justify-between gap-2">

@@ -9,16 +9,16 @@
   /* Brand */
   --color-door: #C2410C;
   --color-door-hover: #9A3412;
-  --color-door-soft: #FBE3D0;
+  --color-door-soft: #FCEBDD;
   --color-door-muted: #E2A06F;
   --color-cream: #F4F0E4;
   --color-ink: #16130E;
   --color-ink-soft: #2D2921;
   --color-ink-muted: #5B5546;
-  --color-line: #B9B19B;
-  --color-line-strong: #6F6958;
-  --color-surface: #FFFEF9;
-  --color-surface-2: #E9E3D2;
+  --color-line: #DDD6C4;
+  --color-line-strong: #8F8771;
+  --color-surface: #FBF9F3;
+  --color-surface-2: #EDE8D9;
   --color-success: #14602F;
   --color-success-soft: #D5E8D4;
   --color-warning: #8A3F05;
@@ -27,29 +27,28 @@
   --color-danger-soft: #F6D2CC;
 
   /* Fonts */
-  --font-display: var(--font-elite);
-  --font-ui: var(--font-plex);
-  --font-sans: var(--font-plex);
+  --font-display: var(--font-inter);
+  --font-ui: var(--font-inter);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-plex);
-  --font-hand: var(--font-caveat);
 
   /* Radius */
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-full: 0px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-card: none;
-  --shadow-lift: none;
+  --shadow-card: 0 1px 2px rgba(22, 19, 14, 0.06);
+  --shadow-lift: 0 4px 12px rgba(22, 19, 14, 0.08);
   --shadow-door: none;
 
   /* shadcn bridge */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-heading: var(--font-elite);
+  --font-heading: var(--font-inter);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -84,10 +83,10 @@
 }
 
 :root {
-  --background: #FFFBF5;
-  --foreground: #1C1917;
-  --card: #FFFFFF;
-  --card-foreground: #1C1917;
+  --background: #F4F0E4;
+  --foreground: #16130E;
+  --card: #FBF9F3;
+  --card-foreground: #16130E;
   --popover: #FFFFFF;
   --popover-foreground: #1C1917;
   --primary: #C2410C;
@@ -99,22 +98,22 @@
   --accent: #FFF7ED;
   --accent-foreground: #9A3412;
   --destructive: #B91C1C;
-  --border: #B9B19B;
-  --input: #6F6958;
+  --border: #DDD6C4;
+  --input: #8F8771;
   --ring: #C2410C;
   --chart-1: #C2410C;
   --chart-2: #15803D;
   --chart-3: #B45309;
   --chart-4: #44403C;
   --chart-5: #78716C;
-  --radius: 0rem;
+  --radius: 0.5rem;
   --sidebar: #FFFBF5;
   --sidebar-foreground: #1C1917;
   --sidebar-primary: #C2410C;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #FFF7ED;
   --sidebar-accent-foreground: #9A3412;
-  --sidebar-border: #B9B19B;
+  --sidebar-border: #DDD6C4;
   --sidebar-ring: #C2410C;
 }
 
@@ -132,6 +131,8 @@
   h3,
   h4 {
     @apply font-display text-ink;
+    font-weight: 700;
+    letter-spacing: -0.02em;
   }
 
   *:focus-visible {
@@ -147,19 +148,29 @@
 
 @layer utilities {
   .font-display {
-    font-family: var(--font-display), 'Courier New', ui-monospace, monospace;
+    font-family: var(--font-display), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
   .font-ui {
-    font-family: var(--font-ui), ui-monospace, 'Courier New', monospace;
+    font-family: var(--font-ui), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
 
+  /* data only: pay figures, ratings, counts, job meta */
   .font-mono {
-    font-family: var(--font-mono), ui-monospace, 'Courier New', monospace;
+    font-family: var(--font-mono), ui-monospace, 'SFMono-Regular', Menlo, monospace;
+    font-variant-numeric: tabular-nums;
   }
 
-  .font-hand {
-    font-family: var(--font-hand), 'Comic Sans MS', cursive;
+  /* small label above a heading */
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.3;
   }
 
   .shadow-card {
@@ -177,83 +188,84 @@
   .hover-lift { transition: background-color 120ms ease; }
 }
 
-/* ── Lo-fi additions: photocopied flyer / order-ticket look ── */
+/* ── Calmer design language: clipboard on the pass ── */
 @layer base {
   a:not([class*="no-underline"]) {
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+  a:not([class*="no-underline"]):not([class*="text-"]):not(footer a) {
+    color: var(--color-door);
   }
   a:hover {
-    text-decoration-thickness: 2px;
+    text-decoration-color: currentColor;
+  }
+  a:not([class*="no-underline"]):not([class*="text-"]):not(footer a):hover {
+    color: var(--color-door-hover);
   }
   body {
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.6;
   }
   ::selection {
     background: #FFE45C;
     color: #16130E;
   }
+  input, select, textarea {
+    font-family: inherit;
+  }
 }
 
 @layer utilities {
-  /* highlighter-pen on a word or phrase */
+  /* a light highlighter swipe under a word or phrase (used sparingly) */
   .mark-hl {
-    background: linear-gradient(transparent 12%, #FFE45C 12%, #FFE45C 90%, transparent 90%);
-    padding: 0 0.2em;
+    background: linear-gradient(transparent 60%, #FFE45C 60%, #FFE45C 92%, transparent 92%);
+    padding: 0 0.1em;
     color: #16130E;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  /* order ticket: paper with a perforated bottom edge */
+  /* review ticket: a clean card */
   .ticket {
     background: var(--color-surface);
-    border: 1px solid var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
     position: relative;
   }
   .ticket-tear {
-    height: 10px;
-    background:
-      linear-gradient(-45deg, transparent 6px, var(--color-cream) 0) 0 0 / 14px 10px repeat-x,
-      linear-gradient(45deg, transparent 6px, var(--color-cream) 0) 0 0 / 14px 10px repeat-x;
+    display: none;
   }
   .rule-dash {
-    border-top: 2px dashed var(--color-line-strong);
+    border-top: 1px solid var(--color-line);
   }
   /* minimum tap target */
   .tap {
     min-height: 44px;
     min-width: 44px;
   }
-}
-
-/* ── Fun layer: tape-by-the-pass notes and doodles ── */
-@layer utilities {
-  .doodle { flex: none; }
+  /* quiet card hover */
+  .hover-lift {
+    transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  }
+  .hover-lift:hover {
+    border-color: var(--color-line-strong);
+    box-shadow: var(--shadow-lift);
+  }
+  /* a short note: plain callout with a rust edge (replaces the taped paper scrap) */
   .tape-note {
-    position: relative;
-    display: inline-block;
-    background: #FFF3A3;
-    border: 1px solid #CDB94F;
-    padding: 0.55rem 0.8rem 0.5rem;
-    transform: rotate(-1.4deg);
-    font-family: var(--font-hand), 'Comic Sans MS', cursive;
-    font-weight: 700;
-    font-size: 1.2rem;
-    line-height: 1.15;
-    color: #16130E;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-left: 3px solid var(--color-door);
+    border-radius: var(--radius-md);
+    padding: 0.55rem 0.85rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--color-ink-soft);
   }
-  .tape-note::before {
-    content: '';
-    position: absolute;
-    top: -9px;
-    left: 50%;
-    width: 54px;
-    height: 16px;
-    margin-left: -27px;
-    background: rgba(214, 203, 160, 0.7);
-    transform: rotate(2.5deg);
-  }
-  .tape-note-r { transform: rotate(1.6deg); }
 }

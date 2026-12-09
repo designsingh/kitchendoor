@@ -7,9 +7,9 @@ export function ReviewCard({ review }: { review: Review }) {
   const again = againOptions.find((a) => a.value === review.again)?.label;
   return (
     <article className="ticket p-4">
-      <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-dashed border-ink-muted pb-2">
+      <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2">
         <p className="font-bold">
-          {role} · <span aria-label={`${review.overall} out of 5`}>{review.overall}/5</span>
+          {role} · <span className="font-mono text-door" aria-label={`${review.overall} out of 5`}>{review.overall}/5</span>
         </p>
         <time className="text-xs text-ink-muted" dateTime={review.postedDate}>
           {review.postedDate}
@@ -21,7 +21,7 @@ export function ReviewCard({ review }: { review: Review }) {
           if (v === undefined) return null;
           return (
             <li key={q.key}>
-              <span className="capitalize">{q.key}</span>: <strong>{v === 'none' ? 'n/a' : `${v}/5`}</strong>
+              <span className="capitalize">{q.key}</span>: <strong className="font-mono">{v === 'none' ? 'n/a' : `${v}/5`}</strong>
             </li>
           );
         })}

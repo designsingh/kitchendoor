@@ -15,7 +15,7 @@ export default function PayPage() {
   return (
     <SiteShell>
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">what the job really pays</p>
+        <p className="eyebrow text-door">what the job really pays</p>
         <h1 className="mt-2 font-display text-4xl">Pay by role</h1>
         <p className="mt-4 text-lg">
           Wages and tips as shared by the workers themselves, on the review ticket. We show the
@@ -37,7 +37,7 @@ export default function PayPage() {
           <li>Base wage is hourly, in CAD, before tips. Tips are the average per shift after tip-out; tip-out is the share of tips handed to the pool or support staff.</li>
           <li>Medians are rounded to the nearest 25 cents. Where there is not enough data we say so rather than guess.</li>
         </ul>
-        <p className="mt-6 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+        <p className="mt-6 rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
           <strong>Guide:</strong> <Link href="/guides/tip-out-ontario/">Tip-out in Ontario</Link>: how tip-out and tip
           pools work, what the Employment Standards Act says about employers keeping tips, and what to ask before you
           take a job.

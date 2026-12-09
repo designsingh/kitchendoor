@@ -10,13 +10,13 @@ const links = [
 /** Minimal chrome: a wordmark and four plain links. No hamburger, no JS. */
 export function Nav() {
   return (
-    <header className="border-b-2 border-ink bg-cream">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-1 sm:px-6 sm:py-2">
+    <header className="border-b border-line bg-cream">
+      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-1 px-4 py-2 sm:px-6 sm:py-3">
         <Link href="/" className="tap flex items-baseline gap-2 no-underline" aria-label="86list home">
-          <span className="font-display text-3xl leading-none text-ink">
+          <span className="font-display text-2xl leading-none text-ink">
             <span className="text-door">86</span>list
           </span>
-          <span className="font-hand hidden text-xl leading-none text-ink-muted sm:inline">
+          <span className="hidden text-sm leading-none text-ink-muted sm:inline">
             the list they can&apos;t 86
           </span>
         </Link>

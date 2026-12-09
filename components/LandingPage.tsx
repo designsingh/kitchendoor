@@ -15,12 +15,12 @@ export function LandingPage({ page }: { page: Landing }) {
   return (
     <SiteShell>
       <JsonLd data={breadcrumbLd(crumbs)} />
-      <div className="border-b-2 border-ink">
+      <div className="border-b border-line">
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
           <nav aria-label="Breadcrumb" className="text-sm">
             <Link href="/jobs/" className="tap inline-flex items-center">← All jobs</Link>
           </nav>
-          <p className="mt-2 font-hand text-3xl leading-none text-door">
+          <p className="mt-2 eyebrow text-door">
             {page.kind === 'city' ? 'hiring near you' : page.kind === 'role' ? 'who\'s hiring' : 'open right now'}
           </p>
           <h1 className="mt-1 font-display text-4xl sm:text-5xl">{page.h1}</h1>

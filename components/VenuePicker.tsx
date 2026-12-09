@@ -82,7 +82,7 @@ export function VenuePicker({
   if (adding) {
     return (
       <form
-        className="border border-ink bg-surface p-4 sm:p-5"
+        className="rounded-lg border border-line bg-surface p-4 sm:p-5"
         onSubmit={(e) => {
           e.preventDefault();
           if (!newName.trim() || !newArea.trim()) return;
@@ -104,7 +104,7 @@ export function VenuePicker({
           required
           maxLength={80}
           autoComplete="off"
-          className="mt-1 h-12 w-full border border-ink bg-surface px-3 text-base"
+          className="mt-1 h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base"
         />
         <label htmlFor={`${uid}-na`} className="mt-3 block text-sm font-bold">
           Neighbourhood or city <span className="text-door">*</span>
@@ -118,7 +118,7 @@ export function VenuePicker({
           list={`${uid}-areas`}
           autoComplete="off"
           placeholder="e.g. Kensington, Mississauga"
-          className="mt-1 h-12 w-full border border-ink bg-surface px-3 text-base"
+          className="mt-1 h-12 w-full rounded-md border border-line-strong bg-surface px-3 text-base"
         />
         <datalist id={`${uid}-areas`}>
           {areas.map((a) => (
@@ -128,7 +128,7 @@ export function VenuePicker({
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <button
             type="submit"
-            className="tap border-2 border-ink bg-door px-5 py-2 font-bold text-white hover:bg-door-hover"
+            className="tap rounded-md border border-door bg-door px-5 py-2 font-bold text-white hover:bg-door-hover"
           >
             Start the ticket
           </button>
@@ -158,7 +158,7 @@ export function VenuePicker({
         placeholder="Restaurant, bar or café name"
         autoComplete="off"
         aria-controls={`${uid}-res`}
-        className="mt-2 h-14 w-full border-2 border-ink bg-surface px-4 text-lg placeholder:text-ink-muted"
+        className="mt-2 h-14 w-full rounded-lg border border-line-strong bg-surface px-4 text-lg placeholder:text-ink-muted"
       />
       <div id={`${uid}-res`} aria-live="polite">
         {searching && (
@@ -167,7 +167,7 @@ export function VenuePicker({
           </p>
         )}
         {results.length > 0 && (
-          <ul className="border-x-2 border-b-2 border-ink bg-surface">
+          <ul className="rounded-b-lg border-x border-b border-line bg-surface">
             {results.map((v) => (
               <li key={v.id} className="border-t border-line">
                 <button

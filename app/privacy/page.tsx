@@ -17,7 +17,7 @@ export default function PrivacyPage() {
   return (
     <SiteShell>
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">what we keep, what we don&apos;t</p>
+        <p className="eyebrow text-door">what we keep, what we don&apos;t</p>
         <h1 className="mt-2 font-display text-4xl">Privacy</h1>
         <p className="mt-4 text-lg">
           86list only works if people feel safe saying what a job is really like. So we collect as little as we can get away with.

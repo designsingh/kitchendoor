@@ -9,9 +9,9 @@ import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 export function JobsIndexClient({ browse }: { browse: { role: { href: string; label: string }[]; city: { href: string; label: string }[] } }) {
   return (
     <SiteShell>
-      <div className="border-b-2 border-ink">
+      <div className="border-b border-line">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
-          <p className="font-hand text-3xl leading-none text-door">help wanted</p>
+          <p className="eyebrow text-door">help wanted</p>
           <h1 className="mt-1 font-display text-4xl sm:text-5xl">Jobs, GTA hospitality</h1>
           <p className="mt-3 max-w-2xl">
             Real kitchen and front-of-house postings across Toronto and the GTA, pulled from the
@@ -26,7 +26,7 @@ export function JobsIndexClient({ browse }: { browse: { role: { href: string; la
         </div>
       </div>
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <nav aria-label="Browse jobs" className="mb-8 grid gap-4 border border-ink bg-surface p-4 text-sm sm:grid-cols-2">
+        <nav aria-label="Browse jobs" className="mb-8 grid gap-4 rounded-lg border border-line bg-surface p-4 text-sm sm:grid-cols-2">
           <div>
             <h2 className="font-display text-xl">By role</h2>
             <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
@@ -44,7 +44,7 @@ export function JobsIndexClient({ browse }: { browse: { role: { href: string; la
             </ul>
           </div>
         </nav>
-        <Suspense fallback={<p className="border-2 border-dashed border-ink-muted p-6">Plating the openings…</p>}>
+        <Suspense fallback={<p className="rounded-lg border border-line p-6">Plating the openings…</p>}>
           <JobsBoard basePath="/jobs/" heading={null} syncUrl />
         </Suspense>
       </div>

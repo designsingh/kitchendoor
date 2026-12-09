@@ -26,8 +26,8 @@ export function JobPagination({
     opts: { disabled?: boolean; current?: boolean } = {}
   ) {
     const className = [
-      'tap inline-flex min-w-11 items-center justify-center border-2 border-ink px-3 text-sm font-bold no-underline',
-      opts.current ? 'bg-ink text-cream' : 'bg-surface text-ink hover:bg-door-soft',
+      'tap inline-flex min-w-11 items-center justify-center rounded-lg border border-line px-3 text-sm font-bold no-underline',
+      opts.current ? 'bg-door text-white' : 'bg-surface text-ink hover:bg-door-soft',
       opts.disabled ? 'pointer-events-none opacity-40' : '',
     ]
       .filter(Boolean)
@@ -68,7 +68,7 @@ export function JobPagination({
 
   return (
     <nav
-      className="flex flex-col items-stretch gap-3 border-t-2 border-dashed border-ink-muted pt-4 sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col items-stretch gap-3 border-t border-line pt-4 sm:flex-row sm:items-center sm:justify-between"
       aria-label="Job list pages"
     >
       <p className="text-center text-sm text-ink-muted sm:text-left">

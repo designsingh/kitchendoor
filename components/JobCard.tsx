@@ -8,9 +8,9 @@ export function JobCard({ job, featured = false }: { job: Job; featured?: boolea
   const employment = formatEmployment(job);
   return (
     <Link href={`/jobs/${job.id}/`} className="block no-underline">
-      <article className={`group border bg-surface p-3 hover-lift hover:bg-door-soft/60 sm:p-5 ${featured ? 'border-2 border-dashed border-door' : 'border-ink'}`}>
+      <article className={`group rounded-lg border bg-surface p-3 hover-lift hover:bg-white sm:p-5 ${featured ? 'border-door' : 'border-line'}`}>
         {featured && (
-          <p className="-mt-1 mb-2 inline-block border border-ink bg-[#FFE45C] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">
+          <p className="-mt-1 mb-2 inline-block rounded border border-yellow-300 bg-[#FFE45C] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-ink">
             ★ Featured
           </p>
         )}
@@ -22,7 +22,7 @@ export function JobCard({ job, featured = false }: { job: Job; featured?: boolea
             <p className="mt-1 text-sm font-medium text-ink-soft">{job.employer}</p>
           </div>
           {job.pay && (
-            <span className="shrink-0 bg-success-soft px-2 py-0.5 text-[11px] font-semibold sm:px-2.5 sm:py-1 sm:text-xs text-success">
+            <span className="shrink-0 rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold sm:px-2.5 sm:py-1 sm:text-xs text-success">
               Pay stated
             </span>
           )}
@@ -33,22 +33,22 @@ export function JobCard({ job, featured = false }: { job: Job; featured?: boolea
         </p>
 
         <div className="mt-2 flex flex-wrap gap-1.5 sm:mt-3 sm:gap-2">
-          <span className="bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
+          <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
             {roleLabels[job.role]}
           </span>
           {employment && (
-            <span className="bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
+            <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft">
               {employment}
             </span>
           )}
           {job.workHours && (
-            <span className="bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft max-sm:hidden">
+            <span className="rounded-md bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft max-sm:hidden">
               {job.workHours}
             </span>
           )}
         </div>
 
-        <div className="mt-2.5 space-y-1 border-t border-dashed border-ink-muted pt-2.5 sm:mt-4 sm:space-y-2 sm:pt-4">
+        <div className="mt-2.5 space-y-1 border-t border-line pt-2.5 sm:mt-4 sm:space-y-2 sm:pt-4">
           <PayBadge pay={formatPay(job)} />
           <SourceLine job={job} showUpdated={false} />
         </div>

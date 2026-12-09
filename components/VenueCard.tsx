@@ -7,7 +7,7 @@ export function VenueCard({ venue }: { venue: Venue }) {
     : venue.location.city;
   return (
     <Link href={`/venues/${venue.id}/`} className="block no-underline">
-      <article className="h-full border border-ink bg-surface p-4 hover-lift hover:bg-door-soft/60">
+      <article className="h-full rounded-lg border border-line bg-surface p-4 hover-lift hover:bg-white">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="truncate font-display text-lg text-ink">{venue.name}</h3>
