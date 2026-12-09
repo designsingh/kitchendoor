@@ -86,6 +86,13 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
           <p className="mt-3 text-sm text-ink-muted">There are no current {roleNoun[r]} postings in our data right now.</p>
         )}
 
+        {['server', 'bartender', 'host'].includes(r) && (
+          <p className="mt-6 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+            <strong>Guide:</strong> <Link href="/guides/tip-out-ontario/">Tip-out in Ontario</Link>: % of tips vs % of
+            sales, how tip pools work, and whether an employer can keep tips under the Employment Standards Act.
+          </p>
+        )}
+
         <nav aria-label="Other roles" className="mt-8 text-sm">
           <h2 className="font-display text-xl">Other roles</h2>
           <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1">

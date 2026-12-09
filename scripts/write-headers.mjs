@@ -9,7 +9,7 @@ const common = `  X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 `;
 // next/og writes extensionless PNGs; make sure they are served as images.
-const og = ['/opengraph-image', '/pay/opengraph-image', '/pay/:role/opengraph-image', '/venues/:id/opengraph-image', '/jobs/:slug/opengraph-image']
+const og = ['/opengraph-image', '/pay/opengraph-image', '/pay/:role/opengraph-image', '/venues/:id/opengraph-image', '/jobs/:slug/opengraph-image', '/guides/:slug/opengraph-image']
   .map((p) => `${p}\n  Content-Type: image/png\n  Cache-Control: public, max-age=86400\n`)
   .join('\n');
 const admin = `/admin/*
