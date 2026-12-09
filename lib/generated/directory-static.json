@@ -778,6 +778,145 @@
    }
   ]
  },
+ "rahier-patisserie-m4g-3b7": {
+  "id": "rahier-patisserie-m4g-3b7",
+  "n": "Rahier",
+  "st": "1586 Bayview Ave",
+  "p": "M4G 3B7",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-12-01",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-08-17",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Use utensils not in good repair (Sec. 8(1)(B))",
+      "S"
+     ]
+    ]
+   },
+   {
+    "d": "2026-04-21",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to maintain wash water between 60°c and 71°c (Sec. 20(1)(A)(I))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-12-12",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - fail to provide mechanical equipment with rinse water temperature thermometer (Sec. 20(1)(B))",
+      "S"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-08-23",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Fail to ensure presence of food handler or supervisor during all hours of operation (Sec. 32)"
+     ]
+    ]
+   },
+   {
+    "d": "2025-04-17",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-11-19",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-11-15",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to protect against breeding of pests (Sec. 13(1))",
+      "S"
+     ],
+     [
+      "Operate food premise - fail to provide mechanical equipment with rinse water temperature thermometer (Sec. 20(1)(B))",
+      "S"
+     ],
+     [
+      "Operate food premise - fail to provide mechanical equipment with wash water temperature thermometer (Sec. 20(1)(B))",
+      "S"
+     ],
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-08-26",
+    "s": "Pass"
+   }
+  ]
+ },
  "rileys-fish-steak-toronto-m5v-3l3": {
   "id": "rileys-fish-steak-toronto-m5v-3l3",
   "n": "Riley's Fish and Steak",
@@ -876,6 +1015,269 @@
     "i": [
      [
       "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   }
+  ]
+ },
+ "salu-salo-m3h-1s8": {
+  "id": "salu-salo-m3h-1s8",
+  "n": "Salu Salo",
+  "st": "280 Wilson Ave",
+  "p": "M3H 1S8",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-10-16",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-10-13",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to ensure food handler in food premise refrains from conduct that could result in contamination of food (Sec. 33(1)(h))",
+      "C"
+     ],
+     [
+      "Fail to protect food from contamination or adulteration (Sec. 26(1))",
+      "C"
+     ],
+     [
+      "Food premise maintained in manner to permit contamination of single-service articles (Sec. 7(1)(h))",
+      "C"
+     ],
+     [
+      "Fail to maintain records of pest control measures taken (Sec. 13(2))",
+      "S"
+     ],
+     [
+      "Fail to protect against harbouring of pests (Sec. 13(1))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ],
+     [
+      "Operate food premise - equipment not constructed to permit maintenance in sanitary condition (Sec. 9)",
+      "M"
+     ]
+    ],
+    "o": "Conviction - Fined ($75)"
+   },
+   {
+    "d": "2026-08-10",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-08-05",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to protect food from contamination or adulteration (Sec. 26(1))",
+      "C"
+     ],
+     [
+      "Fail to protect against harbouring of pests (Sec. 13(1))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-03-11",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-03-02",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to ensure food handler in food premise refrains from conduct that could result in contamination of food (Sec. 33(1)(h))",
+      "C"
+     ],
+     [
+      "Fail to protect food from contamination or adulteration (Sec. 26(1))",
+      "C"
+     ],
+     [
+      "Operate food premise --- hot-holding equipment for potentially hazardous foods not of sufficient size (Sec. 30(a))",
+      "C"
+     ],
+     [
+      "Store potentially hazardous foods at internal temperature between 4°C and 60°C (Sec. 27(1))",
+      "C"
+     ],
+     [
+      "Fail to remove wastes when necessary to maintain sanitary condition (Sec. 12)",
+      "S"
+     ],
+     [
+      "Operate food premise - mechanical equipment not designed to provide clean wash water (Sec. 20(1)(a)(i))",
+      "S"
+     ],
+     [
+      "Use dirty cloth for cleaning food contact surface (Sec. 16(b))",
+      "S"
+     ],
+     [
+      "Use handwashing station other than for handwashing of employees (Sec. 7(4))",
+      "S"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with walls in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-09-12",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with ceilings in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-06-13",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with ceilings in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-03-17",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained to keep food-handling room free from equipment not regularly used (Sec. 7(1)(F))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with ceilings in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Operate food premise - appliances not constructed to permit maintenance in sanitary condition (Sec. 9)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-11-26",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained to keep food-handling room free from equipment not regularly used (Sec. 7(1)(F))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with ceilings in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-07-26",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with walls in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-07-22",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Maintain potentially hazardous foods at internal temperature between 4 C and 60 C (Sec. 27(1))",
+      "C"
+     ],
+     [
+      "Fail to protect against breeding of pests (Sec. 13(1))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with walls in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-02-14",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean walls in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Operate food premise - equipment not arranged to permit maintenance in sanitary condition (Sec. 9)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2023-11-13",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Fail to provide required illumination during all hours of operation (Sec. 10)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
       "M"
      ]
     ]

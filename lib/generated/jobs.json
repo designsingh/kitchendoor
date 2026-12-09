@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-08T05:56:17-05:00",
+ "generatedAt": "2026-12-09T05:52:48-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 99
+   "count": 100
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -15,7 +15,7 @@
    "ok": true,
    "error": "",
    "feed": "workable:joey-restaurants-1",
-   "count": 35
+   "count": 34
   },
   {
    "name": "LOCAL Public Eatery (Workable)",
@@ -23,7 +23,7 @@
    "ok": true,
    "error": "",
    "feed": "workable:local-490",
-   "count": 11
+   "count": 0
   },
   {
    "name": "Soho House (Greenhouse)",
@@ -43,6 +43,187 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jb-50886493",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50886493",
+   "title": "specialty foods chef",
+   "role": "chef",
+   "employer": "Pho XL",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "6990 Financial Drive suite 1G2",
+    "postalCode": "L5N 8J4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-08",
+   "validThrough": "2026-12-29",
+   "summary": "Education: Secondary (high) school graduation certificate. Asset languages: Vietnamese. Work site environment: Cold/refrigerated. Non-smoking. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Supervision: 3-4 people. Certificates, licences, memberships, and courses : Food Safety Certificate. Cuisine specialties: Vietnamese cuisine. Food specialties: Fish and seafood. Meat, poultry and game. Stocks, soups and sauces. Vegetables, fruits, nuts and mushrooms. Security and safety: Criminal record check. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Efficient interpersonal skills. Flexibility. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 5 years or more. Employment terms options: Day. Weekend. Financial benefits: As per collective agreement. Other benefits: Free parking available.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "pho-xl-l5n-8j4"
+  },
+  {
+   "id": "jb-50886249",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50886249",
+   "title": "cook, ethnic foods",
+   "role": "line-cook",
+   "employer": "Daal Roti",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "6990 FINANCIAL DRIVE",
+    "postalCode": "L5N 8J4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 20.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$20.00 to $25.00 hourly (To be negotiated)"
+   },
+   "workHours": "37.5 hours per week",
+   "postedDate": "2026-12-08",
+   "validThrough": "2026-12-29",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Cuisine specialties: East Indian. Experience: 3 years to less than 5 years. Support for youths: Offers on-the-job training tailored to youth.",
+   "vacancies": 5,
+   "employerSite": null,
+   "venueId": "daal-roti-l5n-8j4"
+  },
+  {
+   "id": "jb-50885867",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50885867",
+   "title": "chef",
+   "role": "chef",
+   "employer": "TANDOORI BITES & CHAAT EXPRESS INC.",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6P 4N5",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "30 to 44 hours per week",
+   "postedDate": "2026-12-08",
+   "validThrough": "2026-12-22",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Wet/damp. Odours. Hot. Non-smoking. Work setting: Restaurant. Fast food. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 3-4 people. Cuisine specialties: South Indian. East Indian. Vegetarian. Vegan. Food specialties: Vegetables, fruits, nuts and mushrooms. Transportation/travel information: Own transportation. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Personal suitability: Leadership. Dependability. Flexibility. Initiative. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Morning. On call. Day. Weekend. Overtime available.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "tandoori-bites-chaat-express-inc-l6p-4n5"
+  },
+  {
+   "id": "jb-50885843",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50885843",
+   "title": "sous-chef",
+   "role": "chef",
+   "employer": "FAB Restaurants",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M6K 3K4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": null,
+   "workHours": "30 to 44 hours per week",
+   "postedDate": "2026-12-08",
+   "validThrough": "2026-12-29",
+   "summary": "Education: Secondary (high) school graduation certificate. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Morning. Night. Day. Weekend. Health benefits: Dental plan. Health care plan. Financial benefits: Registered Retirement Savings Plan (RRSP). Support for persons with disabilities: Applies accessible and inclusive recruitment policies that accommodate persons with disabilities . Support for Veterans: Offers flexible onboarding options to allow Veterans to gradually adapt to the civilian workplace (for example: gradually increasing hours and responsibilities, etc.) . Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers . Supports for visible minorities: Applies hiring policies that discourage discrimination against members of visible minorities (for example: anonymizing the hiring process, etc.).",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "fab-restaurants-m6k-3k4"
+  },
+  {
+   "id": "jb-50884245",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50884245",
+   "title": "ethnic food cook",
+   "role": "line-cook",
+   "employer": "Lumbini Hut",
+   "location": {
+    "city": "Ajax",
+    "neighbourhood": null,
+    "street": "60 Randall drive",
+    "postalCode": "L1S 6L3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.0,
+    "max": 36.0,
+    "unit": "hour",
+    "text": "$36.00 hourly"
+   },
+   "workHours": "32 hours per week",
+   "postedDate": "2026-12-08",
+   "validThrough": "2026-12-22",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Certificates, licences, memberships, and courses : Food Safety Certificate. Cuisine specialties: East Indian. Vegetarian. Security and safety: Criminal record check. Drug test. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Dependability. Flexibility. Organized. Reliability. Time management. Screening questions: Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Shift. Experience: 2 years to less than 3 years. Employment terms options: Flexible hours. Night. Weekend.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "lumbini-hut-l1s-6l3"
+  },
+  {
+   "id": "jb-50883823",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50883823",
+   "title": "cook, ethnic foods",
+   "role": "line-cook",
+   "employer": "Indias Taste fine indian cusine and sweets",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": "680 DENISON ST",
+    "postalCode": "L3R 1C1",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-08",
+   "validThrough": "2026-12-29",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Cuisine specialties: South Indian. East Indian. Vegetarian. Work conditions and physical capabilities: Attention to detail. Physically demanding. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Dependability. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Time management. Screening questions: Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Shift. Experience: 2 years to less than 3 years. Employment terms options: Flexible hours. Morning. Weekend. Support for persons with disabilities: Provides awareness training to employees to create a welcoming work environment for persons with disabilities. Support for newcomers and refugees: Supports newcomers and/or refugees with foreign credential recognition. Support for youths: Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers .",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "indias-taste-fine-indian-cusine-and-sweets-l3r-1c1"
+  },
   {
    "id": "jb-50879740",
    "source": "Job Bank",
@@ -2435,37 +2616,6 @@
    "venueId": "red-panda-pavilion-l5g-1j6"
   },
   {
-   "id": "jb-50749424",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50749424",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "PAI RESTAURANT INC",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "81 Bay Street 4th Floor, Toronto ON M5J 3B2",
-    "postalCode": "M5J 3B2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.0,
-    "max": 40.0,
-    "unit": "hour",
-    "text": "$36.00 to $40.00 hourly (To be negotiated)"
-   },
-   "workHours": "30 hours per week",
-   "postedDate": "2026-11-17",
-   "validThrough": "2026-12-08",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Cuisine specialties: Thai. Experience: 2 years to less than 3 years.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "pai-restaurant-inc-m5j-3b2"
-  },
-  {
    "id": "jb-50748490",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -2495,68 +2645,6 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "fidaa-authentic-hyderabadi-kitchen-l6y-6b8"
-  },
-  {
-   "id": "jb-50748475",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50748475",
-   "title": "pizza cook",
-   "role": "line-cook",
-   "employer": "Pizza Pizza",
-   "location": {
-    "city": "Whitby",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L1N 2J2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 17.95,
-    "max": 20.0,
-    "unit": "hour",
-    "text": "$17.95 to $20.00 hourly (To be negotiated)"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-11-17",
-   "validThrough": "2026-12-08",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. Day. Weekend.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "pizza-pizza-l1n-2j2"
-  },
-  {
-   "id": "jb-50747618",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50747618",
-   "title": "chef",
-   "role": "chef",
-   "employer": "BAP.ZIP 2",
-   "location": {
-    "city": "Richmond Hill",
-    "neighbourhood": null,
-    "street": "1285 Elgin Mills Rd. suite Unit 103",
-    "postalCode": "L4S 0B5",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 39.0,
-    "unit": "hour",
-    "text": "$37.00 to $39.00 hourly (To be negotiated)"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-17",
-   "validThrough": "2026-12-08",
-   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. Weekend. Support for newcomers and refugees: Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for youths: Offers mentorship, coaching and/or networking opportunities for youth. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers .",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "bap-zip-2-l4s-0b5"
   },
   {
    "id": "jb-50742666",
@@ -3050,68 +3138,6 @@
    "venueId": "brar-sweets-restaurant-l6t-4n2"
   },
   {
-   "id": "jb-50686624",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50686624",
-   "title": "sous-chef",
-   "role": "chef",
-   "employer": "Giro D’Italia Ristorante",
-   "location": {
-    "city": "Concord",
-    "neighbourhood": null,
-    "street": "8740 Jane Street",
-    "postalCode": "L4K 4V3",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "30 hours per week",
-   "postedDate": "2026-11-08",
-   "validThrough": "2026-12-16",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Non-smoking. Work setting: Restaurant. Ranks of chefs: Sous-chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Supervision: 3-4 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Cuisine specialties: Italian cuisine. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Personal suitability: Leadership. Dependability. Flexibility. Organized. Reliability. Screening questions: Do you have experience working in this field?. Experience: 2 years to less than 3 years. Employment terms options: Night. Day. Weekend.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "giro-ditalia-ristorante-l4k-4v3"
-  },
-  {
-   "id": "jb-50685494",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50685494",
-   "title": "chef",
-   "role": "chef",
-   "employer": "Zen Japanese Restaurant",
-   "location": {
-    "city": "Markham",
-    "neighbourhood": null,
-    "street": "7634 Woodbine Avenue",
-    "postalCode": "L3R 2N2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-11-08",
-   "validThrough": "2026-12-11",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Supervision: 5-10 people. Cuisine specialties: Japanese cuisine. Food specialties: Fish and seafood. Meat, poultry and game. Stocks, soups and sauces. Vegetables, fruits, nuts and mushrooms. Transportation/travel information: Public transportation is available. Government programs: Recognized employer. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Night. Day. Weekend. Overtime available.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "zen-japanese-restaurant-l3r-2n2"
-  },
-  {
    "id": "bz-5a942eae1d9801",
    "feed": "breezy:monocle",
    "source": "Employer site",
@@ -3142,38 +3168,6 @@
    "vacancies": null,
    "employerSite": "https://monocle.com/",
    "venueId": "the-monocle-caf-toronto"
-  },
-  {
-   "id": "wk-F2C7E820D4",
-   "feed": "workable:joey-restaurants-1",
-   "source": "Employer site",
-   "sourceLabel": "JOEY Restaurants careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/F2C7E820D4",
-   "title": "Private Events Server",
-   "role": "server",
-   "employer": "JOEY King Street",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 17.6,
-    "max": 17.6,
-    "unit": "hour",
-    "text": "$17.60 / hour + tips"
-   },
-   "workHours": null,
-   "postedDate": "2026-08-28",
-   "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you, we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Private Events Server, you'll help create exceptional experiences for guests attending private events at JOEY King Street. From corporate functions to celebrations and special occasions, you'll anticipate guest needs, provide warm and attentive service, and contribute to seamless event execution. Th",
-   "vacancies": null,
-   "employerSite": "https://joeyrestaurants.com/",
-   "venueId": "joey-king-street-toronto"
   },
   {
    "id": "wk-58799CAE19",
@@ -4247,343 +4241,6 @@
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-king-street-toronto"
-  },
-  {
-   "id": "wk-F12BDBE8EB",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/F12BDBE8EB",
-   "title": "Line Cook",
-   "role": "line-cook",
-   "employer": "LOCAL Public Eatery, Leaside",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 18.0,
-    "max": 23.0,
-    "unit": "hour",
-    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Lin",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-leaside-toronto"
-  },
-  {
-   "id": "wk-F09617D454",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/F09617D454",
-   "title": "Bartender",
-   "role": "bartender",
-   "employer": "LOCAL Public Eatery, Leaside",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 17.95,
-    "max": 17.95,
-    "unit": "hour",
-    "text": "$17.95 / hour + tips"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Bar",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-leaside-toronto"
-  },
-  {
-   "id": "wk-EC93DA7181",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/EC93DA7181",
-   "title": "Server / Bartender",
-   "role": "server",
-   "employer": "LOCAL Public Eatery, Liberty Village",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 17.95,
-    "max": 17.95,
-    "unit": "hour",
-    "text": "$17.95 / hour + tips"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Ser",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-liberty-village-toronto"
-  },
-  {
-   "id": "wk-DF7E455B98",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/DF7E455B98",
-   "title": "Chef de Partie",
-   "role": "chef",
-   "employer": "LOCAL Public Eatery, Liberty Village",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 21.0,
-    "max": 23.0,
-    "unit": "hour",
-    "text": "$21 - $23 / hour (employer says this includes anticipated tips)"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Che",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-liberty-village-toronto"
-  },
-  {
-   "id": "wk-B06AC79C62",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/B06AC79C62",
-   "title": "Host / Hostess",
-   "role": "host",
-   "employer": "LOCAL Public Eatery, Leaside",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 19.0,
-    "max": 23.0,
-    "unit": "hour",
-    "text": "$19 - $23 / hour (employer says this includes anticipated tips)"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. At LOCAL",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-leaside-toronto"
-  },
-  {
-   "id": "wk-8F75BB4A55",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/8F75BB4A55",
-   "title": "Host / Hostess",
-   "role": "host",
-   "employer": "LOCAL Public Eatery, Liberty Village",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 19.0,
-    "max": 23.0,
-    "unit": "hour",
-    "text": "$19 - $23 / hour (employer says this includes anticipated tips)"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. At LOCAL",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-liberty-village-toronto"
-  },
-  {
-   "id": "wk-7D8C1FE9D1",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/7D8C1FE9D1",
-   "title": "Chef / Sous Chef",
-   "role": "chef",
-   "employer": "LOCAL Public Eatery, Liberty Village",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": null,
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. The LOCA",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-liberty-village-toronto"
-  },
-  {
-   "id": "wk-779F2FCE3A",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/779F2FCE3A",
-   "title": "Server",
-   "role": "server",
-   "employer": "LOCAL Public Eatery, Leaside",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 17.95,
-    "max": 17.95,
-    "unit": "hour",
-    "text": "$17.95 / hour + tips"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Ser",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-leaside-toronto"
-  },
-  {
-   "id": "wk-6BA0391D0E",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/6BA0391D0E",
-   "title": "Line Cook / Prep Cook",
-   "role": "prep-cook",
-   "employer": "LOCAL Public Eatery, Liberty Village",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": {
-    "min": 18.0,
-    "max": 23.0,
-    "unit": "hour",
-    "text": "$18 - $23 / hour (employer says this includes anticipated tips)"
-   },
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. As a Lin",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-liberty-village-toronto"
-  },
-  {
-   "id": "wk-51D015A144",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/51D015A144",
-   "title": "Sous Chef",
-   "role": "chef",
-   "employer": "LOCAL Public Eatery, Leaside",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": null,
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. The LOCA",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-leaside-toronto"
-  },
-  {
-   "id": "wk-0DE8086A72",
-   "feed": "workable:local-490",
-   "source": "Employer site",
-   "sourceLabel": "LOCAL Public Eatery careers site (Workable)",
-   "sourceUrl": "https://apply.workable.com/j/0DE8086A72",
-   "title": "Chef / Sous Chef",
-   "role": "chef",
-   "employer": "LOCAL Public Eatery",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": null,
-   "pay": null,
-   "workHours": null,
-   "postedDate": "2026-06-11",
-   "validThrough": null,
-   "summary": "The fun you want. The flexibility you need. The growth you deserve. At LOCAL Public Eatery, we are all about creating unexpectedly memorable experiences for our teams and guests. We play to win, have fun, and never take ourselves too seriously. Through flexible schedules, we have the freedom to work and live our lives with passion; No adventure is too big, or too small! Our exterior tells a story, a unique path we have taken. Underneath, the drive, and passion to become experts in our craft, always learning and developing our skills, gaining a level of expertise that no one can match. The LOCA",
-   "vacancies": null,
-   "employerSite": "https://localpubliceatery.com/",
-   "venueId": "local-public-eatery-toronto"
   }
  ],
  "venues": [
@@ -4685,21 +4342,6 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L5V 2N6"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "bap-zip-2-l4s-0b5",
-   "name": "BAP.ZIP 2",
-   "location": {
-    "city": "Richmond Hill",
-    "neighbourhood": null,
-    "street": "1285 Elgin Mills Rd. suite Unit 103",
-    "postalCode": "L4S 0B5"
    },
    "officialSite": null,
    "sources": [
@@ -4873,6 +4515,21 @@
    "jobCount": 1
   },
   {
+   "id": "daal-roti-l5n-8j4",
+   "name": "Daal Roti",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "6990 FINANCIAL DRIVE",
+    "postalCode": "L5N 8J4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "desi-bar-grill-l4k-5y5",
    "name": "DESI BAR & GRILL",
    "location": {
@@ -4948,6 +4605,21 @@
    "jobCount": 1
   },
   {
+   "id": "fab-restaurants-m6k-3k4",
+   "name": "FAB Restaurants",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M6K 3K4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "fidaa-authentic-hyderabadi-kitchen-l6y-6b8",
    "name": "Fidaa Authentic Hyderabadi Kitchen",
    "location": {
@@ -5006,21 +4678,6 @@
     "Job Bank"
    ],
    "jobCount": 2
-  },
-  {
-   "id": "giro-ditalia-ristorante-l4k-4v3",
-   "name": "Giro D’Italia Ristorante",
-   "location": {
-    "city": "Concord",
-    "neighbourhood": null,
-    "street": "8740 Jane Street",
-    "postalCode": "L4K 4V3"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
   },
   {
    "id": "golden-wheat-bakery-cafe-m6m-1b7",
@@ -5113,6 +4770,21 @@
    "jobCount": 1
   },
   {
+   "id": "indias-taste-fine-indian-cusine-and-sweets-l3r-1c1",
+   "name": "Indias Taste fine indian cusine and sweets",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": "680 DENISON ST",
+    "postalCode": "L3R 1C1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "ishq-pure-vegetarian-restaurant-m1l-2m9",
    "name": "Ishq Pure Vegetarian Restaurant",
    "location": {
@@ -5170,7 +4842,7 @@
    "sources": [
     "Employer site"
    ],
-   "jobCount": 6
+   "jobCount": 5
   },
   {
    "id": "joey-markville-markham",
@@ -5293,49 +4965,19 @@
    "jobCount": 2
   },
   {
-   "id": "local-public-eatery-toronto",
-   "name": "LOCAL Public Eatery",
+   "id": "lumbini-hut-l1s-6l3",
+   "name": "Lumbini Hut",
    "location": {
-    "city": "Toronto",
+    "city": "Ajax",
     "neighbourhood": null,
-    "street": null,
-    "postalCode": null
+    "street": "60 Randall drive",
+    "postalCode": "L1S 6L3"
    },
-   "officialSite": "https://localpubliceatery.com/",
+   "officialSite": null,
    "sources": [
-    "Employer site"
+    "Job Bank"
    ],
    "jobCount": 1
-  },
-  {
-   "id": "local-public-eatery-leaside-toronto",
-   "name": "LOCAL Public Eatery, Leaside",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://localpubliceatery.com/",
-   "sources": [
-    "Employer site"
-   ],
-   "jobCount": 5
-  },
-  {
-   "id": "local-public-eatery-liberty-village-toronto",
-   "name": "LOCAL Public Eatery, Liberty Village",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://localpubliceatery.com/",
-   "sources": [
-    "Employer site"
-   ],
-   "jobCount": 5
   },
   {
    "id": "lw-rutherford-inc-l6a-4n9",
@@ -5548,21 +5190,6 @@
    "jobCount": 1
   },
   {
-   "id": "pai-restaurant-inc-m5j-3b2",
-   "name": "PAI RESTAURANT INC",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "81 Bay Street 4th Floor, Toronto ON M5J 3B2",
-    "postalCode": "M5J 3B2"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "patty-kulcha-l6w-3e7",
    "name": "Patty Kulcha",
    "location": {
@@ -5578,13 +5205,13 @@
    "jobCount": 1
   },
   {
-   "id": "pizza-pizza-l1n-2j2",
-   "name": "Pizza Pizza",
+   "id": "pho-xl-l5n-8j4",
+   "name": "Pho XL",
    "location": {
-    "city": "Whitby",
+    "city": "Mississauga",
     "neighbourhood": null,
-    "street": null,
-    "postalCode": "L1N 2J2"
+    "street": "6990 Financial Drive suite 1G2",
+    "postalCode": "L5N 8J4"
    },
    "officialSite": null,
    "sources": [
@@ -5878,6 +5505,21 @@
    "jobCount": 1
   },
   {
+   "id": "tandoori-bites-chaat-express-inc-l6p-4n5",
+   "name": "TANDOORI BITES & CHAAT EXPRESS INC.",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6P 4N5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "the-biryaniwalla-scarborough-m1p-2r3",
    "name": "The Biryaniwalla Scarborough",
    "location": {
@@ -6080,21 +5722,6 @@
     "neighbourhood": null,
     "street": "327 Bronte St. S",
     "postalCode": "L9T 4A4"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "zen-japanese-restaurant-l3r-2n2",
-   "name": "Zen Japanese Restaurant",
-   "location": {
-    "city": "Markham",
-    "neighbourhood": null,
-    "street": "7634 Woodbine Avenue",
-    "postalCode": "L3R 2N2"
    },
    "officialSite": null,
    "sources": [
