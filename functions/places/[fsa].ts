@@ -23,3 +23,10 @@ export const onRequestGet: PagesFunction<Env, 'fsa'> = async ({ request, env, pa
     body: areaBody(fsa, list),
   });
 };
+
+/** HEAD must answer like GET (same status and headers, no body). Without this Pages falls through to static assets and answers 404,
+ *  which link checkers and some crawlers read as a dead page. */
+export const onRequestHead: PagesFunction<Env, 'fsa'> = async (ctx) => {
+  const res = await onRequestGet(ctx);
+  return new Response(null, { status: res.status, headers: res.headers });
+};

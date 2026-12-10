@@ -30,3 +30,10 @@ export const onRequestGet: PagesFunction<Env, 'id'> = async ({ request, env, par
     script: clientScript(r.id),
   });
 };
+
+/** HEAD must answer like GET (same status and headers, no body). Without this Pages falls through to static assets and answers 404,
+ *  which link checkers and some crawlers read as a dead page. */
+export const onRequestHead: PagesFunction<Env, 'id'> = async (ctx) => {
+  const res = await onRequestGet(ctx);
+  return new Response(null, { status: res.status, headers: res.headers });
+};
