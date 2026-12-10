@@ -49,14 +49,14 @@ export function GuestVsStaff({ venueId, staff }: { venueId: string; staff: { n: 
       <h2 id="gs-h" className="font-display text-2xl sm:text-3xl">Front of house vs back of house</h2>
       <p className="mt-1 text-sm text-ink-muted">Guests rate the plate. Staff know the schedule, the tips and the walk-in.</p>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
-        <div className="border-2 border-ink bg-surface p-4">
-          <p className="font-hand text-2xl leading-none text-ink-muted">guests say</p>
+        <div className="rounded-lg border border-line bg-surface p-4">
+          <p className="eyebrow text-ink-muted">guests say</p>
           <p className="mt-1 font-display text-2xl">
             {g.rating.toFixed(1)}★ from {n(g.count)} Google {g.count === 1 ? 'review' : 'reviews'}
           </p>
         </div>
-        <div className="border-2 border-ink bg-[#FFE45C] p-4">
-          <p className="font-hand text-2xl leading-none">staff say</p>
+        <div className="rounded-lg border border-line bg-door-soft p-4">
+          <p className="eyebrow">staff say</p>
           <p className="mt-1 font-display text-2xl">
             {staff ? `${staff.avg.toFixed(1)} from ${n(staff.n)} staff ${staff.n === 1 ? 'ticket' : 'tickets'}` : 'No staff tickets yet'}
           </p>

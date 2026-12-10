@@ -36,7 +36,7 @@ export function JobDetailClient({
   const employment = formatEmployment(job);
   const place = formatPlace(job.location);
   const address = [job.location.street, place, job.location.postalCode].filter(Boolean).join(', ');
-  const chip = 'border border-ink bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft';
+  const chip = 'rounded-md border border-line bg-surface-2 px-2.5 py-1 text-xs font-medium text-ink-soft';
 
   return (
     <SiteShell>
@@ -47,7 +47,7 @@ export function JobDetailClient({
         </nav>
 
         {expired && (
-          <p role="status" className="mt-4 border-2 border-danger bg-danger-soft px-4 py-3 font-bold text-danger">
+          <p role="status" className="mt-4 rounded-md border border-danger bg-danger-soft px-4 py-3 font-bold text-danger">
             This posting has expired{job.validThrough ? ` (closed ${formatDate(job.validThrough)})` : ''}. It may already be filled.
             Check the source, or <Link href={`/jobs/${job.role}/`}>see current {roleLabels[job.role].toLowerCase()} jobs</Link>.
           </p>
@@ -91,7 +91,7 @@ export function JobDetailClient({
               href={job.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="tap inline-flex items-center border-2 border-ink bg-door px-6 py-2 text-base font-bold text-white no-underline hover:bg-door-hover"
+              className="tap inline-flex items-center rounded-md border border-door bg-door px-6 py-2 text-base font-bold text-white no-underline hover:bg-door-hover"
             >
               Apply on {job.source === 'Job Bank' ? 'Job Bank' : 'employer site'} ↗
             </a>
@@ -107,7 +107,7 @@ export function JobDetailClient({
           </div>
         )}
 
-        <section className="mt-6 border border-ink bg-surface p-5">
+        <section className="mt-6 rounded-lg border border-line bg-surface p-5">
           <h2 className="font-display text-2xl text-ink">Pay</h2>
           <div className="mt-3">
             <PayBadge
@@ -126,7 +126,7 @@ export function JobDetailClient({
         </section>
 
         {job.summary && (
-          <section className="mt-6 border border-ink bg-surface p-5">
+          <section className="mt-6 rounded-lg border border-line bg-surface p-5">
             <h2 className="font-display text-2xl text-ink">From the posting</h2>
             <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-ink-soft">{job.summary}</p>
             <p className="mt-3 text-xs text-ink-muted">

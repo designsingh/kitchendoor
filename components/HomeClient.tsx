@@ -10,7 +10,6 @@ import { ReviewTicket, TicketVenue } from '@/components/ReviewTicket';
 import { VenuePicker } from '@/components/VenuePicker';
 import { ReviewCard } from '@/components/ReviewCard';
 import { useBoard, useReviewsLive } from '@/lib/reviews-api';
-import { Doodle } from '@/components/Doodle';
 import { TapeNote } from '@/components/TapeNote';
 import { directoryMeta } from '@/lib/directory';
 import { shardOf } from '@/lib/dshash.mjs';
@@ -87,8 +86,7 @@ export function HomeClient() {
     <SiteShell>
       {/* ───────── Hero: rate your job ───────── */}
       <section id="rate" className="relative mx-auto max-w-3xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
-        <Doodle name="spike" size={52} className="pointer-events-none absolute right-4 top-6 text-ink-muted sm:right-6 sm:top-9 sm:h-auto sm:w-16" />
-        <p className="font-hand text-3xl leading-none text-door">psst. staff only.</p>
+        <p className="eyebrow text-door">psst. staff only.</p>
         <h1 className="mt-2 font-display text-[2.6rem] leading-[1.05] sm:text-6xl">
           Rate your <span className="mark-hl">restaurant job.</span>
         </h1>
@@ -102,7 +100,7 @@ export function HomeClient() {
           <li>✓ About 60 seconds</li>
         </ul>
 
-        <div className="mt-7 border-2 border-ink bg-surface p-4 sm:p-5">
+        <div className="mt-7 rounded-lg border border-line bg-surface p-4 sm:p-5">
           {venue ? (
             <p className="text-sm">
               Rating <strong>{venue.name}</strong>
@@ -135,33 +133,32 @@ export function HomeClient() {
       </section>
 
       {/* ───────── The board: real numbers, honest empties ───────── */}
-      <section aria-labelledby="board-h" className="border-y-2 border-dashed border-ink bg-surface-2">
+      <section aria-labelledby="board-h" className="border-y border-line bg-surface-2">
         <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
           <div className="flex items-end justify-between gap-3">
-            <h2 id="board-h" className="font-hand text-3xl leading-none text-ink">
+            <h2 id="board-h" className="font-display text-2xl text-ink">
               the board
             </h2>
-            <Doodle name="jar" size={48} className="text-ink-muted" />
           </div>
           <dl className="mt-4 grid grid-cols-3 gap-3 text-center">
-            <div className="border border-ink bg-surface p-3">
-              <dd className="font-display text-3xl">{board ? board.total : live === 'checking' ? '…' : 0}</dd>
+            <div className="rounded-lg border border-line bg-surface p-3">
+              <dd className="font-mono text-2xl font-bold sm:text-3xl">{board ? board.total : live === 'checking' ? '…' : 0}</dd>
               <dt className="text-xs sm:text-sm">reviews on the wall</dt>
             </div>
-            <div className="border border-ink bg-surface p-3">
-              <dd className="font-display text-3xl">{placesInBook.toLocaleString('en-CA')}</dd>
+            <div className="rounded-lg border border-line bg-surface p-3">
+              <dd className="font-mono text-2xl font-bold sm:text-3xl">{placesInBook.toLocaleString('en-CA')}</dd>
               <dt className="text-xs sm:text-sm">places in the book</dt>
             </div>
-            <div className="border border-ink bg-surface p-3">
-              <dd className="font-display text-3xl">{allJobs.length}</dd>
+            <div className="rounded-lg border border-line bg-surface p-3">
+              <dd className="font-mono text-2xl font-bold sm:text-3xl">{allJobs.length}</dd>
               <dt className="text-xs sm:text-sm">real open jobs</dt>
             </div>
           </dl>
 
           <h3 className="mt-6 font-bold uppercase tracking-wide">Recent reviews</h3>
           {recent.length === 0 ? (
-            <div className="mt-2 border-2 border-dashed border-ink-muted bg-surface p-5">
-              <p className="font-hand text-2xl leading-tight">
+            <div className="mt-2 rounded-lg border border-line bg-surface p-5">
+              <p className="font-display text-xl leading-snug">
                 the pass is clear. nobody&apos;s fired a ticket yet.
               </p>
               <p className="mt-1">
@@ -192,23 +189,21 @@ export function HomeClient() {
           Eleven quick questions, mostly one tap each. Only the four marked required matter. Skip the
           rest if they don&apos;t apply. No names, no email.
         </p>
-        <div className="relative mt-5 max-w-md border border-ink bg-surface px-5 py-5 font-mono text-sm">
-          <Doodle name="knife" size={60} className="pointer-events-none absolute -right-20 top-2 hidden -rotate-12 text-ink-muted md:block" />
-          <Doodle name="ladle" size={56} className="pointer-events-none absolute -right-16 bottom-6 hidden rotate-6 text-ink-muted md:block" />
+        <div className="relative mt-5 max-w-md rounded-md border border-line-strong bg-surface px-5 py-5 font-mono text-sm">
           <p className="text-center font-bold tracking-widest">*** 86LIST ***</p>
           <p className="text-center text-ink-muted">ORDER TICKET · ANONYMOUS</p>
-          <div className="my-3 border-t-2 border-dashed border-ink-muted" />
+          <div className="my-3 border-t border-line" />
           <ol className="space-y-1">
             {questions.map(([q, how], i) => (
               <li key={q} className="flex items-baseline gap-2">
                 <span className="w-5 shrink-0 text-ink-muted">{i + 1}.</span>
                 <span>{q}</span>
-                <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-ink-muted" />
+                <span aria-hidden className="mb-1 min-w-4 flex-1 border-b border-dotted border-line" />
                 <span className="shrink-0 text-ink-muted">{how}</span>
               </li>
             ))}
           </ol>
-          <div className="my-3 border-t-2 border-dashed border-ink-muted" />
+          <div className="my-3 border-t border-line" />
           <p className="flex justify-between font-bold">
             <span>TOTAL TIME</span>
             <span>~60 SEC</span>
@@ -218,7 +213,7 @@ export function HomeClient() {
       </section>
 
       {/* ───────── Why / trust ───────── */}
-      <section className="border-t-2 border-ink">
+      <section className="border-t border-line">
         <div className="mx-auto grid max-w-3xl gap-6 px-4 py-10 sm:grid-cols-3 sm:px-6">
           <div>
             <h3 className="font-display text-xl">Know before you go</h3>
@@ -246,11 +241,10 @@ export function HomeClient() {
       </section>
 
       {/* ───────── Jobs, lower down ───────── */}
-      <section id="jobs" className="border-t-2 border-dashed border-ink bg-surface-2">
+      <section id="jobs" className="border-t border-line bg-surface-2">
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
           <div className="flex items-center gap-3">
             <h2 className="font-display text-3xl sm:text-4xl">Jobs, if you&apos;re looking</h2>
-            <Doodle name="pan" size={48} className="hidden text-ink-muted sm:block" />
           </div>
           <p className="mt-2 max-w-2xl">
             Real, current postings across the GTA: Government of Canada Job Bank (last {maxAgeDays} days)
@@ -258,7 +252,7 @@ export function HomeClient() {
             original. Not scraped from Indeed, LinkedIn or Glassdoor. Updated {formatUpdated()}.
           </p>
           {median && (
-            <p className="mt-3 inline-block border border-ink bg-surface px-3 py-2 text-sm">
+            <p className="mt-3 inline-block rounded-md border border-line-strong bg-surface px-3 py-2 text-sm">
               <span className="mark-hl font-bold">Pay check:</span> only {statedCount} of{' '}
               {allJobs.length} postings state their pay. Median of the {median.n} hourly ranges
               posted: <strong>${median.v.toFixed(2)}/hr</strong> (Ontario minimum is $17.95).
@@ -266,7 +260,7 @@ export function HomeClient() {
           )}
 
           <div className="mt-6">
-            <Suspense fallback={<p className="border-2 border-dashed border-ink-muted p-6">Plating the openings…</p>}>
+            <Suspense fallback={<p className="rounded-lg border border-line p-6">Plating the openings…</p>}>
               <JobsBoard basePath="/" heading={null} syncUrl={false} />
             </Suspense>
           </div>

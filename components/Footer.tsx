@@ -1,10 +1,9 @@
 import Link from 'next/link';
-import { Doodle } from '@/components/Doodle';
 import { TapeNote } from '@/components/TapeNote';
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t-2 border-dashed border-ink bg-surface-2">
+    <footer className="mt-auto border-t border-line bg-surface-2">
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 text-sm sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl">
@@ -34,12 +33,8 @@ export function Footer() {
           <li><Link href="/fraud-policy/" className="tap inline-flex items-center">Report a fake job (ESA)</Link></li>
         </ul>
       </div>
-      <div className="mx-auto flex max-w-5xl items-end justify-between gap-4 px-4 pb-4 sm:px-6">
+      <div className="mx-auto flex max-w-5xl items-end justify-between gap-4 px-4 pb-6 sm:px-6">
         <TapeNote className="text-base">no ads. no names. no snitching on you. wipe down your station.</TapeNote>
-        <span className="flex shrink-0 items-end gap-1 text-ink-muted" aria-hidden>
-          <Doodle name="mop" size={44} />
-          <Doodle name="jar" size={44} />
-        </span>
       </div>
       <div className="border-t border-line px-4 py-4 text-center text-xs text-ink-muted">
         © 2026 86list · Job listings are real public postings (Job Bank and employer careers pages),

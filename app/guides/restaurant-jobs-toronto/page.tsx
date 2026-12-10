@@ -166,7 +166,7 @@ export default function RestaurantJobsGuide() {
         ]}
       />
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="text-sm font-bold uppercase tracking-wider text-door">kitchen notes · for the floor and the line</p>
+        <p className="eyebrow text-door">kitchen notes · for the floor and the line</p>
         <h1 className="mt-2 font-display text-4xl">How to get a restaurant job in Toronto</h1>
         <LastUpdated date={MODIFIED} />
         <QuickAnswer>
@@ -187,7 +187,7 @@ export default function RestaurantJobsGuide() {
           say yes. For cooks, dishwashers, servers, bartenders and hosts in Toronto and the GTA, whether you&apos;re new
           to the city or new to the industry.
         </p>
-        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+        <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
           <strong>General info, not legal advice.</strong> The rules below come from official sources, linked inline, and
           were checked on December 9, 2026. Rules change, and your situation may be different. For your case, contact the
           Employment Standards Information Centre or a lawyer.
@@ -327,7 +327,7 @@ export default function RestaurantJobsGuide() {
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {chains.map((c) => (
-                <div key={c.brand} className="border-2 border-ink bg-surface p-4">
+                <div key={c.brand} className="rounded-lg border border-line bg-surface p-4">
                   <h4 className="font-display text-lg">{c.brand}</h4>
                   <ul className="mt-2 space-y-2 text-sm">
                     {c.locations.map((l) => (
@@ -347,13 +347,13 @@ export default function RestaurantJobsGuide() {
         )}
 
         <div className="ticket mt-8 p-5">
-          <p className="text-sm font-bold uppercase tracking-wider text-door">worked somewhere? tell the next person</p>
+          <p className="eyebrow text-door">worked somewhere? tell the next person</p>
           <p className="mt-3">
             Rate a place you&apos;ve worked, anonymously, in about 60 seconds. No sign-up, no name. Your ticket helps
             the next cook, server or bartender decide before they say yes.
           </p>
           <p className="mt-4">
-            <Link href="/#rate" className="tap inline-flex items-center border-2 border-ink bg-ink px-4 py-2 font-bold text-cream no-underline hover:bg-door">Rate a job (60 sec) →</Link>
+            <Link href="/#rate" className="tap inline-flex items-center rounded-md border border-door bg-door px-4 py-2 font-bold text-white no-underline hover:bg-door-hover">Rate a job (60 sec) →</Link>
           </p>
         </div>
 

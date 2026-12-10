@@ -1,14 +1,14 @@
 import { SourceCapture } from '@/components/SourceCapture';
 import type { Metadata } from "next";
 import { robotsFor, SITE_URL } from "@/lib/site";
-import { Special_Elite, IBM_Plex_Mono, Caveat } from "next/font/google";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
-// Typewriter for big type, plain mono for everything you read, marker for the odd scribble.
-const specialElite = Special_Elite({
-  variable: "--font-elite",
+// One clean sans for everything you read; Plex Mono only for numbers and data (pay, ratings, counts, job meta).
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: "400",
+  weight: ["400", "500", "700"],
   display: "swap",
 });
 
@@ -17,15 +17,6 @@ const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "700"],
   display: "swap",
-});
-
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  // decorative scribbles only: don't let a 75KB font compete with the page's critical resources
-  display: "swap",
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -43,7 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${specialElite.variable} ${plexMono.variable} ${caveat.variable} h-full`}
+      className={`${inter.variable} ${plexMono.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-cream text-ink antialiased">
         <SourceCapture />

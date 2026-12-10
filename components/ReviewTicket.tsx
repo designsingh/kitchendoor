@@ -55,7 +55,7 @@ function Choice({
         className="peer sr-only"
       />
       <span
-        className="tap flex h-full w-full select-none items-center justify-center border border-ink bg-surface px-3 py-2 text-center text-sm font-medium text-ink no-underline peer-checked:bg-ink peer-checked:text-cream peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-door"
+        className="tap flex h-full w-full select-none items-center justify-center rounded-md border border-line-strong bg-surface px-3 py-2 text-center text-sm font-medium text-ink no-underline peer-checked:border-door peer-checked:bg-door peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-door"
       >
         {children}
       </span>
@@ -133,7 +133,7 @@ export function ReviewTicket({
   if (state === 'sent') {
     return (
       <div className="ticket p-6 sm:p-8" role="status">
-        <p className="font-hand text-3xl text-door">order up!</p>
+        <p className="font-display text-2xl text-door">order up!</p>
         <h3 className="mt-1 font-display text-3xl">Heard, chef. Your ticket&apos;s in.</h3>
         <p className="mt-3 max-w-prose">
           Thanks. A person reads every review before it goes on the wall, so it won&apos;t show up
@@ -156,7 +156,7 @@ export function ReviewTicket({
           <button
             type="button"
             onClick={onChangePlace}
-            className="tap mt-6 border border-ink bg-surface px-4 font-bold hover:bg-door-soft"
+            className="tap mt-6 rounded-md border border-line-strong bg-surface px-4 font-bold hover:bg-door-soft"
           >
             Rate another place
           </button>
@@ -168,7 +168,7 @@ export function ReviewTicket({
   return (
     <form onSubmit={onSubmit} noValidate className="ticket" aria-labelledby={headingId ?? `${uid}-h`}>
       {/* ticket header */}
-      <div className="border-b-2 border-dashed border-ink-muted bg-surface-2 px-4 py-3 text-sm sm:px-6">
+      <div className="border-b border-line bg-surface-2 px-4 py-3 text-sm sm:px-6">
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="font-bold uppercase tracking-wide">Order ticket · 60 sec</p>
           <p className="text-ink-muted">Server: nobody (anonymous)</p>
@@ -252,7 +252,7 @@ export function ReviewTicket({
                 onChange={() => set('overall', n)}
                 className="[&>span]:h-14 [&>span]:text-xl"
               >
-                <span aria-hidden>{n}★</span>
+                <span aria-hidden className="font-mono">{n}★</span>
                 <span className="sr-only">{n} out of 5</span>
               </Choice>
             ))}
@@ -276,7 +276,7 @@ export function ReviewTicket({
                   checked={d[rq.key] === n}
                   onChange={() => set(rq.key, n as never)}
                 >
-                  {n}
+                  <span className="font-mono">{n}</span>
                 </Choice>
               ))}
             </div>
@@ -319,7 +319,7 @@ export function ReviewTicket({
                 value={d.wage}
                 onChange={(e) => set('wage', e.target.value)}
                 placeholder="e.g. 17.60"
-                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
               />
             </label>
             <label className="block text-sm font-bold">
@@ -333,7 +333,7 @@ export function ReviewTicket({
                 value={d.tipsShift}
                 onChange={(e) => set('tipsShift', e.target.value)}
                 placeholder="e.g. 85"
-                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
               />
             </label>
             <label className="block text-sm font-bold">
@@ -347,7 +347,7 @@ export function ReviewTicket({
                 value={d.tipout}
                 onChange={(e) => set('tipout', e.target.value)}
                 placeholder="e.g. 3"
-                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
               />
             </label>
             <label className="block text-sm font-bold">
@@ -361,7 +361,7 @@ export function ReviewTicket({
                 value={d.year}
                 onChange={(e) => set('year', e.target.value)}
                 placeholder={String(new Date().getFullYear())}
-                className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+                className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
               />
             </label>
           </div>
@@ -372,7 +372,7 @@ export function ReviewTicket({
         </fieldset>
 
         {/* optional: tips and pay details (one tap each, skip freely) */}
-        <fieldset className="border border-dashed border-ink-muted p-3 sm:p-4">
+        <fieldset className="rounded-lg border border-line bg-surface-2/40 p-3 sm:p-4">
           <legend className="px-1 text-base font-bold text-ink">
             Tips and pay details
             <span className="ml-2 text-xs font-normal text-ink-muted">(optional: skip any or all)</span>
@@ -416,7 +416,7 @@ export function ReviewTicket({
                       value={d.trialHours}
                       onChange={(e) => set('trialHours', e.target.value)}
                       placeholder="e.g. 4"
-                      className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+                      className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
                     />
                   </label>
                 )}
@@ -459,7 +459,7 @@ export function ReviewTicket({
             value={d.text}
             onChange={(e) => set('text', e.target.value)}
             placeholder={'What happened, not what you think of someone.\nSay "the GM", not their name.'}
-            className="w-full border border-ink bg-surface px-3 py-3 text-base text-ink placeholder:text-ink-muted"
+            className="w-full rounded-md border border-line-strong bg-surface px-3 py-3 text-base text-ink placeholder:text-ink-muted"
             aria-describedby={`${uid}-text-help`}
           />
           <p id={`${uid}-text-help`} className="mt-1 flex flex-wrap justify-between gap-2 text-xs text-ink-muted">
@@ -482,7 +482,7 @@ export function ReviewTicket({
         </div>
 
         {/* anonymity + own-experience */}
-        <div className="border-2 border-dashed border-ink-muted bg-door-soft/50 p-4 text-sm">
+        <div className="rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
           <p className="font-bold">Anonymous, for real.</p>
           <p className="mt-1">
             We don&apos;t ask for your name, email or an account, and we publish nothing but what
@@ -508,12 +508,12 @@ export function ReviewTicket({
         {/* submit */}
         <div>
           {tried && missing.length > 0 && (
-            <p role="alert" className="mb-3 border-2 border-danger bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
+            <p role="alert" className="mb-3 rounded-md border border-danger bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
               Still need: {missing.join(', ')}.
             </p>
           )}
           {state === 'error' && (
-            <p role="alert" className="mb-3 border-2 border-danger bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
+            <p role="alert" className="mb-3 rounded-md border border-danger bg-danger-soft px-3 py-2 text-sm font-medium text-danger">
               {errMsg} Don&apos;t sweat it, your answers are still on the ticket.
             </p>
           )}
@@ -522,7 +522,7 @@ export function ReviewTicket({
             <button
               type="submit"
               disabled={state === 'sending'}
-              className="tap w-full border-2 border-ink bg-door px-6 py-3 text-lg font-bold text-white hover:bg-door-hover disabled:opacity-60 sm:w-auto"
+              className="tap w-full rounded-md border border-door bg-door px-6 py-3 text-lg font-bold text-white hover:bg-door-hover disabled:opacity-60 sm:w-auto"
             >
               {state === 'sending' ? 'Firing the ticket…' : 'Fire the ticket'}
             </button>
@@ -533,12 +533,12 @@ export function ReviewTicket({
               <button
                 type="submit"
                 aria-disabled="true"
-                className="tap w-full cursor-not-allowed border-2 border-dashed border-ink-muted bg-surface-2 px-6 py-3 text-lg font-bold text-ink-muted sm:w-auto"
+                className="tap w-full cursor-not-allowed rounded-lg border border-line bg-surface-2 px-6 py-3 text-lg font-bold text-ink-muted sm:w-auto"
               >
                 Reviews open soon
               </button>
               <p className="mt-2 text-sm" role="status">
-                <span className="font-hand text-xl text-door">heads up:</span> reviews aren&apos;t
+                <span className="font-bold text-door">heads up:</span> reviews aren&apos;t
                 open yet, so nothing you tick here is sent or saved. Have a look around; we&apos;ll
                 flip the switch soon.
               </p>
@@ -554,7 +554,6 @@ export function ReviewTicket({
           </p>
         </div>
       </div>
-      <div className="ticket-tear" aria-hidden />
     </form>
   );
 }

@@ -18,7 +18,7 @@ export default function TakedownPage() {
   return (
     <SiteShell>
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">got a problem with a ticket?</p>
+        <p className="eyebrow text-door">got a problem with a ticket?</p>
         <h1 className="mt-2 font-display text-4xl">Takedowns &amp; contact</h1>
         <p className="mt-4 text-lg">
           If a review about your place, or about you, breaks our <Link href="/house-rules/">house rules</Link>, tell us and a person will read it. This is how.

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { SiteShell } from '@/components/SiteShell';
-import { Doodle } from '@/components/Doodle';
 import { directoryMeta, DS_DATASET_URL, DS_HOW_URL, DS_LICENCE_URL, KIND_LABEL } from '@/lib/directory';
 import { pageMeta } from '@/lib/site';
 
@@ -20,9 +19,8 @@ export default function PlacesIndex() {
   return (
     <SiteShell>
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
-        <header className="relative border-2 border-ink bg-surface p-5 sm:p-6">
-          <Doodle name="bell" size={56} className="pointer-events-none absolute right-3 top-3 hidden text-ink-muted opacity-60 sm:block" />
-          <p className="font-hand text-2xl leading-none text-door">the whole book</p>
+        <header className="relative rounded-lg border border-line bg-surface p-5 sm:p-6">
+          <p className="eyebrow text-door">the whole book</p>
           <h1 className="mt-1 font-display text-3xl sm:text-4xl">Every place that feeds Toronto</h1>
           <p className="mt-2">
             {m.total.toLocaleString('en-CA')} restaurants, cafés, bars, bakeries and banquet halls from the City of Toronto&apos;s DineSafe list. Pick a postal
@@ -34,7 +32,7 @@ export default function PlacesIndex() {
         </header>
 
         {m.total === 0 ? (
-          <p className="mt-6 border-2 border-dashed border-ink-muted bg-surface p-5">The directory is empty right now. Search from the home page.</p>
+          <p className="mt-6 rounded-lg border border-line bg-surface p-5">The directory is empty right now. Search from the home page.</p>
         ) : (
           <>
             <section className="mt-8" aria-labelledby="areas-h">

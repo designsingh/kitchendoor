@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { SiteShell } from '@/components/SiteShell';
 import { JsonLd } from '@/components/JsonLd';
 import { TapeNote } from '@/components/TapeNote';
-import { Doodle } from '@/components/Doodle';
 import { breadcrumbLd } from '@/lib/jsonld';
 import { abs, pageMeta } from '@/lib/site';
 import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
@@ -214,7 +213,7 @@ export default function TipOutGuide() {
         ]}
       />
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">kitchen notes · for the floor and the line</p>
+        <p className="eyebrow text-door">kitchen notes · for the floor and the line</p>
         <h1 className="mt-2 font-display text-4xl">Tip-out in Ontario</h1>
         <LastUpdated date={MODIFIED} />
         <QuickAnswer>
@@ -233,7 +232,7 @@ export default function TipOutGuide() {
           What tip-out is, how tip pools work, and what Ontario&apos;s Employment Standards Act says about who can take a
           share of your tips. Written for servers, bartenders and cooks in Toronto and the GTA.
         </p>
-        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+        <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
           <strong>General info, not legal advice.</strong> The legal parts below come from the Government of
           Ontario&apos;s own guide to the Employment Standards Act, linked inline, and were checked on December 9, 2026.
           Rules change, and your situation may be different (for example if you&apos;re in a union). For your case,
@@ -317,7 +316,6 @@ export default function TipOutGuide() {
 
         <div className="mt-10 flex items-end justify-between gap-3">
           <h2 id="law" className="font-display text-3xl">What the law says: tip-out FAQ</h2>
-          <span className="shrink-0 text-ink-muted" aria-hidden><Doodle name="spike" size={40} /></span>
         </div>
         {faqs.map((f) => (
           <section key={f.q} className="mt-6">
@@ -358,13 +356,13 @@ export default function TipOutGuide() {
           <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage</Link>: tips don&apos;t count toward it.
         </p>
         <div className="ticket mt-6 p-5">
-          <p className="font-hand text-3xl leading-none text-door">worked somewhere? tell the next person</p>
+          <p className="eyebrow text-door">worked somewhere? tell the next person</p>
           <p className="mt-3">
             Rate a place you&apos;ve worked, anonymously, in about 60 seconds. The review ticket asks about wage, tips and
             tip-out (all optional). No sign-up, no name.
           </p>
           <p className="mt-4">
-            <Link href="/#rate" className="tap inline-flex items-center border-2 border-ink bg-ink px-4 py-2 font-bold text-cream no-underline hover:bg-door">Rate a job (60 sec) →</Link>
+            <Link href="/#rate" className="tap inline-flex items-center rounded-md border border-door bg-door px-4 py-2 font-bold text-white no-underline hover:bg-door-hover">Rate a job (60 sec) →</Link>
           </p>
         </div>
 

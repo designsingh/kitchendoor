@@ -15,7 +15,7 @@ export default function HouseRulesPage() {
   return (
     <SiteShell>
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">read this before you post</p>
+        <p className="eyebrow text-door">read this before you post</p>
         <h1 className="mt-2 font-display text-4xl">House rules</h1>
         <p className="mt-4 text-lg">
           86list is a place for workers to share what a job is really like. It only works if it is

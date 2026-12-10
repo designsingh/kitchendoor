@@ -44,10 +44,10 @@ export function ShareReceipt({ venueId, venueName }: { venueId: string | null; v
 
   return (
     <section aria-label="Share your ticket" className="mt-6">
-      <div className="max-w-sm border border-ink bg-surface px-5 py-4 font-mono text-sm">
+      <div className="max-w-sm rounded-md border border-line-strong bg-surface px-5 py-4 font-mono text-sm">
         <p className="text-center font-bold tracking-widest">*** 86LIST ***</p>
         <p className="text-center text-ink-muted">RECEIPT · ANONYMOUS</p>
-        <div className="my-2 border-t-2 border-dashed border-ink-muted" />
+        <div className="my-2 border-t border-line" />
         <p className="font-bold">I LEFT A TICKET</p>
         <p className="flex justify-between gap-3">
           <span className="text-ink-muted">PLACE</span>
@@ -57,7 +57,7 @@ export function ShareReceipt({ venueId, venueName }: { venueId: string | null; v
           <span className="text-ink-muted">WHEN</span>
           <span>{month}</span>
         </p>
-        <div className="my-2 border-t-2 border-dashed border-ink-muted" />
+        <div className="my-2 border-t border-line" />
         <p className="text-center text-ink-muted">YOUR TURN. 86LIST.CA</p>
       </div>
 
@@ -74,11 +74,11 @@ export function ShareReceipt({ venueId, venueName }: { venueId: string | null; v
       </label>
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" onClick={share} className="tap border-2 border-ink bg-door px-5 font-bold text-white hover:bg-door-hover">
+        <button type="button" onClick={share} className="tap rounded-md border border-door bg-door px-5 font-bold text-white hover:bg-door-hover">
           {canShare ? 'Share this' : 'Copy link to share'}
         </button>
         {canShare && (
-          <button type="button" onClick={copy} className="tap border-2 border-ink bg-surface px-5 font-bold hover:bg-door-soft">
+          <button type="button" onClick={copy} className="tap rounded-md border border-line-strong bg-surface px-5 font-bold hover:bg-door-soft">
             Copy link
           </button>
         )}
