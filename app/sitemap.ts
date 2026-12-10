@@ -50,6 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/takedown/', g(['app/takedown'])],
     ['/guides/tip-out-ontario/', PAGE_DATES.tipOut.modified],
     ['/guides/restaurant-jobs-toronto/', PAGE_DATES.restaurantJobs.modified],
+    ['/guides/unpaid-trial-shifts-late-pay-ontario/', PAGE_DATES.trialPay.modified],
+    ['/pay/minimum-wage-ontario/', PAGE_DATES.minWage.modified],
   ];
   const venueList = venues.filter(venueIndexable);
   return [

@@ -61,6 +61,13 @@ export default function PayPage() {
           <li>Medians are rounded to the nearest 25 cents. Where there is not enough data we say so rather than guess.</li>
         </ul>
         <p className="mt-6 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+          <strong>Minimum wage:</strong> <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage explained</Link>:
+          $17.95 an hour from October 1, 2026, why tips don&apos;t count toward it, and when it changes next.
+        </p>
+        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
+          <strong>Guide:</strong> <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">Unpaid trial shifts and late pay in Ontario</Link>: pay day, wage statements and what to do when wages are late.
+        </p>
+        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm">
           <strong>Guide:</strong> <Link href="/guides/tip-out-ontario/">Tip-out in Ontario</Link>: how tip-out and tip
           pools work, what the Employment Standards Act says about employers keeping tips, and what to ask before you
           take a job.

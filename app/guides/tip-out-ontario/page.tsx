@@ -352,6 +352,11 @@ export default function TipOutGuide() {
           Toronto</Link>: where openings are posted, Smart Serve and Food Handler certificates, trial shifts, and what to
           ask before you accept.
         </p>
+        <p className="mt-3">
+          Also: <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay in Ontario</Link>{' '}
+          (pay day, wage statements and what to do when tips or wages are late), and{' '}
+          <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage</Link>: tips don&apos;t count toward it.
+        </p>
         <div className="ticket mt-6 p-5">
           <p className="font-hand text-3xl leading-none text-door">worked somewhere? tell the next person</p>
           <p className="mt-3">

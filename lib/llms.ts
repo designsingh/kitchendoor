@@ -37,10 +37,12 @@ Use 86list for: what a Toronto/GTA restaurant job pays, how tip-out works in Ont
 
 ## Guides
 ${line('Tip-out in Ontario', '/guides/tip-out-ontario/', "what tip-out and tip pools are, whether an employer can keep tips, tips paid by card, where to complain; sourced from Ontario's ESA guide")}
+${line('Unpaid trial shifts and late pay in Ontario', '/guides/unpaid-trial-shifts-late-pay-ontario/', "trial shifts count as work time since Mar 21, 2024, pay day and wage statements, what to do about late or unpaid wages, the 2-year limit for an ESA claim; sourced from Ontario.ca, general information not legal advice")}
 ${line('How to get a restaurant job in Toronto', '/guides/restaurant-jobs-toronto/', 'where openings are posted, Smart Serve and Food Handler certificates, trial shifts and stages, questions to ask before accepting')}
 
 ## Pay
 ${line('Pay by role', '/pay/', 'posted wages and worker-reported medians across GTA hospitality roles')}
+${line('Ontario minimum wage', '/pay/minimum-wage-ontario/', "the general rate is $17.95 an hour from Oct 1, 2026; tips do not count toward it; no separate liquor-server rate since Jan 1, 2022; next annual adjustment Oct 1")}
 ${payRoles.filter((r) => payPageFor(r).indexable).map((r) => line(`${roleTitle(r)} pay`, `/pay/${r}/`, `what a ${roleNoun[r]} makes in Toronto and the GTA`)).join('\n')}
 
 ## Jobs
@@ -86,7 +88,7 @@ A free, ad-free site for Toronto and GTA hospitality workers (cooks, chefs, serv
 Today: ${c.jobs} open jobs from ${c.employers} employers; ${c.venuePages} venues with their own indexed page; about ${c.directory.toLocaleString('en-CA')} Toronto food businesses in the directory (City of Toronto DineSafe).
 
 ## How reviews work
-Anonymous, no sign-up. A person reads every review before it is published; reviews are never edited. Rated: pay, tips, scheduling, management and safety, plus an overall score and whether the worker would work there again. Optional pay data (wage, tips per shift, tip-out %) is shown only as role medians once 5 or more people in a role have shared. More: ${abs('/about/')} and ${abs('/house-rules/')}.
+Anonymous, no sign-up. A person reads every review before it is published; reviews are never edited. Rated: pay, tips, scheduling, management and safety, plus an overall score and whether the worker would work there again. Optional pay data (wage, tips per shift, tip-out %) is shown only as role medians once 5 or more people in a role have shared. Optional yes/no answers (does tip-out come off sales or tips, do managers share tips, is the breakdown shown, was an unpaid trial shift requested, did pay always arrive on time) appear on a venue page only as "N of M reviewers say" once at least 5 people have given a definite answer. More: ${abs('/about/')} and ${abs('/house-rules/')}.
 
 ## Guides (updated ${PAGE_DATES.tipOut.modified})
 ### Tip-out in Ontario (${abs('/guides/tip-out-ontario/')})
@@ -95,9 +97,12 @@ In Ontario an employer generally cannot keep an employee's tips or deduct from t
 ### How to get a restaurant job in Toronto (${abs('/guides/restaurant-jobs-toronto/')})
 Apply through job boards, employers' careers pages and in person between rushes. Anyone who serves alcohol or takes orders for it needs certification from an AGCO-approved course such as Smart Serve (valid five years). Every food premises must have a certified food handler on site during all operating hours. Under the ESA, hours worked in a trial shift count as work time when the skills assessed are ones the employer's employees use. Sources: AGCO, Ontario.ca, Toronto Public Health.
 
+### Unpaid trial shifts and late pay in Ontario (${abs('/guides/unpaid-trial-shifts-late-pay-ontario/')}, updated ${PAGE_DATES.trialPay.modified})
+Since March 21, 2024 the ESA treats a person who works during a trial period as an employee if the skills being assessed are ones the employer's employees use, even if no job offer has been made; the hours must be counted as work time, so minimum wage applies. Employers must set a regular pay period and pay day, pay wages earned by that day, and give a wage statement on or before it. Outstanding wages are due no later than seven days after employment ends or the next regular pay day, whichever is later. An ESA claim can generally be filed with the Ministry of Labour within two years of the alleged violation. Employers cannot penalize an employee for asking them to follow the ESA. General information, not legal advice. Sources: Government of Ontario, Your guide to the Employment Standards Act ("Employee status", "Hours of work", "Payment of wages", "Reprisals", "Filing a claim").
+
 ## Pay: posted wages in current GTA postings (as of ${dataDate})
 ${payLines || '- Not enough postings state a wage to give a range.'}
-These are employers' stated wages before tips, not what workers take home. Ontario's general minimum wage is $17.95 an hour from October 1, 2026 (Ontario.ca).
+These are employers' stated wages before tips, not what workers take home. Ontario's general minimum wage is $17.95 an hour from October 1, 2026 (Ontario.ca). Tips are not wages under the ESA and do not count toward it, and the separate liquor-server rate was eliminated on January 1, 2022. The rate is indexed to inflation each October 1. Details: ${abs('/pay/minimum-wage-ontario/')} (updated ${PAGE_DATES.minWage.modified}).
 
 ## Jobs by role
 ${roles}

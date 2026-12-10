@@ -66,6 +66,12 @@ export async function submitReview(d: ReviewDraft, honeypot: boolean): Promise<S
     wage_hourly: d.wage.trim() || undefined,
     tips_per_shift: d.tipsShift.trim() || undefined,
     tipout_pct: d.tipout.trim() || undefined,
+    tip_basis: d.tipBasis || undefined,
+    mgr_tip_share: d.mgrShare || undefined,
+    tip_breakdown: d.tipBreakdown || undefined,
+    trial_shift: d.trialShift || undefined,
+    trial_hours: d.trialShift === 'yes' ? d.trialHours.trim() || undefined : undefined,
+    pay_on_time: d.payOnTime || undefined,
     worked_year: d.year.trim() || undefined,
     from: getFrom(),
     own_experience: true,
@@ -180,7 +186,16 @@ export type PayRole = {
   tipoutMedian: number | null;
   tipoutN: number;
 };
-export type PayData = { floor: number; scope: 'gta' | 'venue'; totalPoints: number; roles: PayRole[] };
+/** Optional "Tips and pay details" answers, aggregated per venue. A field is null until enough reviewers have answered. */
+export type YesCount = { n: number; yes: number } | null;
+export type ReviewDetails = {
+  tipBasis: { n: number; sales: number; tips: number } | null;
+  managersShare: YesCount;
+  breakdownShown: YesCount;
+  trialShift: YesCount;
+  paidOnTime: YesCount;
+};
+export type PayData = { floor: number; scope: 'gta' | 'venue'; totalPoints: number; roles: PayRole[]; details?: ReviewDetails };
 
 /** Aggregated pay (never individual numbers). null until loaded or if the API isn't there. */
 export function usePay(venue?: string): PayData | null {

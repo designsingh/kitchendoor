@@ -23,10 +23,12 @@ export function ExploreLinks() {
           <ul className="mt-2 space-y-1">
             <li><Link href="/guides/tip-out-ontario/" className="tap inline-flex items-center">Tip-out in Ontario: how it works and what the law says</Link></li>
             <li><Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">How to get a restaurant job in Toronto</Link></li>
+            <li><Link href="/guides/unpaid-trial-shifts-late-pay-ontario/" className="tap inline-flex items-center">Unpaid trial shifts and late pay in Ontario</Link></li>
           </ul>
           <h2 className="mt-5 font-display text-xl">Pay by role</h2>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
             <li><Link href="/pay/" className="tap inline-flex items-center font-bold">All roles</Link></li>
+            <li><Link href="/pay/minimum-wage-ontario/" className="tap inline-flex items-center">Ontario minimum wage</Link></li>
             {pay.map((r) => (
               <li key={r}><Link href={`/pay/${r}/`} className="tap inline-flex items-center">{roleTitle(r)} pay</Link></li>
             ))}

@@ -271,6 +271,11 @@ export default function RestaurantJobsGuide() {
           time. Training required by the employer or by law is also counted as work time.{' '}
           <Ext href={ESA_HOURS}>Ontario.ca: Hours of work ↗</Ext>
         </p>
+        <p className="mt-3">
+          More on trial shifts, pay day and what to do about late or unpaid wages:{' '}
+          <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay in Ontario</Link>.
+          What the wage floor is: <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage</Link>.
+        </p>
 
         <h2 id="ask" className="mt-10 font-display text-2xl">Questions to ask before you accept</h2>
         <p className="mt-3">Ask at the interview or before your first shift, and get the answers in writing if you can:</p>
