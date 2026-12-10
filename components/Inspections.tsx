@@ -11,7 +11,7 @@ const SEV: Record<string, string> = { C: 'crucial', S: 'significant', M: 'minor'
 function Row({ i }: { i: DsInspection }) {
   const st = STATUS[i.s] ?? { label: i.s, cls: 'bg-surface-2 text-ink' };
   return (
-    <li className="border border-line bg-surface p-3">
+    <li className="rounded-md border border-line bg-surface p-3">
       <p className="flex flex-wrap items-center gap-2">
         <time className="font-bold" dateTime={i.d}>{fmtDate(i.d)}</time>
         <span className={`px-2 py-0.5 text-xs font-bold ${st.cls}`}>{st.label}</span>

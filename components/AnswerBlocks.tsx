@@ -7,7 +7,7 @@ const fmtDate = (d: string) => {
  *  on its own. Keep it factual: every claim must be in the page below it or come from a linked official source. */
 export function QuickAnswer({ children }: { children: React.ReactNode }) {
   return (
-    <section aria-labelledby="quick-answer" className="mt-5 border border-line bg-surface p-4">
+    <section aria-labelledby="quick-answer" className="mt-5 rounded-lg border border-line bg-surface p-4">
       <h2 id="quick-answer" className="text-sm font-bold uppercase tracking-wider text-door">Quick answer</h2>
       <div className="mt-2 space-y-2">{children}</div>
     </section>

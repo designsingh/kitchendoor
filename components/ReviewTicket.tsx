@@ -372,7 +372,7 @@ export function ReviewTicket({
         </fieldset>
 
         {/* optional: tips and pay details (one tap each, skip freely) */}
-        <fieldset className="border border-dashed border-ink-muted p-3 sm:p-4">
+        <fieldset className="rounded-lg border border-line bg-surface-2/40 p-3 sm:p-4">
           <legend className="px-1 text-base font-bold text-ink">
             Tips and pay details
             <span className="ml-2 text-xs font-normal text-ink-muted">(optional: skip any or all)</span>
@@ -416,7 +416,7 @@ export function ReviewTicket({
                       value={d.trialHours}
                       onChange={(e) => set('trialHours', e.target.value)}
                       placeholder="e.g. 4"
-                      className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+                      className="mt-1 w-full rounded-md border border-line-strong bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
                     />
                   </label>
                 )}

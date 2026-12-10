@@ -61,7 +61,7 @@ export function VenueDetailClient({ venue, venueJobs, facts = [] }: { venue: Ven
         </header>
 
         {facts.length > 0 && (
-          <section className="mt-5 border border-line bg-surface p-4" aria-labelledby="venue-facts">
+          <section className="mt-5 rounded-lg border border-line bg-surface p-4" aria-labelledby="venue-facts">
             <h2 id="venue-facts" className="font-display text-xl">Working at {venue.name}: what we know</h2>
             <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
               {facts.map((f) => (

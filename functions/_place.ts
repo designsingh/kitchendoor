@@ -35,7 +35,7 @@ export function inspectionHtml(i: DsInspection): string {
         .map(([t, v]) => `<li>${esc(t)}${v ? ` <span class="whitespace-nowrap text-xs text-ink-muted">(${SEV[v]})</span>` : ''}</li>`)
         .join('')}</ul>`
     : `<p class="mt-2 text-sm text-ink-muted">No infractions listed for this visit.</p>`;
-  return `<li class="border border-line bg-surface p-3"><p class="flex flex-wrap items-center gap-2"><time class="font-bold" datetime="${i.d}">${fmtDate(i.d)}</time><span class="px-2 py-0.5 text-xs font-bold ${st.cls}">${esc(st.label)}</span>${i.o ? `<span class="text-xs text-ink-muted">Outcome on record: ${esc(i.o)}</span>` : ''}</p>${list}</li>`;
+  return `<li class="rounded-md border border-line bg-surface p-3"><p class="flex flex-wrap items-center gap-2"><time class="font-bold" datetime="${i.d}">${fmtDate(i.d)}</time><span class="px-2 py-0.5 text-xs font-bold ${st.cls}">${esc(st.label)}</span>${i.o ? `<span class="text-xs text-ink-muted">Outcome on record: ${esc(i.o)}</span>` : ''}</p>${list}</li>`;
 }
 
 export const attribution = () =>

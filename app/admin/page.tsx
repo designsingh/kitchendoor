@@ -129,7 +129,7 @@ export default function AdminPage() {
               {r.worked_year ? ` · year ${r.worked_year}` : ''}
               {r.src ? ` · from=${r.src}` : ''}
             </p>
-            <p className="mt-1 border border-dashed border-ink-muted px-2 py-1">
+            <p className="mt-1 rounded-md border border-line bg-surface-2/40 px-2 py-1">
               <span className="font-bold">Tips and pay details (optional, aggregates only):</span>{' '}
               {r.tip_basis == null && r.mgr_tip_share == null && r.tip_breakdown == null && r.trial_shift == null && r.pay_on_time == null
                 ? 'skipped'

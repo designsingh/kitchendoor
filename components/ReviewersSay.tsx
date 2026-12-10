@@ -19,7 +19,7 @@ export function ReviewersSay({ data }: { data: PayData | null }) {
   if (d.paidOnTime) items.push(`${d.paidOnTime.yes} of ${d.paidOnTime.n} reviewers say pay always arrived on time`);
   if (items.length === 0) return null;
   return (
-    <div className="mt-4 border border-ink bg-surface p-4" data-testid="reviewers-say">
+    <div className="mt-4 rounded-lg border border-line bg-surface p-4" data-testid="reviewers-say">
       <h3 className="font-display text-xl">Reviewers say</h3>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
         {items.map((t) => (

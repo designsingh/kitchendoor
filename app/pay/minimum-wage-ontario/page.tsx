@@ -196,7 +196,7 @@ export default function MinimumWagePage() {
         ]}
       />
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">the floor under every shift</p>
+        <p className="eyebrow text-door">the floor under every shift</p>
         <h1 className="mt-2 font-display text-4xl">Ontario minimum wage for restaurant, bar and cafe workers</h1>
         <LastUpdated date={MODIFIED} />
         <QuickAnswer>
@@ -215,7 +215,7 @@ export default function MinimumWagePage() {
           What the wage floor is, what it means if you work for tips, and what to do if your cheque comes in under it.
           Written for cooks, servers, bartenders, hosts and baristas in Toronto and the GTA.
         </p>
-        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm" data-testid="not-legal-advice">
+        <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm" data-testid="not-legal-advice">
           <strong>General information, not legal advice.</strong> Everything below summarizes the Government of
           Ontario&apos;s own pages, linked inline, and was checked on December 10, 2026. Some jobs are exempt from or have
           special rules under the Employment Standards Act. For your own situation, contact the Employment Standards
@@ -225,12 +225,12 @@ export default function MinimumWagePage() {
         <h2 className="mt-10 font-display text-2xl">Ontario minimum wage rates</h2>
         <p className="mt-3 text-sm text-ink-muted">Each rate runs from October 1 to September 30. Source: Ontario.ca.</p>
         <div className="mt-3 overflow-x-auto">
-          <table className="w-full border border-ink text-left text-sm">
+          <table className="w-full overflow-hidden rounded-lg border border-line text-left text-sm">
             <thead className="bg-surface-2">
               <tr>
-                <th className="border-b border-ink px-3 py-2 font-bold">Period</th>
-                <th className="border-b border-ink px-3 py-2 font-bold">General</th>
-                <th className="border-b border-ink px-3 py-2 font-bold">Student (under 18)</th>
+                <th className="border-b border-line px-3 py-2 font-bold">Period</th>
+                <th className="border-b border-line px-3 py-2 font-bold">General</th>
+                <th className="border-b border-line px-3 py-2 font-bold">Student (under 18)</th>
               </tr>
             </thead>
             <tbody>

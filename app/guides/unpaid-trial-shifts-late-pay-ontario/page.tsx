@@ -252,7 +252,7 @@ export default function UnpaidTrialShiftsLatePayGuide() {
         ]}
       />
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <p className="font-hand text-3xl leading-none text-door">kitchen notes · when the cheque is wrong</p>
+        <p className="eyebrow text-door">kitchen notes · when the cheque is wrong</p>
         <h1 className="mt-2 font-display text-4xl">Unpaid trial shifts and late pay in Ontario</h1>
         <LastUpdated date={MODIFIED} />
         <QuickAnswer>
@@ -272,7 +272,7 @@ export default function UnpaidTrialShiftsLatePayGuide() {
           What the law says about trial shifts and stages, when you have to be paid, and what you can do when the money
           doesn&apos;t show up. Written for cooks, servers, bartenders and hosts in Toronto and the GTA.
         </p>
-        <p className="mt-4 border-2 border-dashed border-ink bg-door-soft/50 p-4 text-sm" data-testid="not-legal-advice">
+        <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm" data-testid="not-legal-advice">
           <strong>General information, not legal advice.</strong> The legal parts below summarize the Government of
           Ontario&apos;s own guide to the Employment Standards Act, linked inline, and were checked on December 10, 2026.
           Rules change, exceptions exist, and your situation may be different (for example if you&apos;re in a union or work
@@ -385,12 +385,12 @@ export default function UnpaidTrialShiftsLatePayGuide() {
           <Link href="/pay/">pay by role</Link>.
         </p>
         <div className="ticket mt-6 p-5">
-          <p className="font-hand text-3xl leading-none text-door">worked somewhere? tell the next person</p>
+          <p className="eyebrow text-door">worked somewhere? tell the next person</p>
           <p className="mt-3">
             Rate a place you&apos;ve worked, anonymously, in about 60 seconds. No sign-up, no name.
           </p>
           <p className="mt-4">
-            <Link href="/#rate" className="tap inline-flex items-center border-2 border-ink bg-ink px-4 py-2 font-bold text-cream no-underline hover:bg-door">Rate a job (60 sec) →</Link>
+            <Link href="/#rate" className="tap inline-flex items-center rounded-md border border-door bg-door px-4 py-2 font-bold text-white no-underline hover:bg-door-hover">Rate a job (60 sec) →</Link>
           </p>
         </div>
 
