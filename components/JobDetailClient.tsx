@@ -10,6 +10,7 @@ import { PayBadge } from '@/components/PayBadge';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { TicketPrompt } from '@/components/TicketPrompt';
 import { niceTitle } from '@/lib/jsonld';
+import { payRoles } from '@/lib/seo';
 
 type Related = { href: string; label: string }[];
 
@@ -120,7 +121,7 @@ export function JobDetailClient({
           </div>
           <p className="mt-3 text-xs leading-relaxed text-ink-muted">
             Tips and tip-out policy are not listed in this posting. Ontario minimum wage is $17.95/hr. What
-            people really take home is on the <Link href={`/pay/${job.role}/`}>{roleLabels[job.role].toLowerCase()} pay page</Link>.
+            people really take home is on the <Link href={payRoles.includes(job.role) ? `/pay/${job.role}/` : '/pay/'}>{payRoles.includes(job.role) ? `${roleLabels[job.role].toLowerCase()} pay page` : 'pay by role page'}</Link>.
           </p>
         </section>
 

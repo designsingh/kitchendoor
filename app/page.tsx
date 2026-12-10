@@ -1,7 +1,5 @@
 import type { Metadata } from 'next';
 import { HomeClient } from '@/components/HomeClient';
-import { JsonLd } from '@/components/JsonLd';
-import { siteLd } from '@/lib/jsonld';
 import { pageMeta } from '@/lib/site';
 
 const base = pageMeta({
@@ -14,9 +12,6 @@ export const metadata: Metadata = { ...base, title: { absolute: '86list: anonymo
 
 export default function HomePage() {
   return (
-    <>
-      <JsonLd data={siteLd()} />
-      <HomeClient />
-    </>
+    <HomeClient />
   );
 }

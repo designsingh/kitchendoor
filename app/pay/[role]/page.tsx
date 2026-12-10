@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation';
 import { SiteShell } from '@/components/SiteShell';
 import { PayByRole } from '@/components/PayByRole';
 import { JsonLd } from '@/components/JsonLd';
-import { breadcrumbLd } from '@/lib/jsonld';
-import { landingBySlug, payPageFor, payRoles, roleNoun, roleTitle } from '@/lib/seo';
+import { breadcrumbLd, webPageLd } from '@/lib/jsonld';
+import { dataDate, landingBySlug, payPageFor, payRoles, roleNoun, roleTitle } from '@/lib/seo';
+import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
 import { pageMeta } from '@/lib/site';
 import { JobRole } from '@/lib/types';
 
@@ -23,7 +24,7 @@ function postedWageSentence(role: JobRole) {
   const parts: string[] = [];
   if (stats.hourly) parts.push(`${stats.hourly.n} state an hourly wage between ${$(stats.hourly.low)} and ${$(stats.hourly.high)} an hour (middle of the postings ${$(stats.hourly.median)})`);
   if (stats.yearly) parts.push(`${stats.yearly.n} state a salary between ${$(stats.yearly.low)} and ${$(stats.yearly.high)} a year`);
-  return `Of ${stats.n} current ${roleNoun[role]} postings in the GTA, ${parts.join(' and ')}. ${stats.n - stats.payStated} leave pay out.`;
+  return `Of ${stats.n} current ${roleNoun[role]} postings in the GTA, ${parts.join(' and ')}. ${stats.n - stats.payStated > 0 ? `${stats.n - stats.payStated} leave pay out.` : 'Every posting states pay.'}`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ role: string }> }): Promise<Metadata> {
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   const r = role as JobRole;
   const d = payPageFor(r);
   return pageMeta({
-    title: `${roleTitle(r)} pay in Toronto & the GTA: wages, tips and tip-out`,
+    title: r === 'host' ? 'Host pay in Toronto & the GTA: wages, and do hosts get tips?' : `${roleTitle(r)} pay in Toronto & the GTA: wages, tips and tip-out`,
     description: `What does a ${roleNoun[r]} make in Toronto and the GTA? ${postedWageSentence(r)} Plus what workers report, once enough have shared.`.slice(0, 300),
     path: `/pay/${r}/`,
     indexable: d.indexable,
@@ -46,10 +47,43 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
   const jobsPage = landingBySlug.get(r);
   return (
     <SiteShell>
-      <JsonLd data={breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Pay', path: '/pay/' }, { name: `${roleTitle(r)} pay`, path: `/pay/${r}/` }])} />
+      <JsonLd
+        data={[
+          breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Pay', path: '/pay/' }, { name: `${roleTitle(r)} pay`, path: `/pay/${r}/` }]),
+          webPageLd({ name: `${roleTitle(r)} pay in Toronto & the GTA`, path: `/pay/${r}/`, description: postedWageSentence(r), modified: dataDate }),
+        ]}
+      />
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <p className="eyebrow text-door">what it really pays</p>
         <h1 className="mt-2 font-display text-4xl">{roleTitle(r)} pay in Toronto &amp; the GTA</h1>
+        <LastUpdated date={dataDate} />
+        <QuickAnswer>
+          <p>
+            <strong>What does a {roleNoun[r]} make in Toronto and the GTA?</strong> {postedWageSentence(r)} That is posted
+            pay (before tips), not what people take home.
+          </p>
+          <p>
+            Ontario&apos;s general minimum wage is $17.95 an hour from October 1, 2026
+            {['server', 'bartender', 'host'].includes(r) ? ', and there has been no separate lower rate for liquor servers since January 1, 2022' : ''}.{' '}
+            <a href="https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage" target="_blank" rel="noopener noreferrer">Source: Ontario.ca ↗</a>{' '}
+            Worker-reported medians show below once at least 5 people in this role have shared.
+          </p>
+        </QuickAnswer>
+        {r === 'host' && (
+          <section className="mt-6" aria-labelledby="host-tips">
+            <h2 id="host-tips" className="font-display text-2xl">Do hosts get tips?</h2>
+            <p className="mt-2">
+              It depends on the restaurant. Guests usually tip their server, so a host&apos;s tips often come through the
+              house&apos;s tip-out or tip pool. The Ontario government&apos;s Employment Standards Act guide
+              lists hostesses among the staff who can receive tip-out, but the employer decides who is in a tip pool and how
+              it is split, so some hosts get a share and some do not. Ask at the interview whether hosts are in the pool,
+              and how it is paid out.
+            </p>
+            <p className="mt-2 text-sm">
+              Details and the questions to ask: <Link href="/guides/tip-out-ontario/#who">Tip-out in Ontario: who gets a share</Link>.
+            </p>
+          </section>
+        )}
 
         <h2 className="mt-6 font-display text-2xl">What workers report</h2>
         <p className="mt-2">
@@ -92,6 +126,11 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
             sales, how tip pools work, and whether an employer can keep tips under the Employment Standards Act.
           </p>
         )}
+
+        <p className="mt-6 text-sm">
+          Also: <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage explained</Link> and{' '}
+          <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay</Link>.
+        </p>
 
         <nav aria-label="Other roles" className="mt-8 text-sm">
           <h2 className="font-display text-xl">Other roles</h2>

@@ -1,4 +1,4 @@
-import { abs, SITE_NAME } from './site';
+import { abs } from './site';
 import { formatPlace } from './filters';
 import { reviewStatFor } from './seo';
 import { Job, Venue } from './types';
@@ -107,14 +107,20 @@ export const breadcrumbLd = (crumbs: { name: string; path: string }[]): LD => ({
   itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: abs(c.path) })),
 });
 
-export const siteLd = (): LD[] => [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: SITE_NAME,
-    url: abs('/'),
-    description: 'Anonymous workplace reviews, pay data and real jobs for Toronto and GTA restaurant workers.',
-    inLanguage: 'en-CA',
-  },
-  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME, url: abs('/'), logo: abs('/icon.svg') },
-];
+export { ORG_ID, orgRef, siteLd } from './site-ld';
+import { ORG_ID } from './site-ld';
+
+/** WebPage with an honest dateModified, for pages built from the daily data refresh (pay, jobs). */
+export const webPageLd = (p: { name: string; path: string; description: string; modified: string; about?: string }): LD => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': abs(p.path),
+  url: abs(p.path),
+  name: p.name,
+  description: p.description,
+  inLanguage: 'en-CA',
+  dateModified: p.modified,
+  isPartOf: { '@id': abs('/#website') },
+  publisher: { '@id': ORG_ID },
+  ...(p.about ? { about: p.about } : {}),
+});

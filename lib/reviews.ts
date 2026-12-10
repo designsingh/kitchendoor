@@ -69,7 +69,33 @@ export type ReviewDraft = {
   tipsShift: string;
   tipout: string;
   year: string;
+  /** optional "Tips and pay details": '' = skipped */
+  tipBasis: '' | 'sales' | 'tips' | 'unsure';
+  mgrShare: '' | Ynu;
+  tipBreakdown: '' | Ynu;
+  trialShift: '' | Ynu;
+  trialHours: string;
+  payOnTime: '' | Ynu;
 };
+
+export type Ynu = 'yes' | 'no' | 'unsure';
+export const ynuOptions: { value: Ynu; label: string }[] = [
+  { value: 'yes', label: 'Yes' },
+  { value: 'no', label: 'No' },
+  { value: 'unsure', label: 'Not sure' },
+];
+export const tipBasisOptions: { value: 'sales' | 'tips' | 'unsure'; label: string }[] = [
+  { value: 'sales', label: 'Sales' },
+  { value: 'tips', label: 'Tips I got' },
+  { value: 'unsure', label: 'Not sure' },
+];
+/** The optional yes/no rows. Wording is first-person and about what happened to you. */
+export const detailQuestions: { key: 'mgrShare' | 'tipBreakdown' | 'trialShift' | 'payOnTime'; q: string }[] = [
+  { key: 'mgrShare', q: 'Did managers or supervisors take a share of the tips?' },
+  { key: 'tipBreakdown', q: 'Did they show you how the tip pool or tip-out is worked out?' },
+  { key: 'trialShift', q: 'Did they ask you to do an unpaid trial shift or stage?' },
+  { key: 'payOnTime', q: 'Did your pay always arrive on time?' },
+];
 
 export const emptyDraft: ReviewDraft = {
   venueId: null,
@@ -90,6 +116,12 @@ export const emptyDraft: ReviewDraft = {
   tipsShift: '',
   tipout: '',
   year: '',
+  tipBasis: '',
+  mgrShare: '',
+  tipBreakdown: '',
+  trialShift: '',
+  trialHours: '',
+  payOnTime: '',
 };
 
 export const TEXT_MAX = 600;
@@ -105,7 +137,7 @@ export function missingRequired(d: ReviewDraft, ownExperience: boolean): string[
   return m;
 }
 
-export const PAY_LIMITS = { wageMin: 10, wageMax: 200, tipsMax: 2000, tipoutMax: 50, yearMin: 2015 };
+export const PAY_LIMITS = { wageMin: 10, wageMax: 200, tipsMax: 2000, tipoutMax: 50, yearMin: 2015, trialHoursMin: 0.5, trialHoursMax: 40 };
 
 /** Problems with the optional pay fields (blank is fine). */
 export function payProblems(d: ReviewDraft): string[] {
@@ -118,6 +150,7 @@ export function payProblems(d: ReviewDraft): string[] {
   chk(d.wage, PAY_LIMITS.wageMin, PAY_LIMITS.wageMax, `hourly wage ($${PAY_LIMITS.wageMin}-$${PAY_LIMITS.wageMax})`);
   chk(d.tipsShift, 0, PAY_LIMITS.tipsMax, `tips per shift ($0-$${PAY_LIMITS.tipsMax})`);
   chk(d.tipout, 0, PAY_LIMITS.tipoutMax, `tip-out (0-${PAY_LIMITS.tipoutMax}%)`);
+  if (d.trialShift === 'yes') chk(d.trialHours, PAY_LIMITS.trialHoursMin, PAY_LIMITS.trialHoursMax, `trial shift hours (${PAY_LIMITS.trialHoursMin}-${PAY_LIMITS.trialHoursMax})`);
   chk(d.year, PAY_LIMITS.yearMin, new Date().getFullYear(), `year (${PAY_LIMITS.yearMin} or later)`);
   return out;
 }

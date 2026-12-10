@@ -21,10 +21,12 @@ export function Footer() {
           <li><Link href="/#jobs" className="tap inline-flex items-center">Jobs</Link></li>
           <li><Link href="/pay/" className="tap inline-flex items-center">Pay by role</Link></li>
           <li><Link href="/guides/tip-out-ontario/" className="tap inline-flex items-center">Tip-out in Ontario (guide)</Link></li>
+          <li><Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">Getting a restaurant job (guide)</Link></li>
           <li><Link href="/employers/" className="tap inline-flex items-center">For employers</Link></li>
         </ul>
         <ul className="space-y-1">
           <li className="font-bold">Fine print</li>
+          <li><Link href="/about/" className="tap inline-flex items-center">About 86list</Link></li>
           <li><Link href="/house-rules/" className="tap inline-flex items-center">House rules</Link></li>
           <li><Link href="/takedown/" className="tap inline-flex items-center">Takedowns &amp; contact</Link></li>
           <li><Link href="/privacy/" className="tap inline-flex items-center">Privacy</Link></li>

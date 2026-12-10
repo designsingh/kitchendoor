@@ -16,6 +16,25 @@ const agg = (rows: Row[]) => {
   };
 };
 
+type DetailRow = { tip_basis: string | null; mgr_tip_share: string | null; tip_breakdown: string | null; trial_shift: string | null; pay_on_time: string | null };
+
+/** "Reviewers say" counts for one venue. A question is included only when at least PAY_FLOOR reviewers gave a definite
+ *  answer (Yes/No, or Sales/Tips); "Not sure" and skipped answers are never counted or revealed. Below the floor: null. */
+const yesNo = (rows: DetailRow[], k: keyof DetailRow) => {
+  const a = rows.map((r) => r[k]).filter((x) => x === 'yes' || x === 'no');
+  return a.length >= PAY_FLOOR ? { n: a.length, yes: a.filter((x) => x === 'yes').length } : null;
+};
+const details = (rows: DetailRow[]) => {
+  const b = rows.map((r) => r.tip_basis).filter((x) => x === 'sales' || x === 'tips');
+  return {
+    tipBasis: b.length >= PAY_FLOOR ? { n: b.length, sales: b.filter((x) => x === 'sales').length, tips: b.filter((x) => x === 'tips').length } : null,
+    managersShare: yesNo(rows, 'mgr_tip_share'),
+    breakdownShown: yesNo(rows, 'tip_breakdown'),
+    trialShift: yesNo(rows, 'trial_shift'),
+    paidOnTime: yesNo(rows, 'pay_on_time'),
+  };
+};
+
 /**
  * GET /api/pay            -> city-wide (GTA) aggregates by role
  * GET /api/pay?venue=slug -> that venue's aggregates by role
@@ -31,6 +50,14 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   )
     .bind(...(venue ? [venue] : []))
     .all<Row>();
+  // venue pages also get the optional "Tips and pay details" answers as floor-protected aggregates (never city-wide, never raw)
+  const detailRows = venue
+    ? (await env.DB.prepare(
+        `SELECT tip_basis, mgr_tip_share, tip_breakdown, trial_shift, pay_on_time FROM reviews WHERE status = 'approved' AND venue_slug = ?1 LIMIT 5000`
+      )
+        .bind(venue)
+        .all<DetailRow>()).results
+    : null;
   const roles = [...new Set(results.map((r) => r.role))];
   const byRole = roles
     .map((role) => ({ role, ...agg(results.filter((r) => r.role === role)) }))
@@ -42,5 +69,6 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
     totalPoints: results.length,
     // below the floor we only reveal that data is accumulating, never the figures
     roles: byRole,
+    ...(detailRows ? { details: details(detailRows) } : {}),
   });
 };

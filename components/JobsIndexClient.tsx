@@ -5,23 +5,31 @@ import Link from 'next/link';
 import { SiteShell } from '@/components/SiteShell';
 import { JobsBoard } from '@/components/JobsBoard';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
+import { LastUpdated } from '@/components/AnswerBlocks';
 
-export function JobsIndexClient({ browse }: { browse: { role: { href: string; label: string }[]; city: { href: string; label: string }[] } }) {
+export function JobsIndexClient({ browse, intro = [], updated }: { browse: { role: { href: string; label: string }[]; city: { href: string; label: string }[] }; intro?: string[]; updated?: string }) {
   return (
     <SiteShell>
       <div className="border-b border-line">
         <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
           <p className="eyebrow text-door">help wanted</p>
-          <h1 className="mt-1 font-display text-4xl sm:text-5xl">Jobs, GTA hospitality</h1>
+          <h1 className="mt-1 font-display text-4xl sm:text-5xl">Restaurants hiring in Toronto &amp; the GTA</h1>
+          {intro.map((t) => (
+            <p key={t} className="mt-3 max-w-2xl font-bold">{t}</p>
+          ))}
           <p className="mt-3 max-w-2xl">
             Real kitchen and front-of-house postings across Toronto and the GTA, pulled from the
             Government of Canada Job Bank and employers&apos; own careers pages. Apply links go to the original source. 20 per page.
           </p>
+          {updated && <LastUpdated date={updated} label="Postings last refreshed" className="mt-2 text-xs text-ink-muted" />}
           <div className="mt-3 flex flex-wrap items-center gap-x-6 text-sm">
             <Link href="/#rate" className="tap inline-flex items-center">
               ← Rate a restaurant job
             </Link>
             <FeaturedHiringLink />
+            <Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">
+              Guide: how to get a restaurant job in Toronto
+            </Link>
           </div>
         </div>
       </div>

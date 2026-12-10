@@ -1,9 +1,13 @@
+import placeAliases from '../../lib/generated/place-aliases.json';
 import { dsLookup, Env } from '../_shared';
 import { breadcrumb, clientScript, placeBody, placeDescription, placeLd, placeTitle, renderShell, esc } from '../_place';
 
 /** /place/<id>/: a directory venue, rendered from the DineSafe shards. Venues that have a static page redirect to it. */
 export const onRequestGet: PagesFunction<Env, 'id'> = async ({ request, env, params }) => {
   const id = String(params.id ?? '').toLowerCase();
+  // a directory record that was merged into a job/review venue page: one canonical URL, /venues/<id>/
+  const merged = (placeAliases as Record<string, string>)[id];
+  if (merged) return Response.redirect(new URL(`/venues/${merged}/`, request.url).toString(), 301);
   const r = await dsLookup(env, request, id);
   if (!r) {
     return renderShell(env, request, {
@@ -24,4 +28,11 @@ export const onRequestGet: PagesFunction<Env, 'id'> = async ({ request, env, par
     body: placeBody(r),
     script: clientScript(r.id),
   });
+};
+
+/** HEAD must answer like GET (same status and headers, no body). Without this Pages falls through to static assets and answers 404,
+ *  which link checkers and some crawlers read as a dead page. */
+export const onRequestHead: PagesFunction<Env, 'id'> = async (ctx) => {
+  const res = await onRequestGet(ctx);
+  return new Response(null, { status: res.status, headers: res.headers });
 };

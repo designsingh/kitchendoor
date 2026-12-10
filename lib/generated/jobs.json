@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-09T05:52:48-05:00",
+ "generatedAt": "2026-12-10T05:56:28-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 100
+   "count": 98
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -43,6 +43,99 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jb-50893137",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50893137",
+   "title": "cook, ethnic foods",
+   "role": "line-cook",
+   "employer": "Rakesh Sanger",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": "12 Milvan Dr",
+    "postalCode": "M9L 1Z2",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 22.0,
+    "max": 22.0,
+    "unit": "hour",
+    "text": "$22.00 hourly"
+   },
+   "workHours": "30 to 40 hours per week",
+   "postedDate": "2026-12-09",
+   "validThrough": "2026-12-23",
+   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Bakery. Retail service establishment. Tasks: Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Cuisine specialties: East Indian. Vegetarian. Screening questions: Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Experience: 1 year to less than 2 years. Employment terms options: Day.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "rakesh-sanger-m9l-1z2"
+  },
+  {
+   "id": "jb-50892613",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50892613",
+   "title": "pastry chef",
+   "role": "chef",
+   "employer": "ISTANBUL DONER HOUSE",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "1201 BRITANNIA RD W. suite #6",
+    "postalCode": "L5V 1N2",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-09",
+   "validThrough": "2026-12-30",
+   "summary": "Education: Other trades certificate or diploma. or equivalent experience. Work site environment: Odours. Hot. Non-smoking. Work setting: Restaurant. Ranks of chefs: Pastry chef. Tasks: Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Supervision: 1 to 2 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Cuisine specialties: Turkish. Halal. Food specialties: Bakery goods and desserts. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Physically demanding. Attention to detail. Combination of sitting, standing, walking. Bending, crouching, kneeling. Own tools/equipment: Internet access. Cellular phone. Personal suitability: Organized. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Flexible hours. Experience: 3 years to less than 5 years. Employment terms options: On call. Day. Weekend. Financial benefits: Gratuities. Other benefits: Free parking available. Other benefits.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "istanbul-doner-house-l5v-1n2"
+  },
+  {
+   "id": "jb-50891649",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50891649",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "Amaya Natural Foods",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5N 6A3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-09",
+   "validThrough": "2026-12-30",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Central food commissary. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 5-10 people. Food specialties: Cereals, grains and pulses. Cold kitchen. Eggs and dairy. Fish and seafood. Meat, poultry and game. Vegetables, fruits, nuts and mushrooms. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Attention to detail. Personal suitability: Dependability. Flexibility. Initiative. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Morning. Day.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "amaya-natural-foods-l5n-6a3"
+  },
   {
    "id": "jb-50886493",
    "source": "Job Bank",
@@ -2983,161 +3076,6 @@
    "venueId": "tk-ultra-lounge-l5t-2z8"
   },
   {
-   "id": "jb-50694804",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50694804",
-   "title": "kitchen helper",
-   "role": "dishwasher",
-   "employer": "Restaurant",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5H 3Y2",
-    "region": "ON"
-   },
-   "employmentType": "part-time",
-   "employmentTypeText": "Permanent employment Part time",
-   "pay": {
-    "min": 17.95,
-    "max": 17.95,
-    "unit": "hour",
-    "text": "$17.95 hourly"
-   },
-   "workHours": "15 to 25 hours per week",
-   "postedDate": "2026-11-09",
-   "validThrough": "2026-12-14",
-   "summary": "Education: No degree, certificate or diploma. Employment terms options: Morning. Experience: Experience an asset. Employment terms options: Day.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": null
-  },
-  {
-   "id": "jb-50693286",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50693286",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Brar Sweets & Restaurant",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6T 4N2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "35 hours per week",
-   "postedDate": "2026-11-09",
-   "validThrough": "2026-12-15",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Recruit and hire staff. Organize buffets and banquets. Manage kitchen operations. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Dependability. Flexibility. Initiative. Organized. Reliability. Team player. Time management. Experience: 3 years to less than 5 years.",
-   "vacancies": 5,
-   "employerSite": null,
-   "venueId": "brar-sweets-restaurant-l6t-4n2"
-  },
-  {
-   "id": "jb-50693231",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50693231",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Talent Employment Inc",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": null,
-    "postalCode": "M9L 1S7",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.95,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$36.95 to $37.00 hourly (To be negotiated)"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-09",
-   "validThrough": "2026-12-11",
-   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Manage kitchen operations. Security and safety: Criminal record check. Work conditions and physical capabilities: Attention to detail. Physically demanding. Personal suitability: Judgement. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 2 years to less than 3 years. Employment terms options: Morning. Day. Weekend. Support for newcomers and refugees: Supports newcomers and/or refugees with foreign credential recognition. Support for youths: Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers .",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "talent-employment-inc-m9l-1s7"
-  },
-  {
-   "id": "jb-50692606",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50692606",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Il Postino",
-   "location": {
-    "city": "Unionville",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L3R 2G9",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.92,
-    "max": 36.92,
-    "unit": "hour",
-    "text": "$36.92 hourly"
-   },
-   "workHours": "30 to 35 hours per week",
-   "postedDate": "2026-11-09",
-   "validThrough": "2026-12-09",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Recruit and hire staff. Organize buffets and banquets. Manage kitchen operations. Personal suitability: Client focus. Dependability. Reliability. Team player. Time management. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Morning. Day. Weekend.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "il-postino-l3r-2g9"
-  },
-  {
-   "id": "jb-50690484",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50690484",
-   "title": "chef",
-   "role": "chef",
-   "employer": "Brar Sweets & Restaurant",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6T 4N2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "35 hours per week",
-   "postedDate": "2026-11-09",
-   "validThrough": "2026-12-15",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 3-4 people. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Bending, crouching, kneeling. Personal suitability: Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Team player. Experience: 3 years to less than 5 years.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "brar-sweets-restaurant-l6t-4n2"
-  },
-  {
    "id": "bz-5a942eae1d9801",
    "feed": "breezy:monocle",
    "source": "Employer site",
@@ -4305,6 +4243,21 @@
    "jobCount": 1
   },
   {
+   "id": "amaya-natural-foods-l5n-6a3",
+   "name": "Amaya Natural Foods",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5N 6A3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "atrium-boutique-inc-l7l-6c7",
    "name": "Atrium Boutique Inc.",
    "location": {
@@ -4438,21 +4391,6 @@
     "Job Bank"
    ],
    "jobCount": 1
-  },
-  {
-   "id": "brar-sweets-restaurant-l6t-4n2",
-   "name": "Brar Sweets & Restaurant",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6T 4N2"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 2
   },
   {
    "id": "camp-tanamakoon-l6j-3k5",
@@ -4740,21 +4678,6 @@
    "jobCount": 1
   },
   {
-   "id": "il-postino-l3r-2g9",
-   "name": "Il Postino",
-   "location": {
-    "city": "Unionville",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L3R 2G9"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "indian-roti-house-m5j-1b5",
    "name": "Indian Roti House",
    "location": {
@@ -4792,6 +4715,21 @@
     "neighbourhood": "Scarborough",
     "street": null,
     "postalCode": "M1L 2M9"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "istanbul-doner-house-l5v-1n2",
+   "name": "ISTANBUL DONER HOUSE",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "1201 BRITANNIA RD W. suite #6",
+    "postalCode": "L5V 1N2"
    },
    "officialSite": null,
    "sources": [
@@ -5235,6 +5173,21 @@
    "jobCount": 1
   },
   {
+   "id": "rakesh-sanger-m9l-1z2",
+   "name": "Rakesh Sanger",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": "12 Milvan Dr",
+    "postalCode": "M9L 1Z2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "ravine-cafe-breakfast-lunch-l4k-3p4",
    "name": "Ravine Cafe - Breakfast & Lunch",
    "location": {
@@ -5482,21 +5435,6 @@
     "neighbourhood": "Etobicoke",
     "street": null,
     "postalCode": "M9W 1P7"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "talent-employment-inc-m9l-1s7",
-   "name": "Talent Employment Inc",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": null,
-    "postalCode": "M9L 1S7"
    },
    "officialSite": null,
    "sources": [

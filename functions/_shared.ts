@@ -23,6 +23,9 @@ export const venuesById = new Map(venueList.map((v) => [v.id, v] as const));
 export const ROLES = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host', 'barista', 'counter', 'other-boh', 'other-foh'];
 export const WHENS = ['now', 'under-1y', '1-3y'];
 export const AGAIN = ['yes', 'maybe', 'no'];
+/** Optional one-tap answers on the review form ("Tips and pay details"). null/blank = skipped. */
+export const YNU = ['yes', 'no', 'unsure'];
+export const TIP_BASIS = ['sales', 'tips', 'unsure'];
 
 export function json(data: unknown, status = 200, extra: Record<string, string> = {}): Response {
   return new Response(JSON.stringify(data), {
@@ -50,6 +53,12 @@ export async function readJson(request: Request): Promise<Record<string, unknown
   } catch {
     return null;
   }
+}
+
+/** One of `allowed`, null if blank (skipped), undefined if anything else. */
+export function choice(v: unknown, allowed: string[]): string | null | undefined {
+  if (v === undefined || v === null || v === '') return null;
+  return typeof v === 'string' && allowed.includes(v) ? v : undefined;
 }
 
 /** Trimmed string or null; rejects over-long input by returning undefined. */

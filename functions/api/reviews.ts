@@ -1,5 +1,6 @@
+import placeAliases from '../../lib/generated/place-aliases.json';
 import {
-  AGAIN, bad, dsLookup, floodGuard, Env, json, newId, overLimit, publicReview, num, rateKey, rating, readJson, ReviewRow, ROLES, sourceLabel, str, venuesById, WHENS,
+  AGAIN, bad, choice, dsLookup, floodGuard, Env, json, newId, overLimit, publicReview, num, rateKey, rating, readJson, ReviewRow, ROLES, sourceLabel, str, TIP_BASIS, venuesById, WHENS, YNU,
 } from '../_shared';
 
 const PUBLIC_COLS =
@@ -61,6 +62,16 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if ([wage, tipsShift, tipout, year].includes(undefined)) {
     return bad('Check the pay fields: wage $10-$200/hr, tips $0-$2000 per shift, tip-out 0-50%, year 2015 or later.');
   }
+  // Optional "Tips and pay details" (all skippable). Shown only as per-venue aggregates (see /api/pay), never next to the review text.
+  const tipBasis = choice(b.tip_basis, TIP_BASIS);
+  const mgrShare = choice(b.mgr_tip_share, YNU);
+  const tipBreakdown = choice(b.tip_breakdown, YNU);
+  const trialShift = choice(b.trial_shift, YNU);
+  const onTime = choice(b.pay_on_time, YNU);
+  const trialHoursRaw = num(b.trial_hours, 0.5, 40, 1);
+  if ([tipBasis, mgrShare, tipBreakdown, trialShift, onTime].includes(undefined)) return bad('One of the tips and pay answers was not recognised. Pick again, or skip it.');
+  if (trialHoursRaw === undefined) return bad('Trial shift hours: enter a number from 0.5 to 40, or skip it.');
+  const trialHours = trialShift === 'yes' ? trialHoursRaw : null; // hours only mean something if they did ask for a trial
   const src = sourceLabel(b.from);
 
   // Venue: a listed one (validated against the deployed venue list) or a new suggestion.
@@ -68,6 +79,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   let venueName: string;
   let snapshot: string | null = null;
   let newVenue: { name: string; area: string; address: string | null } | null = null;
+  // a stale page may still send a directory id that was merged into a job/review venue: use the canonical venue key
+  if (typeof b.venue_id === 'string') b.venue_id = (placeAliases as Record<string, string>)[b.venue_id] ?? b.venue_id;
   if (typeof b.venue_id === 'string' && b.venue_id) {
     const v = venuesById.get(b.venue_id);
     if (v) {
@@ -117,9 +130,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     env.DB.prepare(
       `INSERT INTO reviews (id, venue_slug, suggestion_id, venue_name, role, worked_when, overall, pay, tips, tips_none,
          scheduling, management, safety, again, body, own_experience, rl_key, venue_snapshot,
-         wage_hourly, tips_per_shift, tipout_pct, worked_year, src)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 1, ?16, ?17, ?18, ?19, ?20, ?21, ?22)`
-    ).bind(id, venueSlug, suggestionId, venueName, role, when, overall, pay, tips, tipsNone ? 1 : 0, scheduling, management, safety, again, body, key, snapshot, wage, tipsShift, tipout, year, src)
+         wage_hourly, tips_per_shift, tipout_pct, worked_year, src,
+         tip_basis, mgr_tip_share, tip_breakdown, trial_shift, trial_hours, pay_on_time)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 1, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24, ?25, ?26, ?27, ?28)`
+    ).bind(id, venueSlug, suggestionId, venueName, role, when, overall, pay, tips, tipsNone ? 1 : 0, scheduling, management, safety, again, body, key, snapshot, wage, tipsShift, tipout, year, src,
+      tipBasis, mgrShare, tipBreakdown, trialShift, trialHours, onTime)
   );
   await env.DB.batch(stmts);
   return json({ ok: true, id, status: 'pending' }, 201);
