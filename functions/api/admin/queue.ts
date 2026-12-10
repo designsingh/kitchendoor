@@ -6,7 +6,8 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   const [reviews, suggestions, reports, counts, featured, pins, srcs] = await env.DB.batch([
     env.DB.prepare(
       `SELECT id, venue_slug, suggestion_id, venue_name, role, worked_when, overall, pay, tips, tips_none, scheduling,
-              management, safety, again, body, status, created_at, wage_hourly, tips_per_shift, tipout_pct, worked_year, src FROM reviews WHERE status = 'pending' ORDER BY created_at ASC LIMIT 100`
+              management, safety, again, body, status, created_at, wage_hourly, tips_per_shift, tipout_pct, worked_year, src,
+              tip_basis, mgr_tip_share, tip_breakdown, trial_shift, trial_hours, pay_on_time FROM reviews WHERE status = 'pending' ORDER BY created_at ASC LIMIT 100`
     ),
     env.DB.prepare(`SELECT id, name, area, address, status, created_at FROM venue_suggestions WHERE status = 'pending' ORDER BY created_at ASC LIMIT 100`),
     env.DB.prepare(`SELECT id, review_id, venue, reason, contact, status, created_at FROM reports WHERE status = 'open' ORDER BY created_at ASC LIMIT 100`),

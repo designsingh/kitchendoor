@@ -4,6 +4,7 @@ import { useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   againOptions,
+  detailQuestions,
   emptyDraft,
   missingRequired,
   payProblems,
@@ -12,7 +13,9 @@ import {
   reviewRoles,
   ReviewDraft,
   TEXT_MAX,
+  tipBasisOptions,
   whenOptions,
+  ynuOptions,
 } from '@/lib/reviews';
 import { submitReview, useReviewsLive } from '@/lib/reviews-api';
 import { ShareReceipt } from '@/components/ShareReceipt';
@@ -57,6 +60,15 @@ function Choice({
         {children}
       </span>
     </label>
+  );
+}
+
+/** Radios can't be un-ticked, so each optional row gets a small "clear" to go back to skipped. */
+function ClearButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" onClick={onClick} className="mt-1 text-xs text-ink-muted underline">
+      Clear (skip this one)
+    </button>
   );
 }
 
@@ -357,6 +369,60 @@ export function ReviewTicket({
             If you were the only person in your role there, think twice before sharing pay: a small
             group can be worked out from a number.
           </p>
+        </fieldset>
+
+        {/* optional: tips and pay details (one tap each, skip freely) */}
+        <fieldset className="border border-dashed border-ink-muted p-3 sm:p-4">
+          <legend className="px-1 text-base font-bold text-ink">
+            Tips and pay details
+            <span className="ml-2 text-xs font-normal text-ink-muted">(optional: skip any or all)</span>
+          </legend>
+          <p className="mb-3 text-sm text-ink-muted">
+            One tap each, and only if you know. Nothing here is shown next to your review; the site only says things like
+            &quot;4 of 6 reviewers say…&quot;, and only once at least 5 people have answered.
+          </p>
+          <div className="space-y-4">
+            <div role="group" aria-labelledby={`${uid}-tb`}>
+              <p id={`${uid}-tb`} className="mb-1 text-sm font-bold">Is tip-out worked out on your sales, or on the tips you got?</p>
+              <div className="grid grid-cols-3 gap-2">
+                {tipBasisOptions.map((o) => (
+                  <Choice key={o.value} name={`${uid}-tipbasis`} value={o.value} checked={d.tipBasis === o.value} onChange={() => set('tipBasis', o.value)}>
+                    {o.label}
+                  </Choice>
+                ))}
+              </div>
+              {d.tipBasis && <ClearButton onClick={() => set('tipBasis', '')} />}
+            </div>
+            {detailQuestions.map((dq) => (
+              <div key={dq.key} role="group" aria-labelledby={`${uid}-${dq.key}`}>
+                <p id={`${uid}-${dq.key}`} className="mb-1 text-sm font-bold">{dq.q}</p>
+                <div className="grid grid-cols-3 gap-2">
+                  {ynuOptions.map((o) => (
+                    <Choice key={o.value} name={`${uid}-${dq.key}`} value={o.value} checked={d[dq.key] === o.value} onChange={() => set(dq.key, o.value)}>
+                      {o.label}
+                    </Choice>
+                  ))}
+                </div>
+                {d[dq.key] && <ClearButton onClick={() => set(dq.key, '')} />}
+                {dq.key === 'trialShift' && d.trialShift === 'yes' && (
+                  <label className="mt-2 block text-sm font-bold sm:max-w-[16rem]">
+                    Roughly how many hours was it? (optional)
+                    <input
+                      inputMode="decimal"
+                      type="number"
+                      min={PAY_LIMITS.trialHoursMin}
+                      max={PAY_LIMITS.trialHoursMax}
+                      step="0.5"
+                      value={d.trialHours}
+                      onChange={(e) => set('trialHours', e.target.value)}
+                      placeholder="e.g. 4"
+                      className="mt-1 w-full border border-ink bg-surface px-3 py-3 text-base font-normal text-ink placeholder:text-ink-muted"
+                    />
+                  </label>
+                )}
+              </div>
+            ))}
+          </div>
         </fieldset>
 
         {/* 10 again */}

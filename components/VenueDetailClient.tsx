@@ -10,6 +10,7 @@ import { JobCard } from '@/components/JobCard';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { isPinned, useApprovedReviews, usePay, usePins, useReviewsLive } from '@/lib/reviews-api';
 import { PayTable } from '@/components/PayTable';
+import { ReviewersSay } from '@/components/ReviewersSay';
 import { TicketPrompt } from '@/components/TicketPrompt';
 import { GuestVsStaff } from '@/components/GuestVsStaff';
 import { Inspections } from '@/components/Inspections';
@@ -119,6 +120,7 @@ export function VenueDetailClient({ venue, venueJobs, facts = [] }: { venue: Ven
           </p>
           <div className="mt-3">
             <PayTable data={pay} scope="venue" />
+            <ReviewersSay data={pay} />
           </div>
         </section>
 

@@ -129,6 +129,12 @@ export default function AdminPage() {
               {r.worked_year ? ` · year ${r.worked_year}` : ''}
               {r.src ? ` · from=${r.src}` : ''}
             </p>
+            <p className="mt-1 border border-dashed border-ink-muted px-2 py-1">
+              <span className="font-bold">Tips and pay details (optional, aggregates only):</span>{' '}
+              {r.tip_basis == null && r.mgr_tip_share == null && r.tip_breakdown == null && r.trial_shift == null && r.pay_on_time == null
+                ? 'skipped'
+                : `tip-out on: ${r.tip_basis ?? '-'} · managers share tips: ${r.mgr_tip_share ?? '-'} · breakdown shown: ${r.tip_breakdown ?? '-'} · unpaid trial asked: ${r.trial_shift ?? '-'}${r.trial_hours != null ? ` (~${r.trial_hours} h)` : ''} · pay always on time: ${r.pay_on_time ?? '-'}`}
+            </p>
             <p className="mt-2 whitespace-pre-wrap border-l-4 border-line pl-3">{r.body ?? '(no text)'}</p>
             <div className="mt-3 flex gap-2">
               <button disabled={busy === r.id} className={`${btn} bg-success-soft`} onClick={() => act('review', String(r.id), 'approve')}>Approve</button>
