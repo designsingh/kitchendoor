@@ -6,12 +6,16 @@ import { TapeNote } from '@/components/TapeNote';
 import { Doodle } from '@/components/Doodle';
 import { breadcrumbLd } from '@/lib/jsonld';
 import { abs, pageMeta } from '@/lib/site';
+import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
+import { orgRef } from '@/lib/jsonld';
+import { PAGE_DATES } from '@/lib/page-dates';
 
 const PATH = '/guides/tip-out-ontario/';
 const TITLE = 'Tip-out in Ontario: rules, tip pools and what to ask before you take a job';
 const DESCRIPTION =
   'How tip-out works in Ontario restaurants: % of tips vs % of sales, tip pools, whether your employer can keep tips, tips paid by card, and where to complain. With links to the official Ontario ESA guide.';
-const PUBLISHED = '2026-12-09';
+const PUBLISHED = PAGE_DATES.tipOut.published;
+const MODIFIED = PAGE_DATES.tipOut.modified;
 
 const ESA_TIPS = 'https://www.ontario.ca/document/your-guide-employment-standards-act-0/tips-or-other-gratuities';
 const ESA_CLAIM = 'https://www.ontario.ca/document/your-guide-employment-standards-act-0/filing-claim';
@@ -184,10 +188,11 @@ export default function TipOutGuide() {
     url: abs(PATH),
     mainEntityOfPage: abs(PATH),
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: MODIFIED,
     inLanguage: 'en-CA',
-    author: { '@type': 'Organization', name: '86list', url: abs('/') },
-    publisher: { '@type': 'Organization', name: '86list', url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/icon.svg') } },
+    author: orgRef,
+    publisher: orgRef,
+    isPartOf: { '@id': abs('/#website') },
     citation: [ESA_TIPS, ESA_CLAIM],
   };
   const faqLd = {
@@ -211,6 +216,19 @@ export default function TipOutGuide() {
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <p className="font-hand text-3xl leading-none text-door">kitchen notes · for the floor and the line</p>
         <h1 className="mt-2 font-display text-4xl">Tip-out in Ontario</h1>
+        <LastUpdated date={MODIFIED} />
+        <QuickAnswer>
+          <p>
+            <strong>In Ontario, an employer generally cannot keep your tips or deduct from them.</strong> The only
+            deductions the Employment Standards Act (ESA) allows are statutory deductions (such as income tax, EI and CPP),
+            court orders, and money collected into a tip pool that is redistributed among employees.
+          </p>
+          <p>
+            <strong>Tip-out</strong> (what a server hands to the bar, bussers, hosts or kitchen) is set by each workplace,
+            either as a percentage of your tips or a percentage of your sales. Ask which one before you take the job. If
+            you think tips were wrongly kept, you can file an ESA claim, generally within two years.
+          </p>
+        </QuickAnswer>
         <p className="mt-4 text-lg">
           What tip-out is, how tip pools work, and what Ontario&apos;s Employment Standards Act says about who can take a
           share of your tips. Written for servers, bartenders and cooks in Toronto and the GTA.

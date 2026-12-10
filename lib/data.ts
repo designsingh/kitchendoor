@@ -1,5 +1,6 @@
 import generated from './generated/jobs.json';
 import reviewedVenues from './generated/reviewed-venues.json';
+import { directoryStatic } from './directory';
 import { Job, SourceStatus, Venue } from './types';
 
 /**
@@ -28,7 +29,15 @@ export const venues: Venue[] = [
   ...(reviewedVenues as unknown as Venue[])
     .filter((v) => !liveIds.has(v.id))
     .map((v) => ({ ...v, jobCount: 0, archived: true })),
-];
+].map(withDineSafeAddress);
+
+/** Employer-site postings carry no street address. When the venue was matched to its City of Toronto DineSafe record
+ *  (scripts/build-directory.mjs), fill in the street and postal code from that record so the page shows one real address. */
+function withDineSafeAddress(v: Venue): Venue {
+  const rec = directoryStatic[v.id];
+  if (!rec || (v.location.street && v.location.postalCode)) return v;
+  return { ...v, location: { ...v.location, street: v.location.street || rec.st, postalCode: v.location.postalCode || rec.p || null } };
+}
 
 /** Reviews live in Cloudflare D1 and are fetched client-side (lib/reviews-api.ts); approved ones only. */
 

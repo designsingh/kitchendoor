@@ -6,12 +6,16 @@ import { TapeNote } from '@/components/TapeNote';
 import { breadcrumbLd } from '@/lib/jsonld';
 import { abs, pageMeta } from '@/lib/site';
 import { chainsWithLocations } from '@/lib/chains';
+import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
+import { orgRef } from '@/lib/jsonld';
+import { PAGE_DATES } from '@/lib/page-dates';
 
 const PATH = '/guides/restaurant-jobs-toronto/';
 const TITLE = 'How to get a restaurant job in Toronto: where to look, certificates, trial shifts';
 const DESCRIPTION =
   'A practical guide for cooks, dishwashers, servers, bartenders and hosts looking for restaurant work in Toronto and the GTA: where openings are posted, Smart Serve and Food Handler certificates, trial shifts and Ontario ESA work-time rules, and what to ask before you say yes.';
-const PUBLISHED = '2026-12-09';
+const PUBLISHED = PAGE_DATES.restaurantJobs.published;
+const MODIFIED = PAGE_DATES.restaurantJobs.modified;
 
 const ESA_HOURS = 'https://www.ontario.ca/document/your-guide-employment-standards-act-0/hours-work';
 const ESA_STATUS = 'https://www.ontario.ca/document/your-guide-employment-standards-act-0/employee-status';
@@ -136,10 +140,11 @@ export default function RestaurantJobsGuide() {
     url: abs(PATH),
     mainEntityOfPage: abs(PATH),
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: MODIFIED,
     inLanguage: 'en-CA',
-    author: { '@type': 'Organization', name: '86list', url: abs('/') },
-    publisher: { '@type': 'Organization', name: '86list', url: abs('/'), logo: { '@type': 'ImageObject', url: abs('/icon.svg') } },
+    author: orgRef,
+    publisher: orgRef,
+    isPartOf: { '@id': abs('/#website') },
     citation: [ESA_HOURS, ESA_STATUS, AGCO_SMART_SERVE, TPH_FOOD_HANDLER, ON_FOOD_HANDLER],
   };
   const faqLd = {
@@ -163,6 +168,20 @@ export default function RestaurantJobsGuide() {
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <p className="text-sm font-bold uppercase tracking-wider text-door">kitchen notes · for the floor and the line</p>
         <h1 className="mt-2 font-display text-4xl">How to get a restaurant job in Toronto</h1>
+        <LastUpdated date={MODIFIED} />
+        <QuickAnswer>
+          <p>
+            <strong>To get a restaurant job in Toronto,</strong> apply through job boards and employers&apos; own careers
+            pages (our <Link href="/jobs/">job board</Link> lists real postings from Job Bank and employer sites), and in
+            person between the lunch and dinner rushes.
+          </p>
+          <p>
+            Anyone who serves or takes orders for alcohol needs certification from an AGCO-approved course such as Smart Serve, valid for five years.
+            Every food premises must have a certified food handler on site during all operating hours. In Ontario, hours
+            worked in a trial shift count as work time when the skills being assessed are ones the employer&apos;s
+            employees use, so ask whether a trial is paid.
+          </p>
+        </QuickAnswer>
         <p className="mt-4 text-lg">
           Where to find openings, which certificates matter, what a trial shift or stage is, and what to ask before you
           say yes. For cooks, dishwashers, servers, bartenders and hosts in Toronto and the GTA, whether you&apos;re new

@@ -27,6 +27,7 @@ export function Footer() {
         </ul>
         <ul className="space-y-1">
           <li className="font-bold">Fine print</li>
+          <li><Link href="/about/" className="tap inline-flex items-center">About 86list</Link></li>
           <li><Link href="/house-rules/" className="tap inline-flex items-center">House rules</Link></li>
           <li><Link href="/takedown/" className="tap inline-flex items-center">Takedowns &amp; contact</Link></li>
           <li><Link href="/privacy/" className="tap inline-flex items-center">Privacy</Link></li>

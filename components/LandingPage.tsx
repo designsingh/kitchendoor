@@ -3,7 +3,9 @@ import { SiteShell } from '@/components/SiteShell';
 import { SeoJobList } from '@/components/SeoJobList';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd } from '@/lib/jsonld';
-import { Landing } from '@/lib/seo';
+import { webPageLd } from '@/lib/jsonld';
+import { LastUpdated } from '@/components/AnswerBlocks';
+import { dataDate, Landing } from '@/lib/seo';
 
 /** Role / city / role-in-city landing page. Copy is generated from the real postings listed below it. */
 export function LandingPage({ page }: { page: Landing }) {
@@ -29,6 +31,8 @@ export function LandingPage({ page }: { page: Landing }) {
               <p key={i}>{p}</p>
             ))}
           </div>
+          <LastUpdated date={dataDate} label="Postings last refreshed" className="mt-3 text-xs text-ink-muted" />
+          <JsonLd data={webPageLd({ name: page.h1, path: `/jobs/${page.slug}/`, description: page.description, modified: dataDate })} />
           <p className="mt-4 text-sm">
             <Link href="/#rate" className="font-bold">Worked in {page.city ?? 'a GTA'} kitchen or dining room? Leave an anonymous ticket →</Link>
           </p>

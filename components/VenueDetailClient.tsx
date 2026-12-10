@@ -16,7 +16,7 @@ import { Inspections } from '@/components/Inspections';
 import { Doodle } from '@/components/Doodle';
 import { inspectionsFor } from '@/lib/directory';
 
-export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJobs: Job[] }) {
+export function VenueDetailClient({ venue, venueJobs, facts = [] }: { venue: Venue; venueJobs: Job[]; facts?: string[] }) {
   const live = useReviewsLive();
   const reviews = useApprovedReviews(venue.id) ?? [];
   const pay = usePay(venue.id);
@@ -60,6 +60,17 @@ export function VenueDetailClient({ venue, venueJobs }: { venue: Venue; venueJob
               : `Listed because this employer has a current public job posting. Source: ${venue.sources.join(' / ')} · last updated ${formatUpdated()}`}
           </p>
         </header>
+
+        {facts.length > 0 && (
+          <section className="mt-5 border border-line bg-surface p-4" aria-labelledby="venue-facts">
+            <h2 id="venue-facts" className="font-display text-xl">Working at {venue.name}: what we know</h2>
+            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+              {facts.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <div className="mt-5">
           <TicketPrompt place={{ id: venue.id, name: venue.name, area }} from="venue" />

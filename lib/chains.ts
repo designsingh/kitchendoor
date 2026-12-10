@@ -8,6 +8,7 @@ import { join } from 'path';
 import { shardOf } from './dshash.mjs';
 import { venues, jobs } from './data';
 import { jobIsOpen } from './indexable.mjs';
+import placeAliases from './generated/place-aliases.json';
 
 export type ChainLocation = {
   id: string;
@@ -105,8 +106,11 @@ function resolve(e: Entry): ChainLocation | null {
   if (e.source === 'jobs') {
     const v = venues.find((x) => x.id === e.id);
     if (!v) return null;
-    return { id: v.id, name: e.label ?? v.name, where: v.location.city ?? '', href: `/venues/${v.id}/`, openJobs: openJobsFor(v.id) };
+    return { id: v.id, name: e.label ?? v.name, where: [v.location.street, v.location.city].filter(Boolean).join(' · '), href: `/venues/${v.id}/`, openJobs: openJobsFor(v.id) };
   }
+  // a directory record that was merged into a job/review venue (scripts/build-directory.mjs): use that one page
+  const merged = (placeAliases as Record<string, string>)[e.id];
+  if (merged) return resolve({ id: merged, source: 'jobs', label: e.label });
   const r = directoryRecord(e.id);
   if (!r) return null;
   const street = [r.st, r.u].filter(Boolean).join(', ');

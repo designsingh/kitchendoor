@@ -49,8 +49,27 @@ for (const v of dsVenues) {
 const staticIds = new Set(staticVenues.map((v) => v.id));
 const alias = new Set(); // directory estIds already matched to a static venue
 const matches = [];
+// old directory id -> static venue id, so /place/<old-id>/ can 301 to the one canonical /venues/<id>/ page
+const placeAliases = {};
+const claim = (d, sv, how, sim) => {
+  alias.add(d.estId);
+  placeAliases[d.id] = sv.id;
+  matches.push({ jobVenue: sv.name, ds: d.name, dsAddress: `${d.street}, ${d.postal ?? ''}`.trim(), how, sim });
+  d.id = sv.id;
+};
+
+/* 1) Hand-checked matches (lib/venue-aliases.json): employer-site venues carry no address, so a person verified each
+      against the employer's own location page. The DineSafe estId, the address and the evidence URL are recorded. */
+const aliasFile = JSON.parse(readFileSync('lib/venue-aliases.json', 'utf8'));
+for (const [venueId, a] of Object.entries(aliasFile.matches)) {
+  const sv = staticVenues.find((v) => v.id === venueId);
+  const d = dsVenues.find((x) => x.estId === a.estId);
+  if (!sv || !d) { console.warn(`  alias skipped (venue or DineSafe record not found): ${venueId} -> ${a.estId}`); continue; }
+  if (dsVenues.some((x) => x.id === sv.id)) continue;
+  claim(d, sv, 'verified-address', 1);
+}
 for (const sv of staticVenues) {
-  if (dsVenues.some((d) => d.id === sv.id)) continue; // already a directory id (reviewed directory venue)
+  if (dsVenues.some((d) => d.id === sv.id)) continue; // already a directory id (reviewed directory venue) or matched by hand above
   const postal = (sv.location.postalCode || '').replace(/\s/g, '').toUpperCase();
   if (!postal) continue;
   const c = core(sv.name);
@@ -66,11 +85,21 @@ for (const sv of staticVenues) {
     const ok = (sim >= 0.67 || (contains && sim >= 0.5)) && (samePostal || sameNo);
     if (ok && (!best || sim > best.sim)) best = { d, sim };
   }
-  if (best) {
-    alias.add(best.d.estId);
-    matches.push({ jobVenue: sv.name, ds: best.d.name, sim: Math.round(best.sim * 100) / 100 });
-    best.d.id = sv.id;
-  }
+  if (best) claim(best.d, sv, samePostalOrNo(best.d, postal, num), Math.round(best.sim * 100) / 100);
+}
+
+/* 3) Same postal AREA (first 3 characters) plus an identical normalised name, and exactly one such record in that area:
+      Job Bank gives the employer's mailing postal code, which is often a neighbouring code on the same block. */
+for (const sv of staticVenues) {
+  if (sv.id !== undefined && dsVenues.some((d) => d.id === sv.id)) continue; // already matched
+  const postal = (sv.location.postalCode || '').replace(/\s/g, '').toUpperCase();
+  if (!postal) continue;
+  const c = core(sv.name);
+  const same = (byFsa.get(postal.slice(0, 3)) ?? []).filter((d) => !alias.has(d.estId) && !staticIds.has(d.id) && jaccard(c, d._core) === 1);
+  if (same.length === 1) claim(same[0], sv, 'same-area-exact-name', 1);
+}
+function samePostalOrNo(d, postal, num) {
+  return d.postal && d.postal.replace(/\s/g, '') === postal ? 'postal+name' : num && streetNo(d.street) === num ? 'street-no+name' : 'name';
 }
 const isStatic = (d) => staticIds.has(d.id);
 
@@ -130,4 +159,6 @@ const meta = {
 };
 writeFileSync('lib/generated/directory-meta.json', JSON.stringify(meta, null, 1) + '\n');
 console.log(`directory: ${dsVenues.length} venues (${Object.keys(shards).length} shards, ${Object.keys(areas).length} postal areas); ${matches.length} job/review venues matched to DineSafe; ${Object.keys(stat).length} static pages carry inspections; ${indexableIds.size} venue pages indexable (approved review or open job), ${indexableFsas.size} postal areas indexable`);
-for (const m of matches) console.log(`  match: ${m.jobVenue}  <->  ${m.ds}  (${m.sim})`);
+writeFileSync('lib/generated/place-aliases.json', JSON.stringify(placeAliases, null, 1) + '\n');
+writeFileSync('lib/generated/venue-matches.json', JSON.stringify(matches, null, 1) + '\n');
+for (const m of matches) console.log(`  match [${m.how}]: ${m.jobVenue}  <->  ${m.ds}, ${m.dsAddress}  (${m.sim})`);
