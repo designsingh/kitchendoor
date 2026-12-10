@@ -390,6 +390,366 @@
    }
   ]
  },
+ "joey-eaton-centre-toronto": {
+  "id": "joey-eaton-centre-toronto",
+  "n": "Joey",
+  "st": "1 Dundas St W",
+  "p": "M5G 1Z3",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-09-10",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ],
+     [
+      "Operate food premise - equipment not constructed to permit cleaning (Sec. 9)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-08-28",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-03-18",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ]
+    ]
+   },
+   {
+    "d": "2025-12-19",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-08-14",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-04-02",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-11-26",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-08-21",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-04-08",
+    "s": "Pass"
+   },
+   {
+    "d": "2023-12-05",
+    "s": "Pass"
+   }
+  ]
+ },
+ "joey-king-street-toronto": {
+  "id": "joey-king-street-toronto",
+  "n": "Joey Restaurant King Street",
+  "st": "20 King St W",
+  "p": "M5H 1C4",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "name",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-12-02",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-08-10",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-04-27",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-12-24",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-12-05",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-08-19",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-07-23",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-02-19",
+    "s": "Pass"
+   }
+  ]
+ },
+ "joey-sherway-gardens-toronto": {
+  "id": "joey-sherway-gardens-toronto",
+  "n": "Joey Restaurant (sherway)",
+  "st": "25 The West Mall",
+  "p": "M9C 1B8",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-07-22",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-07-07",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-07-31",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-05-05",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-12-05",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-04-11",
+    "s": "Pass"
+   },
+   {
+    "d": "2023-11-20",
+    "s": "Pass"
+   }
+  ]
+ },
+ "joey-yorkdale-toronto": {
+  "id": "joey-yorkdale-toronto",
+  "n": "Joey Yorkdale",
+  "st": "3401 Dufferin St",
+  "u": "Unit 305B",
+  "p": "M6A 2T9",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-10-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-06-09",
+    "s": "Pass",
+    "i": [
+     [
+      "Use food equipment not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Use food equipment not of sound and tight construction (Sec. 8(1)(A))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "No license available at time of inspection. A referral has been made to Municipal Licensing and Standards."
+     ]
+    ]
+   },
+   {
+    "d": "2026-03-10",
+    "s": "Pass",
+    "i": [
+     [
+      "Use utensils not free from cracks in contact with food (Sec. 8(2)(B))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "No license available at time of inspection. A referral has been made to Municipal Licensing and Standards."
+     ]
+    ]
+   },
+   {
+    "d": "2025-12-10",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "No license available at time of inspection. A referral has been made to Municipal Licensing and Standards."
+     ]
+    ]
+   },
+   {
+    "d": "2025-06-06",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-06-04",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Maintain potentially hazardous foods at internal temperature between 4 C and 60 C (Sec. 27(1))",
+      "C"
+     ],
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Operate food premise - mechanical equipment not maintained to maintain wash water between 60 c and 71 c (Sec. 20(1)(A)(I))",
+      "S"
+     ],
+     [
+      "Use equipment not free from cracks in contact with food (Sec. 8(2)(B))",
+      "S"
+     ],
+     [
+      "Use food equipment not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Use food equipment not of sound and tight construction (Sec. 8(1)(A))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-11-21",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Use equipment not free from cracks in contact with food (Sec. 8(2)(B))",
+      "S"
+     ],
+     [
+      "Use food equipment not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Use food equipment not of sound and tight construction (Sec. 8(1)(A))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-05-24",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-04-17",
+    "s": "Pass",
+    "i": [
+     [
+      "Use food equipment not of sound and tight construction (Sec. 8(1)(A))",
+      "S"
+     ],
+     [
+      "Use utensils not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2023-12-05",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to maintain wash water between 60 c and 71 c (Sec. 20(1)(A)(I))",
+      "S"
+     ],
+     [
+      "Use food equipment not of sound and tight construction (Sec. 8(1)(A))",
+      "S"
+     ],
+     [
+      "Use utensils not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   }
+  ]
+ },
  "l-eat-catering-m3h-3n1": {
   "id": "l-eat-catering-m3h-3n1",
   "n": "L-Eat Catering",
@@ -532,6 +892,91 @@
      ],
      [
       "Fail to ensure completion of food handling training by food handler or supervisor (Sec. 32)"
+     ]
+    ]
+   }
+  ]
+ },
+ "lao-lao-bar-m4y-0b6": {
+  "id": "lao-lao-bar-m4y-0b6",
+  "n": "Lao Lao Bar",
+  "st": "5 St Joseph St",
+  "u": "Unit R5-4",
+  "p": "M4Y 1J6",
+  "k": "bar",
+  "t": "Bar / pub",
+  "ts": "name",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-10-26",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-10-21",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not constructed to provide sufficient chemical solution rinse (Sec. 20(1)(a)(ii)(B))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-06-16",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-01-07",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-11-04",
+    "s": "Pass",
+    "i": [
+     [
+      "Use racks not of readily cleanable design (Sec. 31)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-06-18",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-03-07",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-11-04",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-04-30",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to maintain wash water between 60 c and 71 c (Sec. 20(1)(A)(I))",
+      "S"
      ]
     ]
    }

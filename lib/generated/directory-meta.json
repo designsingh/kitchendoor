@@ -11,7 +11,7 @@
   "licenceId": "open-government-licence-toronto"
  },
  "total": 14303,
- "withStaticPage": 20,
+ "withStaticPage": 25,
  "indexableVenues": 99,
  "indexableFsas": [
   "M1L",
@@ -25,13 +25,17 @@
   "M4K",
   "M4L",
   "M4V",
+  "M4Y",
   "M5B",
+  "M5G",
   "M5H",
   "M5R",
   "M5V",
+  "M6A",
   "M6M",
   "M8V",
   "M8Z",
+  "M9C",
   "M9W"
  ],
  "byKind": {

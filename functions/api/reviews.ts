@@ -1,3 +1,4 @@
+import placeAliases from '../../lib/generated/place-aliases.json';
 import {
   AGAIN, bad, dsLookup, floodGuard, Env, json, newId, overLimit, publicReview, num, rateKey, rating, readJson, ReviewRow, ROLES, sourceLabel, str, venuesById, WHENS,
 } from '../_shared';
@@ -68,6 +69,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   let venueName: string;
   let snapshot: string | null = null;
   let newVenue: { name: string; area: string; address: string | null } | null = null;
+  // a stale page may still send a directory id that was merged into a job/review venue: use the canonical venue key
+  if (typeof b.venue_id === 'string') b.venue_id = (placeAliases as Record<string, string>)[b.venue_id] ?? b.venue_id;
   if (typeof b.venue_id === 'string' && b.venue_id) {
     const v = venuesById.get(b.venue_id);
     if (v) {

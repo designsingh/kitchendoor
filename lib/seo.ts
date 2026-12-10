@@ -130,13 +130,16 @@ const hoursLine = (s: JobStats) =>
     ? `${s.fullTime ? plural(s.fullTime, 'role') + ' full-time' : ''}${s.fullTime && s.partTime ? ' and ' : ''}${s.partTime ? plural(s.partTime, 'role') + ' part-time' : ''}.`
     : '';
 
+/** Roles that have a /pay/<role>/ page (defined before the landings, which link to it). */
+export const payRoles: JobRole[] = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host'];
+
 function roleLanding(r: JobRole): Landing {
   const js = byRole(r), s = jobStats(js);
   const cities = s.topCities.map(([c, n]) => `${c} (${n})`);
   return {
     kind: 'role', slug: r, role: r, jobs: js, stats: s,
     indexable: js.length >= MIN_ITEMS_TO_INDEX,
-    title: `${plural(js.length, `${roleTitle(r)} job`)} in Toronto & the GTA`,
+    title: `${roleTitle(r)} jobs in Toronto & the GTA: ${js.length} open now, with pay`,
     h1: `${roleTitle(r)} jobs in Toronto & the GTA`,
     description: `${plural(js.length, `real ${roleNoun[r]} job`)} across the GTA from ${plural(s.employers, 'employer')}${s.hourly ? `, posted wages ${$(s.hourly.low)}–${$(s.hourly.high)}/hr` : ''}. Pay, tips and what workers say about each place.`,
     intro: [
@@ -145,7 +148,7 @@ function roleLanding(r: JobRole): Landing {
       `Every listing links to its original posting on Job Bank or the employer's own careers page. Posted pay is what the employer wrote, not what people actually take home: see what workers report on the pay by role page, and add yours if you've done this job.`,
     ],
     related: [
-      { href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` },
+      ...(payRoles.includes(r) ? [{ href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` }] : []),
       ...s.topCities.map(([c]) => c).filter((c) => byBoth(r, c).length >= MIN_ITEMS_TO_INDEX).map((c) => ({ href: `/jobs/${r}-in-${slugify(c)}/`, label: `${roleTitle(r)} jobs in ${c}` })),
     ],
   };
@@ -157,7 +160,7 @@ function cityLanding(c: string): Landing {
   return {
     kind: 'city', slug: slugify(c), city: c, jobs: js, stats: s,
     indexable: js.length >= MIN_ITEMS_TO_INDEX,
-    title: `${plural(js.length, 'restaurant & kitchen job')} in ${c}`,
+    title: `Restaurant jobs in ${c}: ${js.length} open now, with pay`,
     h1: `Restaurant & kitchen jobs in ${c}`,
     description: `${plural(js.length, `real hospitality job`)} in ${c} from ${plural(s.employers, 'employer')}: ${list(roles.slice(0, 3))}. Stated pay, and honest worker reviews of the places hiring.`,
     intro: [
@@ -177,7 +180,7 @@ function roleCityLanding(r: JobRole, c: string): Landing {
   return {
     kind: 'role-city', slug: `${r}-in-${slugify(c)}`, role: r, city: c, jobs: js, stats: s,
     indexable: js.length >= MIN_ITEMS_TO_INDEX,
-    title: `${plural(js.length, `${roleTitle(r)} job`)} in ${c}`,
+    title: `${roleTitle(r)} jobs in ${c}: ${js.length} open now, with pay`,
     h1: `${roleTitle(r)} jobs in ${c}`,
     description: `${plural(js.length, `${roleNoun[r]} job`)} in ${c}, ON from ${plural(s.employers, 'employer')}${s.hourly ? `. Posted wages ${$(s.hourly.low)}–${$(s.hourly.high)}/hr` : ''}. Real postings, with what workers say about each place.`,
     intro: [
@@ -188,7 +191,7 @@ function roleCityLanding(r: JobRole, c: string): Landing {
     related: [
       { href: `/jobs/${r}/`, label: `${roleTitle(r)} jobs across the GTA` },
       { href: `/jobs/${slugify(c)}/`, label: `All jobs in ${c}` },
-      { href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` },
+      ...(payRoles.includes(r) ? [{ href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` }] : []),
     ],
   };
 }
@@ -202,7 +205,6 @@ export const landingBySlug = new Map(landings.map((l) => [l.slug, l]));
 
 /* ───────── pay-by-role pages (posted wages are real data; community numbers load live) ───────── */
 
-export const payRoles: JobRole[] = ['line-cook', 'prep-cook', 'dishwasher', 'chef', 'server', 'bartender', 'host'];
 export type PayPageData = { role: JobRole; stats: JobStats; indexable: boolean };
 export const payPageFor = (role: JobRole): PayPageData => {
   const stats = jobStats(byRole(role));

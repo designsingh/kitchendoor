@@ -1,0 +1,31 @@
+{
+  "_about": "Hand-verified matches between a job-source venue (/venues/<id>/) and its City of Toronto DineSafe record (estId), for venues whose postings carry no street address so the automatic matcher in scripts/build-directory.mjs cannot place them. Each one was checked against the employer's own location page. Add an entry only when the address is confirmed; leave anything uncertain unmatched.",
+  "matches": {
+    "joey-yorkdale-toronto": {
+      "estId": "001Vo000013QC6TIAW",
+      "dinesafe": "Joey Yorkdale, 3401 Dufferin St, M6A 2T9",
+      "evidence": "https://joeyrestaurants.com/location/joey-yorkdale (3401 Dufferin St)"
+    },
+    "joey-king-street-toronto": {
+      "estId": "001Vo000013QhuuIAC",
+      "dinesafe": "Joey Restaurant King Street, 20 King St W, M5H 1C4",
+      "evidence": "https://joeyrestaurants.com/location/joey-king-street (20 King Street West)"
+    },
+    "joey-sherway-gardens-toronto": {
+      "estId": "001Vo000013QrEhIAK",
+      "dinesafe": "Joey Restaurant (sherway), 25 The West Mall, M9C 1B8",
+      "evidence": "https://joeyrestaurants.com/location/joey-sherway (25 The West Mall, Etobicoke, M9C 1B8)"
+    },
+    "joey-eaton-centre-toronto": {
+      "estId": "001Vo000013QlMVIA0",
+      "dinesafe": "Joey, 1 Dundas St W, M5G 1Z3",
+      "evidence": "https://joeyrestaurants.com/location/joey-eaton-centre (1 Dundas Street West, Eaton Centre)"
+    }
+  },
+  "notMatched": {
+    "joey-don-mills-toronto": "DineSafe lists 'Joey Don Mills Grill Lounge' at 1090 Don Mills Rd, but JOEY's own page puts JOEY Don Mills at 75 O'Neill Road. Different address, so left unmatched.",
+    "joey-markville-markham": "Markham is outside the City of Toronto DineSafe data.",
+    "joey-restaurants-toronto": "Generic company-level record, no location.",
+    "joey-toronto-toronto": "Generic company-level record, no location."
+  }
+}

@@ -1,3 +1,4 @@
+import placeAliases from '../../lib/generated/place-aliases.json';
 import { dsLookup, Env } from '../_shared';
 import { breadcrumb, clientScript, placeBody, placeDescription, placeLd, placeTitle, renderShell, esc } from '../_place';
 import { doodleSvg } from '../../lib/doodles';
@@ -5,6 +6,9 @@ import { doodleSvg } from '../../lib/doodles';
 /** /place/<id>/: a directory venue, rendered from the DineSafe shards. Venues that have a static page redirect to it. */
 export const onRequestGet: PagesFunction<Env, 'id'> = async ({ request, env, params }) => {
   const id = String(params.id ?? '').toLowerCase();
+  // a directory record that was merged into a job/review venue page: one canonical URL, /venues/<id>/
+  const merged = (placeAliases as Record<string, string>)[id];
+  if (merged) return Response.redirect(new URL(`/venues/${merged}/`, request.url).toString(), 301);
   const r = await dsLookup(env, request, id);
   if (!r) {
     return renderShell(env, request, {

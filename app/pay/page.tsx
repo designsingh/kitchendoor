@@ -1,19 +1,28 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { pageMeta } from '@/lib/site';
-import { payRoles, roleTitle } from '@/lib/seo';
+import { dataDate, payPageFor, payRoles, roleTitle } from '@/lib/seo';
+import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
+import { JsonLd } from '@/components/JsonLd';
+import { webPageLd } from '@/lib/jsonld';
 import { SiteShell } from '@/components/SiteShell';
 import { PayByRole } from '@/components/PayByRole';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Restaurant pay by role in Toronto & the GTA: wages, tips, tip-out',
-  description: 'What cooks, servers, bartenders and dishwashers in the GTA say they are paid: median wages, tips per shift and tip-out, by role. Medians only, shown once 5 workers have shared.',
+  title: 'Restaurant job pay & salary in Toronto & the GTA, by role',
+  description: 'What restaurant jobs pay in Toronto and the GTA: posted hourly wages for cooks, chefs, servers, hosts and dishwashers, plus worker-reported median wages, tips per shift and tip-out once 5 workers have shared.',
   path: '/pay/',
 });
 
+const MIN_WAGE = 'https://www.ontario.ca/document/your-guide-employment-standards-act-0/minimum-wage';
+const $ = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`);
+
 export default function PayPage() {
+  // posted hourly wages by role, straight from the current postings (never a made-up figure)
+  const posted = payRoles.map((r) => ({ r, h: payPageFor(r).stats.hourly })).filter((x) => x.h && x.h.n >= 3);
   return (
     <SiteShell>
+      <JsonLd data={webPageLd({ name: 'Restaurant pay by role in Toronto & the GTA', path: '/pay/', description: 'Posted wages by role from current GTA job postings, plus what workers report once enough have shared.', modified: dataDate })} />
       <article className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
         <p className="font-hand text-3xl leading-none text-door">what the job really pays</p>
         <h1 className="mt-2 font-display text-4xl">Pay by role</h1>
@@ -22,6 +31,20 @@ export default function PayPage() {
           median for a role, never one person&apos;s numbers, and only once at least 5 people in that
           role have shared.
         </p>
+        <LastUpdated date={dataDate} />
+        <QuickAnswer>
+          <p>
+            <strong>What do restaurant jobs in Toronto and the GTA pay?</strong>{' '}
+            {posted.length
+              ? `Employers' current postings state hourly wages of ${posted.map(({ r, h }) => `${roleTitle(r).toLowerCase()} ${$(h!.low)}–${$(h!.high)}`).join(', ')} (before tips; posted pay, not what people take home).`
+              : 'Too few current postings state a wage to give a range yet.'}
+          </p>
+          <p>
+            Ontario&apos;s general minimum wage is $17.95 an hour from October 1, 2026, and servers who serve liquor get
+            the same general rate. <a href={MIN_WAGE} target="_blank" rel="noopener noreferrer">Source: Ontario.ca ↗</a>{' '}
+            Worker-reported medians for wages, tips and tip-out appear below once at least 5 people in a role have shared.
+          </p>
+        </QuickAnswer>
         <PayByRole />
         <nav aria-label="Pay by role" className="mt-8">
           <h2 className="font-display text-2xl">Pay by role</h2>
