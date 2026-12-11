@@ -113,8 +113,8 @@ export function placeBody(r: DsRecord): string {
   return `<div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
 <a href="/#rate" class="tap inline-flex items-center text-sm">← Back to search</a>
 <header class="relative mt-3 rounded-lg border border-line bg-surface p-5 sm:p-6">
-<p class="eyebrow text-door">the file on…</p>
-<h1 class="mt-1 font-display text-3xl sm:text-4xl">${esc(r.n)}</h1>
+<p class="eyebrow text-door">staff reviews · pay · tips</p>
+<h1 class="mt-1 font-display text-3xl sm:text-4xl">${esc(r.n)} staff reviews</h1>
 <p class="mt-2">${esc(address(r))}</p>
 <p class="mt-3 text-sm"><strong>${esc(typeNote(r))}</strong>${area ? ` · <a href="/places/${area}/">more places in ${area}</a>` : ''}</p>
 <p class="mt-3 text-xs leading-relaxed text-ink-muted">Listed from Toronto's public DineSafe food-premises inspections. Not hiring right now as far as we know, but if you've worked here, your ticket counts.</p>
@@ -150,10 +150,13 @@ export const breadcrumb = (items: [string, string][]) => ({
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
 });
 
-export const placeTitle = (r: DsRecord) => `${r.n} reviews, pay & health inspections (${r.p ? r.p.slice(0, 3) + ', ' : ''}Toronto)`;
+export const placeTitle = (r: DsRecord) => {
+  const area = r.p ? `${r.p.slice(0, 3)}, Toronto` : 'Toronto';
+  return [`${r.n} staff reviews, pay & tips (${area})`, `${r.n} staff reviews & pay (${area})`, `${r.n} staff reviews (${area})`, `${r.n} staff reviews`].find((t) => t.length <= 60) ?? `${r.n} staff reviews`;
+};
 export const placeDescription = (r: DsRecord) => {
   const last = r.i[0];
-  return `Worked at ${r.n} on ${r.st}, Toronto? Leave an anonymous ticket on pay, tips, scheduling and management. ${r.i.length} City of Toronto DineSafe ${r.i.length === 1 ? 'inspection' : 'inspections'} on record, latest ${fmtDate(last.d)}.`;
+  return `Worked at ${r.n} on ${r.st}, Toronto? No staff reviews yet. Leave the first anonymous one on pay, tips, scheduling and management. ${r.i.length} City of Toronto DineSafe ${r.i.length === 1 ? 'inspection' : 'inspections'} on record, latest ${fmtDate(last.d)}.`;
 };
 
 /** Area page (/places/M6G/): every place we list in a postal area, with real links so crawlers can reach every venue page. */

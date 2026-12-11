@@ -220,4 +220,41 @@ const indexableIds = indexableVenueIds(jobs, reviewStats, todayISO());
 export const venueIndexable = (v: Venue) => indexableIds.has(v.id);
 export const venueArea = (v: Venue) => formatPlace(v.location as Job['location']);
 
+/** Title for a venue page, aimed at the "<venue> reviews" search. The site template adds " | 86list", so the body stays
+ *  within ~60 characters: the fullest variant that fits, never cutting the venue name. */
+export function venueTitle(v: Venue): string {
+  const area = venueArea(v);
+  const variants = [
+    `${v.name} staff reviews, pay & tips (${area})`,
+    `${v.name} staff reviews & pay (${area})`,
+    `${v.name} staff reviews (${area})`,
+    `${v.name} staff reviews`,
+  ];
+  return variants.find((t) => t.length <= 60) ?? variants[variants.length - 1];
+}
+
+const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+
+/** Meta description: says plainly whether there are reviews, and invites the first one when there are none. */
+export function venueDescription(v: Venue): string {
+  const stat = reviewStatFor(v.id);
+  const area = venueArea(v);
+  const jobsHere = venueJobs(v).length;
+  const jobBit = jobsHere ? ` ${jobsHere} open ${jobsHere === 1 ? 'job' : 'jobs'} listed.` : '';
+  const build = (jb: string) => stat
+    ? `${stat.n} staff ${stat.n === 1 ? 'review' : 'reviews'} of ${v.name} (${area}), ${stat.avg.toFixed(1)}/5 overall. Pay, tips, scheduling and management, from people who worked there.${jb}`
+    : `Worked at ${v.name} in ${area}? No staff reviews yet. Be the first to share pay, tips and management, anonymously, in about a minute.${jb}`;
+  const full = build(jobBit);
+  return full.length <= 158 ? full : clip(build(''), 158);
+}
+
+/** Opening paragraph for a venue page. Built from this venue's own facts; says "none yet" when that is the truth. */
+export function venueIntro(v: Venue): string {
+  const stat = reviewStatFor(v.id);
+  const area = venueArea(v);
+  return stat
+    ? `What is it like to work at ${v.name} in ${area}? Here are anonymous reviews from people who worked there, on pay, tips, scheduling, management and safety.`
+    : `Looking for reviews of ${v.name} in ${area}? Nobody has reviewed it on 86list yet, so there is nothing to read, and we will never make something up. If you have worked here, you can write the first review: pay, tips, scheduling, management and safety, anonymous and about a minute.`;
+}
+
 export { formatPay };

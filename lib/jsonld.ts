@@ -79,6 +79,9 @@ export function venueLd(v: Venue): LD {
     '@id': abs(`/venues/${v.id}/`),
     name: v.name,
     url: abs(`/venues/${v.id}/`),
+    description: stat
+      ? `Anonymous staff reviews of ${v.name}: ${stat.n} ${stat.n === 1 ? 'review' : 'reviews'} on 86list.`
+      : `${v.name} in ${v.location.neighbourhood || v.location.city}. No staff reviews on 86list yet.`,
     address: {
       '@type': 'PostalAddress',
       ...(v.location.street ? { streetAddress: v.location.street } : {}),

@@ -16,7 +16,7 @@ import { GuestVsStaff } from '@/components/GuestVsStaff';
 import { Inspections } from '@/components/Inspections';
 import { inspectionsFor } from '@/lib/directory';
 
-export function VenueDetailClient({ venue, venueJobs, facts = [] }: { venue: Venue; venueJobs: Job[]; facts?: string[] }) {
+export function VenueDetailClient({ venue, venueJobs, facts = [], intro }: { venue: Venue; venueJobs: Job[]; facts?: string[]; intro?: string }) {
   const live = useReviewsLive();
   const reviews = useApprovedReviews(venue.id) ?? [];
   const pay = usePay(venue.id);
@@ -39,9 +39,10 @@ export function VenueDetailClient({ venue, venueJobs, facts = [] }: { venue: Ven
         </Link>
 
         <header className="relative mt-3 rounded-lg border border-line bg-surface p-5 sm:p-6">
-          <p className="eyebrow text-door">the file on…</p>
-          <h1 className="mt-1 font-display text-3xl sm:text-4xl">{venue.name}</h1>
+          <p className="eyebrow text-door">staff reviews · pay · tips</p>
+          <h1 className="mt-1 font-display text-3xl sm:text-4xl">{venue.name} staff reviews</h1>
           <p className="mt-2">{address}</p>
+          {intro && <p className="mt-3 text-[15px] leading-relaxed">{intro}</p>}
           <p className="mt-3 text-sm">
             {venue.officialSite ? (
               <a href={venue.officialSite} target="_blank" rel="noopener noreferrer">
@@ -90,11 +91,21 @@ export function VenueDetailClient({ venue, venueJobs, facts = [] }: { venue: Ven
           {reviews.length === 0 ? (
             <div className="mt-3">
               <EmptyState
-                title="No tickets on the spike yet. Be the first."
+                title={`No staff reviews of ${venue.name} yet`}
                 description={
-                  live === 'live'
-                    ? 'Worked here? Tap "Start my ticket" above. Takes about a minute and nobody will know it was you.'
-                    : 'Reviews open soon. Nobody has reviewed this place yet, so there is nothing to show (and we will never make something up).'
+                  live === 'off'
+                    ? 'Nobody has reviewed this place yet, so there is nothing to show. The review form is briefly unavailable; check back in a few minutes.'
+                    : 'Worked here as a server, cook, bartender, host, dishwasher or manager? Tell the next person what the pay, tips and management are really like. Anonymous: no sign-up, no name, no email, and a person reads every review before it goes up.'
+                }
+                action={
+                  live === 'off' ? undefined : (
+                    <a
+                      href={`/?venue=${encodeURIComponent(venue.id)}#rate`}
+                      className="tap inline-flex items-center justify-center rounded-md border border-door bg-door px-5 py-3 text-lg font-bold text-white no-underline hover:bg-door-hover"
+                    >
+                      Write the first review of {venue.name} →
+                    </a>
+                  )
                 }
               />
             </div>
