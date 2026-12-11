@@ -286,72 +286,6 @@
    }
   ]
  },
- "golden-wheat-bakery-cafe-m6m-1b7": {
-  "id": "golden-wheat-bakery-cafe-m6m-1b7",
-  "n": "Golden Wheat Bakery Cafe",
-  "st": "579 Rogers Rd",
-  "p": "M6M 1B7",
-  "k": "cafe",
-  "t": "Café",
-  "ts": "dinesafe",
-  "a": 1,
-  "i": [
-   {
-    "d": "2026-09-21",
-    "s": "Pass"
-   },
-   {
-    "d": "2026-04-27",
-    "s": "Pass"
-   },
-   {
-    "d": "2026-04-24",
-    "s": "Conditional Pass",
-    "i": [
-     [
-      "Operate food premise - mechanical equipment not maintained to maintain wash water between 60°c and 71°c (Sec. 20(1)(A)(I))",
-      "S"
-     ],
-     [
-      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
-      "S"
-     ]
-    ]
-   },
-   {
-    "d": "2025-09-23",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to provide thermometer in refrigeration equipment (Sec. 30(B))",
-      "S"
-     ],
-     [
-      "Fail to protect against entry of pests (Sec. 13(1))",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2024-02-29",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to maintain ventilation system to ensure elimination of fumes (Sec. 11)",
-      "M"
-     ],
-     [
-      "Fail to protect against entry of pests (Sec. 13(1))",
-      "M"
-     ],
-     [
-      "Use shelves not of readily cleanable design (Sec. 31)",
-      "M"
-     ]
-    ]
-   }
-  ]
- },
  "gurume-sushi-m5b-2h9": {
   "id": "gurume-sushi-m5b-2h9",
   "n": "Gurume Sushi",
@@ -892,6 +826,68 @@
      ],
      [
       "Fail to ensure completion of food handling training by food handler or supervisor (Sec. 32)"
+     ]
+    ]
+   }
+  ]
+ },
+ "la-nayarita-mexican-food-m6j-1g6": {
+  "id": "la-nayarita-mexican-food-m6j-1g6",
+  "n": "La Nayarita",
+  "st": "930 Queen St W",
+  "p": "M6J 1G6",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-02-19",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-12-12",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-12-04",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to remove garbage when necessary to maintain sanitary condition (Sec. 12)",
+      "S"
+     ],
+     [
+      "Food premise not maintained to keep food-handling room free from equipment not regularly used (Sec. 7(1)(F))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with walls in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-04-05",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Operate food premise - fail to equip sanitary facility with single service towels or dryer (Sec. 25(3)(E))",
+      "S"
      ]
     ]
    }
@@ -1983,6 +1979,147 @@
    },
    {
     "d": "2024-03-21",
+    "s": "Pass"
+   }
+  ]
+ },
+ "the-cottage-cheese-m5t-1p1": {
+  "id": "the-cottage-cheese-m5t-1p1",
+  "n": "The Cottage Cheese",
+  "st": "64 Oxford St",
+  "p": "M5T 1P1",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-09-15",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with smooth floor surface where washing and toilet fixtures located (Sec. 7(1)(c)(iii))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-05-13",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-01-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with floors in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ],
+     [
+      "No license available at time of inspection. A referral has been made to Municipal Licensing and Standards."
+     ]
+    ]
+   },
+   {
+    "d": "2025-09-11",
+    "s": "Pass",
+    "i": [
+     [
+      "Sanitize utensils in chlorine solution of less than 100 p.p.m. of available chlorine (Sec. 19(B))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-05-02",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-01-21",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-09-03",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-05-02",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with walls in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-01-04",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2023-11-13",
     "s": "Pass"
    }
   ]

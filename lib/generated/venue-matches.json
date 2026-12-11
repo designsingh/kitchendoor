@@ -70,13 +70,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "Golden Wheat Bakery Cafe",
-  "ds": "Golden Wheat Bakery Cafe",
-  "dsAddress": "579 Rogers Rd, M6M 1B7",
-  "how": "postal+name",
-  "sim": 1
- },
- {
   "jobVenue": "Gurume Sushi",
   "ds": "Gurume Sushi",
   "dsAddress": "45 CARLTON ST Unit-5, M5B 2H9",
@@ -89,6 +82,13 @@
   "dsAddress": "3829 Bathurst St, M3H 3N1",
   "how": "postal+name",
   "sim": 1
+ },
+ {
+  "jobVenue": "La Nayarita Mexican food",
+  "ds": "La Nayarita",
+  "dsAddress": "930 Queen St W, M6J 1G6",
+  "how": "postal+name",
+  "sim": 0.5
  },
  {
   "jobVenue": "Oguz Uyghur Cuisine",
@@ -150,6 +150,13 @@
   "jobVenue": "Swiss Chalet/Harvey's",
   "ds": "Swiss Chalet/harvey's",
   "dsAddress": "269 Rexdale Blvd, M9W 1P7",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "The Cottage Cheese",
+  "ds": "The Cottage Cheese",
+  "dsAddress": "64 Oxford St, M5T 1P1",
   "how": "postal+name",
   "sim": 1
  },
