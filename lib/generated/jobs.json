@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-11T06:00:04-05:00",
+ "generatedAt": "2026-12-12T05:51:06-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 98
+   "count": 97
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -43,6 +43,99 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jb-50903143",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50903143",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "Popa",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": "2901 Bayview Avenue",
+    "postalCode": "M2K 1E6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.5,
+    "max": 36.5,
+    "unit": "hour",
+    "text": "$36.50 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-11",
+   "validThrough": "2027-01-01",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Train staff in preparation, cooking and handling of food. Supervision: 5-10 people. Cuisine specialties: Cantonese cuisine . Szechuan. Thai. International. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Attention to detail. Standing for extended periods. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Day. Weekend.",
+   "vacancies": 3,
+   "employerSite": null,
+   "venueId": "popa-m2k-1e6"
+  },
+  {
+   "id": "jb-50902444",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50902444",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Siam Dish Thai Cuisine",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": "730 Guelph Line Unit 4",
+    "postalCode": "L7R 3N5",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 17.95,
+    "max": 22.0,
+    "unit": "hour",
+    "text": "$17.95 to $22.00 hourly (To be negotiated)"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-11",
+   "validThrough": "2026-12-31",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Staff accommodation available. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Supervision: Cook (general). Cuisine specialties: Cantonese cuisine . Szechuan. Japanese cuisine. Thai. International. Security and safety: Criminal record check. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Weight handling: Between 45 and 60 kg (100-132 lbs). Personal suitability: Client focus. Flexibility. Organized. Reliability. Team player. Time management. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Other: Use of artificial intelligence. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Night. On call. To be determined. Day. Weekend. Financial benefits: Gratuities. Other benefits: Other benefits.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "siam-dish-thai-cuisine-l7r-3n5"
+  },
+  {
+   "id": "jb-50901024",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50901024",
+   "title": "head chef",
+   "role": "chef",
+   "employer": "Tinuno Foods",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M4X 1J6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 41.0,
+    "max": 41.0,
+    "unit": "hour",
+    "text": "$41.00 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-11",
+   "validThrough": "2027-01-01",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: More than 20 people. Cuisine specialties: Filipino cuisine. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Initiative. Organized. Reliability. Team player. Employment terms options: Early morning. Morning. Experience: 5 years or more. Employment terms options: Day.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "tinuno-foods-m4x-1j6"
+  },
   {
    "id": "jb-50899195",
    "source": "Job Bank",
@@ -2647,99 +2740,6 @@
    "venueId": "food-factory-inc-l4k-1j1"
   },
   {
-   "id": "jb-50772257",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50772257",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Mustard Garden",
-   "location": {
-    "city": "Milton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L9T 7H5",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.92,
-    "max": 36.92,
-    "unit": "hour",
-    "text": "$36.92 hourly"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-20",
-   "validThrough": "2026-12-11",
-   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Order supplies and equipment. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Work conditions and physical capabilities: Fast-paced environment. Repetitive tasks. Experience: 7 months to less than 1 year. Other benefits: Other benefits.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "mustard-garden-l9t-7h5"
-  },
-  {
-   "id": "jb-50771514",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50771514",
-   "title": "line cook",
-   "role": "line-cook",
-   "employer": "EAST SIDE MARIO'S NEWMARKET",
-   "location": {
-    "city": "East Gwillimbury",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L9N 0A2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Term or contract Full time",
-   "pay": {
-    "min": 38.4,
-    "max": 38.4,
-    "unit": "hour",
-    "text": "$38.40 hourly"
-   },
-   "workHours": "35 to 44 hours per week",
-   "postedDate": "2026-11-20",
-   "validThrough": "2026-12-11",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Food safety/handling skills. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Cuisine specialties: Italian cuisine. Specialization or experience: Specialized environmental skills and knowledge. Work conditions and physical capabilities: Repetitive tasks. Personal suitability: Excellent oral communication. Team player. Time management. Screening questions: Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Night. Day. Weekend. Overtime available. Support for youths: Offers on-the-job training tailored to youth. Supports for visible minorities: Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "east-side-marios-newmarket-l9n-0a2"
-  },
-  {
-   "id": "jb-50771130",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50771130",
-   "title": "executive chef",
-   "role": "chef",
-   "employer": "Gurume Sushi",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5B 2H9",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-20",
-   "validThrough": "2026-12-11",
-   "summary": "Education: Other trades certificate or diploma. or equivalent experience. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook food on a regular basis, or for special guests or functions. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Cuisine specialties: Japanese cuisine. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Personal suitability: Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Employment terms options: Evening. Morning. Experience: 5 years or more. Employment terms options: Night. Day. Weekend. Support for newcomers and refugees: Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for youths: Offers mentorship, coaching and/or networking opportunities for youth. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers .",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "gurume-sushi-m5b-2h9"
-  },
-  {
    "id": "jb-50770372",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -4518,21 +4518,6 @@
    "jobCount": 1
   },
   {
-   "id": "east-side-marios-newmarket-l9n-0a2",
-   "name": "EAST SIDE MARIO'S NEWMARKET",
-   "location": {
-    "city": "East Gwillimbury",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L9N 0A2"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "eden-trattoria-m8v-4g1",
    "name": "Eden Trattoria",
    "location": {
@@ -4645,21 +4630,6 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L6P 4N5"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "gurume-sushi-m5b-2h9",
-   "name": "Gurume Sushi",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5B 2H9"
    },
    "officialSite": null,
    "sources": [
@@ -5013,21 +4983,6 @@
    "jobCount": 1
   },
   {
-   "id": "mustard-garden-l9t-7h5",
-   "name": "Mustard Garden",
-   "location": {
-    "city": "Milton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L9T 7H5"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "nams-hakka-cuisine-l6y-0p7",
    "name": "Nam's Hakka Cuisine",
    "location": {
@@ -5193,6 +5148,21 @@
    "jobCount": 1
   },
   {
+   "id": "popa-m2k-1e6",
+   "name": "Popa",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": "2901 Bayview Avenue",
+    "postalCode": "M2K 1E6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "punjab-land-l6w-3e7",
    "name": "PUNJAB LAND",
    "location": {
@@ -5350,6 +5320,21 @@
     "neighbourhood": "North York",
     "street": null,
     "postalCode": "M2H 3H7"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "siam-dish-thai-cuisine-l7r-3n5",
+   "name": "Siam Dish Thai Cuisine",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": "730 Guelph Line Unit 4",
+    "postalCode": "L7R 3N5"
    },
    "officialSite": null,
    "sources": [
@@ -5579,6 +5564,21 @@
    "officialSite": "https://monocle.com/",
    "sources": [
     "Employer site"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "tinuno-foods-m4x-1j6",
+   "name": "Tinuno Foods",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M4X 1J6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
    ],
    "jobCount": 1
   },
