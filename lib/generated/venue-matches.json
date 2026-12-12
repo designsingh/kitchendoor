@@ -70,9 +70,9 @@
   "sim": 1
  },
  {
-  "jobVenue": "Gurume Sushi",
-  "ds": "Gurume Sushi",
-  "dsAddress": "45 CARLTON ST Unit-5, M5B 2H9",
+  "jobVenue": "KIM’S Noodle",
+  "ds": "Kim's Noodle",
+  "dsAddress": "30 Eglinton Ave E, M4P 1A6",
   "how": "postal+name",
   "sim": 1
  },
@@ -94,6 +94,13 @@
   "jobVenue": "Oguz Uyghur Cuisine",
   "ds": "Oguz Uyghur Cuisine",
   "dsAddress": "1110 Finch Ave W, M3J 2T2",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "Popa",
+  "ds": "Popa",
+  "dsAddress": "2901 Bayview Ave, M2K 1E6",
   "how": "postal+name",
   "sim": 1
  },
@@ -159,6 +166,13 @@
   "dsAddress": "64 Oxford St, M5T 1P1",
   "how": "postal+name",
   "sim": 1
+ },
+ {
+  "jobVenue": "Tinuno Foods",
+  "ds": "Tinuno",
+  "dsAddress": "31 Howard St, M4X 1J6",
+  "how": "postal+name",
+  "sim": 0.5
  },
  {
   "jobVenue": "WANAS SHAWARMA INC.",

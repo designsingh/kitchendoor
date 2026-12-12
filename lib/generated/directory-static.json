@@ -286,44 +286,6 @@
    }
   ]
  },
- "gurume-sushi-m5b-2h9": {
-  "id": "gurume-sushi-m5b-2h9",
-  "n": "Gurume Sushi",
-  "st": "45 CARLTON ST Unit-5",
-  "p": "M5B 2H9",
-  "k": "restaurant",
-  "t": "Restaurant",
-  "ts": "dinesafe",
-  "a": 1,
-  "i": [
-   {
-    "d": "2025-08-26",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2025-04-11",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-11-15",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-05-07",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-03-06",
-    "s": "Pass"
-   }
-  ]
- },
  "joey-eaton-centre-toronto": {
   "id": "joey-eaton-centre-toronto",
   "n": "Joey",
@@ -676,6 +638,68 @@
       "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
       "M"
      ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   }
+  ]
+ },
+ "kims-noodle-m4p-1a6": {
+  "id": "kims-noodle-m4p-1a6",
+  "n": "Kim's Noodle",
+  "st": "30 Eglinton Ave E",
+  "p": "M4P 1A6",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "name",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-12-11",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with clean walls in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-03-27",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-12-11",
+    "s": "Pass",
+    "i": [
+     [
+      "No license available at time of inspection. A referral has been made to Municipal Licensing and Standards."
+     ]
+    ]
+   },
+   {
+    "d": "2025-12-08",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface cleaned as necessary (Sec. 22)",
+      "S"
+     ],
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "No license available at time of inspection. A referral has been made to Municipal Licensing and Standards."
+     ]
+    ]
+   },
+   {
+    "d": "2025-08-27",
+    "s": "Pass",
+    "i": [
      [
       "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
       "M"
@@ -1213,6 +1237,169 @@
      ],
      [
       "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   }
+  ]
+ },
+ "popa-m2k-1e6": {
+  "id": "popa-m2k-1e6",
+  "n": "Popa",
+  "st": "2901 Bayview Ave",
+  "u": "Unit 157",
+  "p": "M2K 1E6",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-06-16",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-03-04",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-11-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Use utensils not in good repair (Sec. 8(1)(B))",
+      "S"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean ceiling in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-07-17",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-04-28",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained to keep food-handling room free from materials not regularly used (Sec. 7(1)(F))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Operate food premise - fail to keep sanitary facility in good repair (Sec. 25(2))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-10-28",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Use utensils not non-toxic in contact with food (Sec. 8(2)(A))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-05-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-02-07",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-02-06",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to protect food from contamination or adulteration (Sec. 26(1))",
+      "C"
+     ],
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ]
+    ]
+   },
+   {
+    "d": "2023-11-16",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Use cloth used for other purpose for cleaning food contact surface (Sec. 16(C))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
       "M"
      ]
     ]
@@ -2121,6 +2308,40 @@
    {
     "d": "2023-11-13",
     "s": "Pass"
+   }
+  ]
+ },
+ "tinuno-foods-m4x-1j6": {
+  "id": "tinuno-foods-m4x-1j6",
+  "n": "Tinuno",
+  "st": "31 Howard St",
+  "p": "M4X 1J6",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-11-10",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-07-09",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-02-09",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-12-15",
+    "s": "Pass",
+    "i": [
+     [
+      "Use equipment not suitable for intended purpose (Sec. 8(1)(D))",
+      "S"
+     ]
+    ]
    }
   ]
  },
