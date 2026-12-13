@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-12T05:51:06-05:00",
+ "generatedAt": "2026-12-13T05:53:19-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 97
+   "count": 93
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -43,6 +43,37 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jb-50915281",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50915281",
+   "title": "chef",
+   "role": "chef",
+   "employer": "MANGAL KEBAB HOUSE",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1R 2S9",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-12",
+   "validThrough": "2027-01-02",
+   "summary": "Education: Other trades certificate or diploma. or equivalent experience. Work site environment: Odours. Hot. Non-smoking. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Supervision: 3-4 people. Certificates, licences, memberships, and courses : Cook Trade Certification. Cuisine specialties: Turkish. Food specialties: Meat, poultry and game. Security and safety: Criminal record check. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Own tools/equipment: Cellular phone. Personal suitability: Dependability. Efficient interpersonal skills. Flexibility. Organized. Reliability. Team player. Screening questions: Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Employment terms options: Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. On call. Day. Weekend. Overtime available. Health benefits: Health care plan. Other benefits: Free parking available. Paid time off (volunteering or personal days). Parking available. Support for newcomers and refugees: Participates in a government or community program or initiative that supports newcomers and/or refugees. Support for youths: Participates in a government or community program or initiative that supports youth employment. Support for Veterans: Participates in a government or community program or initiative that supports Veterans . Support for Indigenous people: Participates in a government or community program or initiative that supports Indigenous people. Support for mature workers: Participates in a government or community program or initiative that supports mature workers . Supports for visible minorities: Participates in a government or community program or initiative that supports members of visible minorities.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "mangal-kebab-house-m1r-2s9"
+  },
   {
    "id": "jb-50903143",
    "source": "Job Bank",
@@ -2709,37 +2740,6 @@
    "venueId": "sushi-yugen-m5h-3s5"
   },
   {
-   "id": "jb-50774507",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50774507",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Food Factory Inc.",
-   "location": {
-    "city": "Concord",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L4K 1J1",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "32.5 hours per week",
-   "postedDate": "2026-11-21",
-   "validThrough": "2026-12-12",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Flexibility. Organized. Reliability. Team player. Time management. Employment terms options: Early morning. Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Morning. On call. Day. Weekend. Overtime required.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "food-factory-inc-l4k-1j1"
-  },
-  {
    "id": "jb-50770372",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -2955,130 +2955,6 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "eden-trattoria-m8v-4g1"
-  },
-  {
-   "id": "jb-50715543",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50715543",
-   "title": "chef",
-   "role": "chef",
-   "employer": "Oguz Uyghur Cuisine",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": null,
-    "postalCode": "M3J 2T2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "40 to 44 hours per week",
-   "postedDate": "2026-11-12",
-   "validThrough": "2026-12-15",
-   "summary": "Education: No degree, certificate or diploma. Work site environment: Wet/damp. Noisy. Hot. Non-smoking. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Cuisine specialties: Halal. Security and safety: Medical exam. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Standing for extended periods. Weight handling: Between 45 and 60 kg (100-132 lbs). Personal suitability: Leadership. Efficient interpersonal skills. Excellent oral communication. Flexibility. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 5 years or more. Employment terms options: Night. Day. Weekend.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "oguz-uyghur-cuisine-m3j-2t2"
-  },
-  {
-   "id": "jb-50713277",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50713277",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Wicked Carib",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Scarborough",
-    "street": "2573 Victoria Park Ave.",
-    "postalCode": "M1T 1A4",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-12",
-   "validThrough": "2026-12-16",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Plan menus and ensure food meets quality standards. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Cuisine specialties: Caribbean and Latin American cuisine. Personal suitability: Client focus. Flexibility. Organized. Reliability. Experience: 1 year to less than 2 years.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "wicked-carib-m1t-1a4"
-  },
-  {
-   "id": "jb-50712391",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50712391",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Kwality Fine Indian Restaurant",
-   "location": {
-    "city": "Burlington",
-    "neighbourhood": null,
-    "street": "2301 Ridgeview Crt",
-    "postalCode": "L7P 3B6",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.1,
-    "max": 37.1,
-    "unit": "hour",
-    "text": "$37.10 hourly"
-   },
-   "workHours": "30 to 35 hours per week",
-   "postedDate": "2026-11-12",
-   "validThrough": "2026-12-17",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Tasks: Determine the size of food portions and costs. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Cuisine specialties: East Indian. Vegetarian. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Handling heavy loads. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Organized. Team player. Employment terms options: Early morning. Evening. Shift. Flexible hours. Experience: 5 years or more. Employment terms options: On call.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "kwality-fine-indian-restaurant-l7p-3b6"
-  },
-  {
-   "id": "jb-50711736",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50711736",
-   "title": "specialist chef",
-   "role": "chef",
-   "employer": "Marche Leo's Market",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5A 0V8",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.88,
-    "max": 37.88,
-    "unit": "hour",
-    "text": "$37.88 hourly"
-   },
-   "workHours": "32 hours per week",
-   "postedDate": "2026-11-12",
-   "validThrough": "2026-12-13",
-   "summary": "Education: Secondary (high) school graduation certificate. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Train staff in preparation, cooking and handling of food. Cuisine specialties: East Indian. Experience: 1 year to less than 2 years. Employment terms options: Morning. Day. Weekend.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "marche-leos-market-m5a-0v8"
   },
   {
    "id": "bz-5a942eae1d9801",
@@ -4578,21 +4454,6 @@
    "jobCount": 1
   },
   {
-   "id": "food-factory-inc-l4k-1j1",
-   "name": "Food Factory Inc.",
-   "location": {
-    "city": "Concord",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L4K 1J1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "fratelli-molinaro-ristorante-ltd-l7e-1c1",
    "name": "FRATELLI MOLINARO RISTORANTE LTD.",
    "location": {
@@ -4848,21 +4709,6 @@
    "jobCount": 1
   },
   {
-   "id": "kwality-fine-indian-restaurant-l7p-3b6",
-   "name": "Kwality Fine Indian Restaurant",
-   "location": {
-    "city": "Burlington",
-    "neighbourhood": null,
-    "street": "2301 Ridgeview Crt",
-    "postalCode": "L7P 3B6"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "l-eat-catering-m3h-3n1",
    "name": "L-Eat Catering",
    "location": {
@@ -4938,13 +4784,13 @@
    "jobCount": 1
   },
   {
-   "id": "marche-leos-market-m5a-0v8",
-   "name": "Marche Leo's Market",
+   "id": "mangal-kebab-house-m1r-2s9",
+   "name": "MANGAL KEBAB HOUSE",
    "location": {
     "city": "Toronto",
-    "neighbourhood": null,
+    "neighbourhood": "Scarborough",
     "street": null,
-    "postalCode": "M5A 0V8"
+    "postalCode": "M1R 2S9"
    },
    "officialSite": null,
    "sources": [
@@ -5065,21 +4911,6 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L6P 4N4"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "oguz-uyghur-cuisine-m3j-2t2",
-   "name": "Oguz Uyghur Cuisine",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": null,
-    "postalCode": "M3J 2T2"
    },
    "officialSite": null,
    "sources": [
@@ -5650,21 +5481,6 @@
     "neighbourhood": null,
     "street": "449 Danforth Ave",
     "postalCode": "M4K 1P1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "wicked-carib-m1t-1a4",
-   "name": "Wicked Carib",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Scarborough",
-    "street": "2573 Victoria Park Ave.",
-    "postalCode": "M1T 1A4"
    },
    "officialSite": null,
    "sources": [
