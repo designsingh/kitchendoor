@@ -1002,104 +1002,41 @@
    }
   ]
  },
- "oguz-uyghur-cuisine-m3j-2t2": {
-  "id": "oguz-uyghur-cuisine-m3j-2t2",
-  "n": "Oguz Uyghur Cuisine",
-  "st": "1110 Finch Ave W",
-  "u": "Unit 35A",
-  "p": "M3J 2T2",
+ "mangal-kebab-house-m1r-2s9": {
+  "id": "mangal-kebab-house-m1r-2s9",
+  "n": "Mangal Kebab House",
+  "st": "1585 Warden Ave",
+  "u": "Unit 3-4",
+  "p": "M1R 2S9",
   "k": "restaurant",
   "t": "Restaurant",
-  "ts": "dinesafe",
+  "ts": "name",
   "a": 1,
   "i": [
    {
-    "d": "2026-12-03",
+    "d": "2026-12-11",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-08-10",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-02-04",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - fail to equip sanitary facility with toilet paper (Sec. 25(3)(B))",
+      "S"
+     ]
+    ]
+   },
+   {
+    "d": "2025-10-27",
     "s": "Pass",
     "i": [
      [
       "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
-      "S"
-     ],
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Operate food premise - equipment not constructed to permit maintenance in sanitary condition (Sec. 9)",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2026-08-14",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Fail to protect against entry of pests (Sec. 13(1))",
-      "M"
-     ],
-     [
-      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2026-04-21",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to provide thermometer in refrigeration equipment (Sec. 30(B))",
-      "S"
-     ]
-    ]
-   },
-   {
-    "d": "2025-11-28",
-    "s": "Pass"
-   },
-   {
-    "d": "2025-11-18",
-    "s": "Conditional Pass",
-    "i": [
-     [
-      "Fail to protect against harbouring of pests (Sec. 13(1))",
-      "S"
-     ],
-     [
-      "Operate food premise - mechanical equipment not maintained to maintain rinse water at 82°c (Sec. 20(1)(A)(II)(A))",
-      "S"
-     ]
-    ]
-   },
-   {
-    "d": "2025-08-21",
-    "s": "Pass",
-    "i": [
-     [
-      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
-      "S"
-     ],
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Fail to ensure presence of food handler or supervisor during all hours of operation (Sec. 32)"
-     ]
-    ]
-   },
-   {
-    "d": "2025-04-24",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to provide thermometer in refrigeration equipment (Sec. 30(B))",
       "S"
      ],
      [
@@ -1107,45 +1044,29 @@
       "S"
      ],
      [
-      "Use utensils not suitable for intended purpose (Sec. 8(1)(D))",
-      "S"
-     ],
-     [
       "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
       "M"
      ]
     ]
    },
    {
-    "d": "2024-11-07",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-11-05",
-    "s": "Conditional Pass",
+    "d": "2025-08-20",
+    "s": "Pass",
     "i": [
-     [
-      "Fail to protect food from contamination or adulteration (Sec. 26(1))",
-      "C"
-     ],
-     [
-      "Fail to clean multi-service articles after use (Sec. 21(1))",
-      "S"
-     ],
      [
       "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
       "S"
      ],
      [
-      "Use equipment not suitable for intended purpose (Sec. 8(1)(D))",
+      "Operate food premise - fail to equip sanitary facility with toilet paper (Sec. 25(3)(B))",
       "S"
      ],
      [
-      "Use handwashing station other than for handwashing of employees (Sec. 7(4))",
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
+     ],
+     [
+      "Use non-corrosion resistant equipment in contact with food (Sec. 8(2)(A))",
       "S"
      ],
      [
@@ -1158,68 +1079,20 @@
     ]
    },
    {
-    "d": "2024-08-16",
-    "s": "Pass",
-    "i": [
-     [
-      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
-      "S"
-     ]
-    ]
+    "d": "2025-04-28",
+    "s": "Pass"
    },
    {
-    "d": "2024-08-07",
-    "s": "Conditional Pass",
+    "d": "2024-11-05",
+    "s": "Pass",
     "i": [
-     [
-      "Fail to ensure equipment surface cleaned as necessary (Sec. 22)",
-      "S"
-     ],
      [
       "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
       "S"
      ],
      [
-      "Fail to maintain records of pest control measures taken (Sec. 13(2))",
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
       "S"
-     ],
-     [
-      "Fail to protect against harbouring of pests (Sec. 13(1))",
-      "S"
-     ],
-     [
-      "Operate food premise - mechanical equipment not maintained to maintain rinse water at 82 c (Sec. 20(1)(A)(II)(A))",
-      "S"
-     ],
-     [
-      "Use dirty cloth for cleaning food contact surface (Sec. 16(b))",
-      "S"
-     ],
-     [
-      "Use handwashing station other than for handwashing of employees (Sec. 7(4))",
-      "S"
-     ],
-     [
-      "Food premise not maintained to keep food-handling room free from materials not regularly used (Sec. 7(1)(F))",
-      "M"
-     ],
-     [
-      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2024-04-25",
-    "s": "Pass",
-    "i": [
-     [
-      "Operate food premise - mechanical equipment not maintained to maintain rinse water at 82 c (Sec. 20(1)(A)(II)(A))",
-      "S"
-     ],
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
      ],
      [
       "Fail to protect against entry of pests (Sec. 13(1))",
@@ -1228,16 +1101,19 @@
     ]
    },
    {
-    "d": "2023-12-04",
+    "d": "2024-07-15",
     "s": "Pass",
     "i": [
      [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
+      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
+      "S"
      ],
      [
-      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
-      "M"
+      "Use utensils not of sound and tight construction (Sec. 8(1)(A))",
+      "S"
+     ],
+     [
+      "Fail to ensure presence of food handler or supervisor during all hours of operation (Sec. 32)"
      ]
     ]
    }
@@ -2472,39 +2348,6 @@
      ],
      [
       "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
-      "M"
-     ]
-    ]
-   }
-  ]
- },
- "wicked-carib-m1t-1a4": {
-  "id": "wicked-carib-m1t-1a4",
-  "n": "Wicked Carib",
-  "st": "2561 Victoria Park Ave",
-  "p": "M1T 1A4",
-  "k": "other",
-  "t": "Food business",
-  "a": 1,
-  "i": [
-   {
-    "d": "2026-08-07",
-    "s": "Pass"
-   },
-   {
-    "d": "2026-06-24",
-    "s": "Pass"
-   },
-   {
-    "d": "2025-07-02",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-12-24",
-    "s": "Pass",
-    "i": [
-     [
-      "Operate food premise - appliances not constructed to permit cleaning (Sec. 9)",
       "M"
      ]
     ]

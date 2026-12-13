@@ -91,9 +91,9 @@
   "sim": 0.5
  },
  {
-  "jobVenue": "Oguz Uyghur Cuisine",
-  "ds": "Oguz Uyghur Cuisine",
-  "dsAddress": "1110 Finch Ave W, M3J 2T2",
+  "jobVenue": "MANGAL KEBAB HOUSE",
+  "ds": "Mangal Kebab House",
+  "dsAddress": "1585 Warden Ave, M1R 2S9",
   "how": "postal+name",
   "sim": 1
  },
@@ -178,13 +178,6 @@
   "jobVenue": "WANAS SHAWARMA INC.",
   "ds": "Wanas Shawarma",
   "dsAddress": "449 Danforth Ave, M4K 1P1",
-  "how": "postal+name",
-  "sim": 1
- },
- {
-  "jobVenue": "Wicked Carib",
-  "ds": "Wicked Carib",
-  "dsAddress": "2561 Victoria Park Ave, M1T 1A4",
   "how": "postal+name",
   "sim": 1
  },
