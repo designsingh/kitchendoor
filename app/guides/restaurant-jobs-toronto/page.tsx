@@ -11,9 +11,9 @@ import { orgRef } from '@/lib/jsonld';
 import { PAGE_DATES } from '@/lib/page-dates';
 
 const PATH = '/guides/restaurant-jobs-toronto/';
-const TITLE = 'How to get a restaurant job in Toronto: where to look, certificates, trial shifts';
+const TITLE = 'How to get a restaurant job in Toronto';
 const DESCRIPTION =
-  'A practical guide for cooks, dishwashers, servers, bartenders and hosts looking for restaurant work in Toronto and the GTA: where openings are posted, Smart Serve and Food Handler certificates, trial shifts and Ontario ESA work-time rules, and what to ask before you say yes.';
+  'Where Toronto restaurant jobs are posted, which certificates you need, what a trial shift means, and what to ask before you say yes. Start here.';
 const PUBLISHED = PAGE_DATES.restaurantJobs.published;
 const MODIFIED = PAGE_DATES.restaurantJobs.modified;
 
