@@ -109,35 +109,6 @@
    }
   ]
  },
- "boston-pizza-m8z-1v1": {
-  "id": "boston-pizza-m8z-1v1",
-  "n": "Boston Pizza",
-  "st": "1602 The Queensway",
-  "u": "Bldg F",
-  "p": "M8Z 1V1",
-  "k": "restaurant",
-  "t": "Restaurant",
-  "ts": "name",
-  "a": 1,
-  "i": [
-   {
-    "d": "2026-07-08",
-    "s": "Pass"
-   },
-   {
-    "d": "2026-03-06",
-    "s": "Pass"
-   },
-   {
-    "d": "2025-06-23",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-11-21",
-    "s": "Pass"
-   }
-  ]
- },
  "chefs-table-m3c-1t5": {
   "id": "chefs-table-m3c-1t5",
   "n": "Chef's Table",
@@ -186,48 +157,6 @@
       "M"
      ]
     ]
-   }
-  ]
- },
- "eden-trattoria-m8v-4g1": {
-  "id": "eden-trattoria-m8v-4g1",
-  "n": "Eden Trattoria",
-  "st": "58 Marine Parade Dr",
-  "p": "M8V 4G1",
-  "k": "restaurant",
-  "t": "Restaurant",
-  "ts": "dinesafe",
-  "a": 1,
-  "i": [
-   {
-    "d": "2026-11-11",
-    "s": "Pass"
-   },
-   {
-    "d": "2026-05-20",
-    "s": "Pass"
-   },
-   {
-    "d": "2025-09-09",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-08-27",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Fail to maintain ventilation system to ensure elimination of odours (Sec. 11)",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2023-11-27",
-    "s": "Pass"
    }
   ]
  },

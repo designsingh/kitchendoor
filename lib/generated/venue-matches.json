@@ -42,23 +42,9 @@
   "sim": 1
  },
  {
-  "jobVenue": "Boston Pizza",
-  "ds": "Boston Pizza",
-  "dsAddress": "1602 The Queensway, M8Z 1V1",
-  "how": "postal+name",
-  "sim": 1
- },
- {
   "jobVenue": "Chef's Table",
   "ds": "Chef's Table",
   "dsAddress": "789 Don Mills Rd Bsmt-B, M3C 1T5",
-  "how": "postal+name",
-  "sim": 1
- },
- {
-  "jobVenue": "Eden Trattoria",
-  "ds": "Eden Trattoria",
-  "dsAddress": "58 Marine Parade Dr, M8V 4G1",
   "how": "postal+name",
   "sim": 1
  },
