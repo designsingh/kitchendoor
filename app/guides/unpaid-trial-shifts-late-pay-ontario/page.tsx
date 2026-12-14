@@ -9,9 +9,9 @@ import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
 import { PAGE_DATES } from '@/lib/page-dates';
 
 const PATH = '/guides/unpaid-trial-shifts-late-pay-ontario/';
-const TITLE = 'Unpaid trial shifts and late pay in Ontario: what workers can do';
+const TITLE = 'Are unpaid trial shifts legal in Ontario?';
 const DESCRIPTION =
-  'Are unpaid trial shifts or stages legal in Ontario? Plain-language answers on trial shifts, pay day, wage statements, late or unpaid wages, the 2-year limit for an ESA claim, and where to get free help. Sourced from Ontario.ca.';
+  'Are unpaid trial shifts legal in Ontario? What the ESA says since March 2024, plus pay day, late wages, and how to file a claim. Get the steps.';
 const PUBLISHED = PAGE_DATES.trialPay.published;
 const MODIFIED = PAGE_DATES.trialPay.modified;
 

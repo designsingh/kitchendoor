@@ -10,9 +10,9 @@ import { orgRef } from '@/lib/jsonld';
 import { PAGE_DATES } from '@/lib/page-dates';
 
 const PATH = '/guides/tip-out-ontario/';
-const TITLE = 'Tip-out in Ontario: rules, tip pools and what to ask before you take a job';
+const TITLE = 'Tip-out laws in Ontario: pools & who can share';
 const DESCRIPTION =
-  'How tip-out works in Ontario restaurants: % of tips vs % of sales, tip pools, whether your employer can keep tips, tips paid by card, and where to complain. With links to the official Ontario ESA guide.';
+  'Ontario tip-out rules for restaurants: tip pools, whether your employer can keep tips, card fees, and where to complain. Read the ESA-sourced guide.';
 const PUBLISHED = PAGE_DATES.tipOut.published;
 const MODIFIED = PAGE_DATES.tipOut.modified;
 
