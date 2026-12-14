@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-13T05:53:19-05:00",
+ "generatedAt": "2026-12-14T05:59:21-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 93
+   "count": 90
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -43,6 +43,68 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jb-50920269",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50920269",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "1001 Western Restaurant Canada Inc.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1V 5M3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.92,
+    "max": 36.92,
+    "unit": "hour",
+    "text": "$36.92 hourly"
+   },
+   "workHours": "35 to 44 hours per week",
+   "postedDate": "2026-12-13",
+   "validThrough": "2027-01-03",
+   "summary": "Education: Other trades certificate or diploma. or equivalent experience. Work site environment: Noisy. Hot. Work setting: Restaurant. Ranks of chefs: Executive chef. Sous-chef. Pastry chef. Meat chef. Tasks: Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 5-10 people. Certificates, licences, memberships, and courses : Cook Trade Certification. Cuisine specialties: Lebanese. Turkish. Halal. Food specialties: Bakery goods and desserts. Meat, poultry and game. Security and safety: Criminal record check. Transportation/travel information: Own transportation. Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Personal suitability: Dependability. Efficient interpersonal skills. Flexibility. Initiative. Organized. Team player. Screening questions: Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Day. Weekend. Overtime available. Other benefits: Free parking available. Other benefits.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "1001-western-restaurant-canada-inc-m1v-5m3"
+  },
+  {
+   "id": "jb-50918718",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50918718",
+   "title": "grill cook",
+   "role": "line-cook",
+   "employer": "PRA FOODS INC.",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6H 6Z3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 17.95,
+    "max": 18.5,
+    "unit": "hour",
+    "text": "$17.95 to $18.50 hourly (To be negotiated)"
+   },
+   "workHours": "30 to 40 hours per week",
+   "postedDate": "2026-12-13",
+   "validThrough": "2026-12-27",
+   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Fast food outlet or concession. Tasks: Determine the size of food portions and costs. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Order supplies and equipment. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Handling heavy loads. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Employment terms options: Shift. Experience: Experience an asset.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "pra-foods-inc-l6h-6z3"
+  },
   {
    "id": "jb-50915281",
    "source": "Job Bank",
@@ -1767,37 +1829,6 @@
    "venueId": "soho-house-toronto-m5h-0a4"
   },
   {
-   "id": "jb-50848542",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50848542",
-   "title": "restaurant cook",
-   "role": "line-cook",
-   "employer": "McAdam Friends Restourant",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "B9-5969 McAdam Road",
-    "postalCode": "L4Z 1N9",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 20.0,
-    "max": 23.0,
-    "unit": "hour",
-    "text": "$20.00 to $23.00 hourly (To be negotiated)"
-   },
-   "workHours": "35 to 48 hours per week",
-   "postedDate": "2026-12-01",
-   "validThrough": "2026-12-22",
-   "summary": "Education: Secondary (high) school graduation certificate. Asset languages: Macedonian. Bosnian. Croatian. Slavic languages. Serbian. Work setting: Restaurant. Tasks: Prepare and cook complete meals or individual dishes and foods. Clean kitchen and work areas. Food preparation. Equipment and machinery experience: Grill. Transportation/travel information: Own transportation. Public transportation is available. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Excellent oral communication. Initiative. Organized. Reliability. Team player. Time management. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Employment terms options: Evening. Experience: 2 years to less than 3 years. Employment terms options: Night. Day. Weekend. Other benefits: Free parking available. Parking available.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "mcadam-friends-restourant-l4z-1n9"
-  },
-  {
    "id": "jb-50847870",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -1946,68 +1977,6 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "osmows-l4k-0h1"
-  },
-  {
-   "id": "jb-50833878",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50833878",
-   "title": "pizza cook",
-   "role": "line-cook",
-   "employer": "Seen Kitchen and Lounge",
-   "location": {
-    "city": "Woodbridge",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L4L 0K1",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 20.0,
-    "max": 26.0,
-    "unit": "hour",
-    "text": "$20.00 to $26.00 hourly (To be negotiated)"
-   },
-   "workHours": "80 hours bi-weekly",
-   "postedDate": "2026-11-29",
-   "validThrough": "2026-12-13",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Employment terms options: Evening. Shift. Experience: 2 years to less than 3 years. Employment terms options: Flexible hours. Morning. Night. On call. Day. Weekend.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "seen-kitchen-and-lounge-l4l-0k1"
-  },
-  {
-   "id": "jb-50833877",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50833877",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Indian Roti House",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "7 - 256 Queens Quay West",
-    "postalCode": "M5J 1B5",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Term or contract Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-11-29",
-   "validThrough": "2026-12-13",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Cuisine specialties: East Indian. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Handling heavy loads. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Dependability. Excellent oral communication. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Time management. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Overtime available.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "indian-roti-house-m5j-1b5"
   },
   {
    "id": "jb-50817733",
@@ -2893,68 +2862,6 @@
    "vacancies": 2,
    "employerSite": null,
    "venueId": "3-mariachis-inc-l4h-2p8"
-  },
-  {
-   "id": "jb-50723610",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50723610",
-   "title": "line cook",
-   "role": "line-cook",
-   "employer": "Boston Pizza",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Etobicoke",
-    "street": null,
-    "postalCode": "M8Z 1V1",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 38.0,
-    "max": 38.0,
-    "unit": "hour",
-    "text": "$38.00 hourly"
-   },
-   "workHours": "35 to 40 hours per week",
-   "postedDate": "2026-11-13",
-   "validThrough": "2026-12-16",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Urban area. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Certificates, licences, memberships, and courses : Food Safety Certificate. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Excellent oral communication. Initiative. Organized. Team player. Time management. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Experience: 1 year to less than 2 years. Other benefits: Free parking available. Support for persons with disabilities: Offers mentorship, coaching and/or networking opportunities for persons with disabilities . Provides awareness training to employees to create a welcoming work environment for persons with disabilities. Applies accessible and inclusive recruitment policies that accommodate persons with disabilities . Support for newcomers and refugees: Recruits newcomers and/or refugees who were displaced by a conflict or a natural disaster (for example: Ukraine, Afghanistan, etc.) . Supports newcomers and/or refugees with foreign credential recognition. Offers mentorship programs that pair newcomers and/or refugees with experienced employees . Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for youths: Offers on-the-job training tailored to youth. Offers mentorship, coaching and/or networking opportunities for youth. Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Offers mentorship, coaching and/or networking opportunities for Indigenous workers . Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers . Facilitates access to Elders who can offer support and guidance to Indigenous workers . Support for mature workers: Provides staff with awareness training to create a welcoming work environment for mature workers . Offers mentorship, coaching and/or networking opportunities for mature workers . Supports for visible minorities: Participates in a government or community program or initiative that supports members of visible minorities. Applies hiring policies that discourage discrimination against members of visible minorities (for example: anonymizing the hiring process, etc.).",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "boston-pizza-m8z-1v1"
-  },
-  {
-   "id": "jb-50721723",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50721723",
-   "title": "pizza cook",
-   "role": "line-cook",
-   "employer": "Eden Trattoria",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Etobicoke",
-    "street": "58 Marine Parade Drive",
-    "postalCode": "M8V 4G1",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.92,
-    "max": 36.92,
-    "unit": "hour",
-    "text": "$36.92 hourly"
-   },
-   "workHours": "30 hours per week",
-   "postedDate": "2026-11-13",
-   "validThrough": "2026-12-15",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Dependability. Excellent oral communication. Organized. Reliability. Team player. Time management. Employment terms options: Early morning. Evening. Experience: 1 year to less than 2 years. Employment terms options: Morning. Night. Day. Weekend. Support for newcomers and refugees: Supports social and labour market integration of newcomers and/or refugees (for example: facilitating access to community resources, language training, skills training, etc.). Supports newcomers and/or refugees with foreign credential recognition. Support for youths: Offers on-the-job training tailored to youth. Support for Indigenous people: Develops and maintains relationships with indigenous communities, indigenous-owned businesses and organizations .",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "eden-trattoria-m8v-4g1"
   },
   {
    "id": "bz-5a942eae1d9801",
@@ -4064,6 +3971,21 @@
  ],
  "venues": [
   {
+   "id": "1001-western-restaurant-canada-inc-m1v-5m3",
+   "name": "1001 Western Restaurant Canada Inc.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1V 5M3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "3-mariachis-inc-l4h-2p8",
    "name": "3 mariachis inc.",
    "location": {
@@ -4274,21 +4196,6 @@
    "jobCount": 1
   },
   {
-   "id": "boston-pizza-m8z-1v1",
-   "name": "Boston Pizza",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Etobicoke",
-    "street": null,
-    "postalCode": "M8Z 1V1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "camp-tanamakoon-l6j-3k5",
    "name": "Camp Tanamakoon",
    "location": {
@@ -4394,21 +4301,6 @@
    "jobCount": 1
   },
   {
-   "id": "eden-trattoria-m8v-4g1",
-   "name": "Eden Trattoria",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Etobicoke",
-    "street": "58 Marine Parade Drive",
-    "postalCode": "M8V 4G1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "el-mariachi-l5m-1l7",
    "name": "El Mariachi",
    "location": {
@@ -4506,21 +4398,6 @@
     "neighbourhood": null,
     "street": "299 Rathburn Road West",
     "postalCode": "L5B 4C1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "indian-roti-house-m5j-1b5",
-   "name": "Indian Roti House",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "7 - 256 Queens Quay West",
-    "postalCode": "M5J 1B5"
    },
    "officialSite": null,
    "sources": [
@@ -4799,21 +4676,6 @@
    "jobCount": 1
   },
   {
-   "id": "mcadam-friends-restourant-l4z-1n9",
-   "name": "McAdam Friends Restourant",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "B9-5969 McAdam Road",
-    "postalCode": "L4Z 1N9"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "mr-souvlaki-l7g-4b1",
    "name": "Mr. Souvlaki",
    "location": {
@@ -4994,6 +4856,21 @@
    "jobCount": 1
   },
   {
+   "id": "pra-foods-inc-l6h-6z3",
+   "name": "PRA FOODS INC.",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6H 6Z3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "punjab-land-l6w-3e7",
    "name": "PUNJAB LAND",
    "location": {
@@ -5121,21 +4998,6 @@
     "neighbourhood": "Scarborough",
     "street": null,
     "postalCode": null
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "seen-kitchen-and-lounge-l4l-0k1",
-   "name": "Seen Kitchen and Lounge",
-   "location": {
-    "city": "Woodbridge",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L4L 0K1"
    },
    "officialSite": null,
    "sources": [
