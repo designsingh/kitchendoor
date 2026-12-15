@@ -35,6 +35,13 @@
   "sim": 0.5
  },
  {
+  "jobVenue": "Aroma Espresso Bar",
+  "ds": "Aroma Espresso Bar",
+  "dsAddress": "2040 Avenue Rd, M5M 4A6",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
   "jobVenue": "Barnsteiner's",
   "ds": "Barnsteiner's",
   "dsAddress": "1 Balmoral Ave, M4V 3B9",
@@ -105,13 +112,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "Sala Modern Thai Kitchen & Bar",
-  "ds": "Sala Modern Thai Kitchen Bar",
-  "dsAddress": "1262 Danforth Ave, M4J 1M6",
-  "how": "postal+name",
-  "sim": 1
- },
- {
   "jobVenue": "Salu Salo",
   "ds": "Salu Salo",
   "dsAddress": "280 Wilson Ave, M3H 1S8",
@@ -140,16 +140,16 @@
   "sim": 1
  },
  {
-  "jobVenue": "Swiss Chalet/Harvey's",
-  "ds": "Swiss Chalet/harvey's",
-  "dsAddress": "269 Rexdale Blvd, M9W 1P7",
+  "jobVenue": "The Cottage Cheese",
+  "ds": "The Cottage Cheese",
+  "dsAddress": "64 Oxford St, M5T 1P1",
   "how": "postal+name",
   "sim": 1
  },
  {
-  "jobVenue": "The Cottage Cheese",
-  "ds": "The Cottage Cheese",
-  "dsAddress": "64 Oxford St, M5T 1P1",
+  "jobVenue": "THE OVEN FRESH",
+  "ds": "The Oven Fresh",
+  "dsAddress": "3430 Sheppard Ave E, M1T 3K4",
   "how": "postal+name",
   "sim": 1
  },
