@@ -6,6 +6,7 @@ import { SiteShell } from '@/components/SiteShell';
 import { JobsBoard } from '@/components/JobsBoard';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { LastUpdated } from '@/components/AnswerBlocks';
+import { rememberFrom } from '@/lib/reviews-api';
 
 export function JobsIndexClient({ browse, intro = [], updated }: { browse: { role: { href: string; label: string }[]; city: { href: string; label: string }[] }; intro?: string[]; updated?: string }) {
   return (
@@ -52,6 +53,15 @@ export function JobsIndexClient({ browse, intro = [], updated }: { browse: { rol
             </ul>
           </div>
         </nav>
+        <p className="mb-6 text-sm text-ink-muted">
+          <Link
+            href="/?from=jobs-list#rate"
+            onClick={() => rememberFrom('jobs-list')}
+            className="tap inline-flex items-center underline-offset-2 hover:underline"
+          >
+            Worked at one of these places? Review it anonymously
+          </Link>
+        </p>
         <Suspense fallback={<p className="rounded-lg border border-line p-6">Plating the openings…</p>}>
           <JobsBoard basePath="/jobs/" heading={null} syncUrl />
         </Suspense>
