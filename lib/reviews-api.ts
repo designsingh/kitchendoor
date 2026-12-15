@@ -37,12 +37,28 @@ export type SubmitResult = { ok: true } | { ok: false; error: string };
 
 const FROM_KEY = '86list.from';
 
+function sanitizeFrom(label: string): string {
+  return label.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24);
+}
+
+/** Persist a campaign label for this tab. Use on CTA clicks so client navigations that drop ?from= still attribute the ticket. */
+export function rememberFrom(label: string): void {
+  if (typeof window === 'undefined') return;
+  const clean = sanitizeFrom(label);
+  if (!clean) return;
+  try {
+    sessionStorage.setItem(FROM_KEY, clean);
+  } catch {
+    /* private mode / blocked storage */
+  }
+}
+
 /** Campaign label from ?from= (e.g. ?from=gbc). Remembered for this tab only, sent only as an aggregate source. */
 export function getFrom(): string | undefined {
   if (typeof window === 'undefined') return undefined;
   try {
     const q = new URLSearchParams(window.location.search).get('from');
-    if (q) sessionStorage.setItem(FROM_KEY, q.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24));
+    if (q) sessionStorage.setItem(FROM_KEY, sanitizeFrom(q));
     return sessionStorage.getItem(FROM_KEY) || undefined;
   } catch {
     return undefined;

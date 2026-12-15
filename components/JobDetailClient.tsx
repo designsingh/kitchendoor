@@ -8,7 +8,7 @@ import { formatUpdated } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
 import { PayBadge } from '@/components/PayBadge';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
-import { TicketPrompt } from '@/components/TicketPrompt';
+import { rememberFrom } from '@/lib/reviews-api';
 import { niceTitle } from '@/lib/jsonld';
 import { payRoles } from '@/lib/seo';
 
@@ -101,11 +101,24 @@ export function JobDetailClient({
           </p>
         </header>
 
-        {venue && (
-          <div className="mt-5">
-            <TicketPrompt place={{ id: venue.id, name: venue.name, area: place }} from="job" />
-          </div>
-        )}
+        <aside className="mt-5 rounded-lg border border-line bg-surface p-5" aria-label="Leave a review">
+          <h2 className="font-display text-2xl text-ink">Worked here?</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+            Leave an anonymous review of {job.employer}: pay, tip-out, scheduling, management. No account, about a
+            minute.
+          </p>
+          <Link
+            href={
+              venue
+                ? `/?venue=${encodeURIComponent(venue.id)}&from=job-page#rate`
+                : '/?from=job-page#rate'
+            }
+            onClick={() => rememberFrom('job-page')}
+            className="tap mt-4 inline-flex items-center rounded-md border border-door bg-door px-5 py-2.5 text-base font-bold text-white no-underline hover:bg-door-hover"
+          >
+            Leave an anonymous review
+          </Link>
+        </aside>
 
         <section className="mt-6 rounded-lg border border-line bg-surface p-5">
           <h2 className="font-display text-2xl text-ink">Pay</h2>
