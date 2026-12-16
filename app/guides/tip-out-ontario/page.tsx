@@ -352,7 +352,9 @@ export default function TipOutGuide() {
         </p>
         <p className="mt-3">
           Also: <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay in Ontario</Link>{' '}
-          (pay day, wage statements and what to do when tips or wages are late), and{' '}
+          (pay day, wage statements and what to do when tips or wages are late),{' '}
+          <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">breaks, cut shifts and overtime</Link>{' '}
+          (the three-hour rule, meal breaks and overtime after 44), and{' '}
           <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage</Link>: tips don&apos;t count toward it.
         </p>
         <div className="ticket mt-6 p-5">

@@ -24,6 +24,7 @@ export function ExploreLinks() {
             <li><Link href="/guides/tip-out-ontario/" className="tap inline-flex items-center">Tip-out in Ontario: how it works and what the law says</Link></li>
             <li><Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">How to get a restaurant job in Toronto</Link></li>
             <li><Link href="/guides/unpaid-trial-shifts-late-pay-ontario/" className="tap inline-flex items-center">Unpaid trial shifts and late pay in Ontario</Link></li>
+            <li><Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/" className="tap inline-flex items-center">Breaks, cut shifts and overtime in Ontario</Link></li>
           </ul>
           <h2 className="mt-5 font-display text-xl">Pay by role</h2>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">

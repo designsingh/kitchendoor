@@ -135,7 +135,8 @@ const faqs: { q: string; a: string; body: React.ReactNode }[] = [
         report to work, and are sent home after less than three hours, you must be paid the higher of three hours at your
         regular rate, or what you earned for the time worked plus your regular wage for the rest of the three hours. It
         doesn&apos;t apply if your regular shift is three hours or less, or in some cases where the reason was beyond the
-        employer&apos;s control. <Ext href={MIN_WAGE}>Ontario.ca: Minimum wage ↗</Ext>
+        employer&apos;s control. <Ext href={MIN_WAGE}>Ontario.ca: Minimum wage ↗</Ext> Full walkthrough:{' '}
+        <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/#three-hour">breaks, cut shifts and overtime</Link>.
       </p>
     ),
   },
@@ -266,6 +267,11 @@ export default function MinimumWagePage() {
           <li>
             <strong>Trial shifts count as work.</strong> A trial shift that tests the skills of the job is paid work. See{' '}
             <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay</Link>.
+          </li>
+          <li>
+            <strong>Cut early? Check the three-hour rule.</strong> More on cut shifts, meal breaks and overtime after 44
+            hours in{' '}
+            <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">breaks, cut shifts and overtime</Link>.
           </li>
         </ul>
 

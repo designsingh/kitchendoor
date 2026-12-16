@@ -296,7 +296,8 @@ export default function RestaurantJobsGuide() {
             <strong>Breaks:</strong> When do staff actually get their meal break on a busy shift? The ESA says an employee
             must not work more than five hours in a row without a 30-minute eating period free from work, and that meal
             breaks are unpaid unless the employment contract requires payment.{' '}
-            <Ext href={ESA_HOURS}>Ontario.ca: Hours of work ↗</Ext>
+            <Ext href={ESA_HOURS}>Ontario.ca: Hours of work ↗</Ext> More on breaks, cut shifts and overtime:{' '}
+            <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">breaks, cut shifts and overtime in Ontario</Link>.
           </li>
           <li>
             <strong>Training and trial shifts:</strong> Is there a trial shift or training period, is it paid, and how
