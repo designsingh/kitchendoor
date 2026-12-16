@@ -381,6 +381,7 @@ export default function UnpaidTrialShiftsLatePayGuide() {
         <p className="mt-3">
           See also: <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage explained</Link>,{' '}
           <Link href="/guides/tip-out-ontario/">tip-out in Ontario</Link>,{' '}
+          <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">breaks, cut shifts and overtime</Link>,{' '}
           <Link href="/guides/restaurant-jobs-toronto/">how to get a restaurant job in Toronto</Link>, and{' '}
           <Link href="/pay/">pay by role</Link>.
         </p>

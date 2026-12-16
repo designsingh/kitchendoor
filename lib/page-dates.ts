@@ -5,6 +5,7 @@ export const PAGE_DATES = {
   tipOut: { published: '2026-12-09', modified: '2026-12-09' },
   restaurantJobs: { published: '2026-12-09', modified: '2026-12-09' },
   trialPay: { published: '2026-12-10', modified: '2026-12-10' },
+  breaksOvertime: { published: '2026-12-16', modified: '2026-12-16' },
   minWage: { published: '2026-12-10', modified: '2026-12-10' },
   about: { published: '2026-12-09', modified: '2026-12-09' },
 } as const;

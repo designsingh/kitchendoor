@@ -136,8 +136,9 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
         )}
 
         <p className="mt-6 text-sm">
-          Also: <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage explained</Link> and{' '}
-          <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay</Link>.
+          Also: <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage explained</Link>,{' '}
+          <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay</Link>, and{' '}
+          <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">breaks, cut shifts and overtime</Link>.
         </p>
 
         <nav aria-label="Other roles" className="mt-8 text-sm">

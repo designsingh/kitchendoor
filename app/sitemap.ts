@@ -51,6 +51,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/guides/tip-out-ontario/', PAGE_DATES.tipOut.modified],
     ['/guides/restaurant-jobs-toronto/', PAGE_DATES.restaurantJobs.modified],
     ['/guides/unpaid-trial-shifts-late-pay-ontario/', PAGE_DATES.trialPay.modified],
+    ['/guides/restaurant-breaks-cut-shifts-overtime-ontario/', PAGE_DATES.breaksOvertime.modified],
     ['/pay/minimum-wage-ontario/', PAGE_DATES.minWage.modified],
   ];
   const venueList = venues.filter(venueIndexable);

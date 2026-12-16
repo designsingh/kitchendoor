@@ -22,6 +22,7 @@ export function Footer() {
           <li><Link href="/pay/" className="tap inline-flex items-center">Pay by role</Link></li>
           <li><Link href="/guides/tip-out-ontario/" className="tap inline-flex items-center">Tip-out in Ontario (guide)</Link></li>
           <li><Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">Getting a restaurant job (guide)</Link></li>
+          <li><Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/" className="tap inline-flex items-center">Breaks, cut shifts &amp; overtime (guide)</Link></li>
           <li><Link href="/employers/" className="tap inline-flex items-center">For employers</Link></li>
         </ul>
         <ul className="space-y-1">

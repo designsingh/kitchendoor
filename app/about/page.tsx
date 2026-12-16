@@ -54,7 +54,7 @@ export default function AboutPage() {
           <li><Link href="/#rate">Rate a place you have worked</Link> in about a minute, anonymously.</li>
           <li><Link href="/pay/">See pay by role</Link>: posted wages today, and worker-reported medians once enough people share.</li>
           <li><Link href="/jobs/">Browse real jobs</Link> in Toronto and the GTA, linked to the original posting.</li>
-          <li>Read plain-English guides: <Link href="/guides/tip-out-ontario/">tip-out in Ontario</Link> and <Link href="/guides/restaurant-jobs-toronto/">how to get a restaurant job in Toronto</Link>.</li>
+          <li>Read plain-English guides: <Link href="/guides/tip-out-ontario/">tip-out in Ontario</Link>, <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">breaks, cut shifts and overtime</Link>, and <Link href="/guides/restaurant-jobs-toronto/">how to get a restaurant job in Toronto</Link>.</li>
         </ul>
 
         <h2 id="moderation" className="mt-8 font-display text-2xl">How reviews are moderated</h2>

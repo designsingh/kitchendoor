@@ -72,6 +72,11 @@ export default function PayPage() {
           pools work, what the Employment Standards Act says about employers keeping tips, and what to ask before you
           take a job.
         </p>
+        <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
+          <strong>Guide:</strong>{' '}
+          <Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">Breaks, cut shifts and overtime in Ontario</Link>:
+          the three-hour rule when sent home early, meal breaks, overtime after 44 hours, and rest between shifts.
+        </p>
       </article>
     </SiteShell>
   );
