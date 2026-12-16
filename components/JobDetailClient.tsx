@@ -17,11 +17,14 @@ type Related = { href: string; label: string }[];
 export function JobDetailClient({
   job,
   venue,
+  placeHref = null,
   expiredAtBuild,
   related,
 }: {
   job: Job;
   venue: Venue | null;
+  /** When the old /venues/ page 301s to a DineSafe /place/ page. */
+  placeHref?: string | null;
   expiredAtBuild: boolean;
   related: Related;
 }) {
@@ -48,8 +51,14 @@ export function JobDetailClient({
 
         {expired && (
           <p role="status" className="mt-4 rounded-md border border-danger bg-danger-soft px-4 py-3 font-bold text-danger">
-            This posting has expired{job.validThrough ? ` (closed ${formatDate(job.validThrough)})` : ''}. It may already be filled.
-            Check the source, or <Link href={`/jobs/${job.role}/`}>see current {roleLabels[job.role].toLowerCase()} jobs</Link>.
+            This posting has closed{job.validThrough ? ` (${formatDate(job.validThrough)})` : ''}. It may already be filled.
+            Check the source, or{' '}
+            {related.some((r) => r.href === `/jobs/${job.role}/`) ? (
+              <Link href={`/jobs/${job.role}/`}>see current {roleLabels[job.role].toLowerCase()} jobs</Link>
+            ) : (
+              <Link href="/jobs/">see current jobs</Link>
+            )}
+            .
           </p>
         )}
 
@@ -65,17 +74,27 @@ export function JobDetailClient({
               <Link href={`/venues/${venue.id}/`} className="text-lg font-bold">
                 {job.employer}
               </Link>
+            ) : placeHref ? (
+              <Link href={placeHref} className="text-lg font-bold">
+                {job.employer}
+              </Link>
             ) : (
               <p className="text-lg font-bold">
                 {job.employer}{' '}
-                <span className="text-sm font-normal text-ink-muted">(business name not published in the posting)</span>
+                {!job.venueId && (
+                  <span className="text-sm font-normal text-ink-muted">(business name not published in the posting)</span>
+                )}
               </p>
             )}
           </div>
           <p className="mt-1 text-ink-muted">{address}</p>
 
           <div className="mt-4 flex flex-wrap gap-2">
-            <Link href={`/jobs/${job.role}/`} className={`${chip} no-underline hover:bg-door-soft`}>{roleLabels[job.role]}</Link>
+            {related.some((r) => r.href === `/jobs/${job.role}/`) ? (
+              <Link href={`/jobs/${job.role}/`} className={`${chip} no-underline hover:bg-door-soft`}>{roleLabels[job.role]}</Link>
+            ) : (
+              <span className={chip}>{roleLabels[job.role]}</span>
+            )}
             {employment && <span className={chip}>{employment}</span>}
             {job.workHours && <span className={chip}>{job.workHours}</span>}
             {job.vacancies && job.vacancies > 1 && <span className={chip}>{job.vacancies} vacancies</span>}

@@ -91,7 +91,7 @@ for (const file of pages) {
     const noindex = /noindex/.test(metaRobots(html));
     if (!lds.some((l) => l['@type'] === 'JobPosting')) {
       jobPagesNoLd++;
-      if (!/This posting has expired|expired/.test(html)) err(url, 'job page has no JobPosting and is not marked expired');
+      if (!/This posting has closed|This posting has expired|expired|closed/.test(html)) err(url, 'job page has no JobPosting and is not marked expired');
       if (!noindex && !/noindex/.test(readFileSync(join(OUT, 'robots.txt'), 'utf8') + metaRobots(html))) err(url, 'expired job page is indexable');
     }
   }

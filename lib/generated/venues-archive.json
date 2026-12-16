@@ -1,0 +1,837 @@
+{
+ "updatedAt": "2026-12-16T14:58:53-05:00",
+ "venues": {
+  "3-mariachis-inc-l4h-2p8": {
+   "id": "3-mariachis-inc-l4h-2p8",
+   "name": "3 mariachis inc.",
+   "location": {
+    "city": "Woodbridge",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4H 2P8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "afg-management-inc-m5h-3s5": {
+   "id": "afg-management-inc-m5h-3s5",
+   "name": "AFG Management Inc",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "150 York St",
+    "postalCode": "M5H 3S5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "alpha-resources-ltd-m1r-3c3": {
+   "id": "alpha-resources-ltd-m1r-3c3",
+   "name": "Alpha Resources Ltd",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1R 3C3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "bap-zip-2-l4s-0b5": {
+   "id": "bap-zip-2-l4s-0b5",
+   "name": "BAP.ZIP 2",
+   "location": {
+    "city": "Richmond Hill",
+    "neighbourhood": null,
+    "street": "1285 Elgin Mills Rd. suite Unit 103",
+    "postalCode": "L4S 0B5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "beertown-toronto-m5j-0e8": {
+   "id": "beertown-toronto-m5j-0e8",
+   "name": "Beertown Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "125 Wellington Street West",
+    "postalCode": "M5J 0E8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "blazing-kitchen-m8z-5g6": {
+   "id": "blazing-kitchen-m8z-5g6",
+   "name": "Blazing Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Etobicoke",
+    "street": null,
+    "postalCode": "M8Z 5G6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "borgata-event-centre-l4k-4l8": {
+   "id": "borgata-event-centre-l4k-4l8",
+   "name": "Borgata Event Centre",
+   "location": {
+    "city": "Concord",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4K 4L8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "boston-pizza-m8z-1v1": {
+   "id": "boston-pizza-m8z-1v1",
+   "name": "Boston Pizza",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Etobicoke",
+    "street": null,
+    "postalCode": "M8Z 1V1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "brar-sweets-restaurant-l6t-4n2": {
+   "id": "brar-sweets-restaurant-l6t-4n2",
+   "name": "Brar Sweets & Restaurant",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6T 4N2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "camp-tanamakoon-l6j-3k5": {
+   "id": "camp-tanamakoon-l6j-3k5",
+   "name": "Camp Tanamakoon",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6J 3K5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "desi-bar-grill-l4k-5y5": {
+   "id": "desi-bar-grill-l4k-5y5",
+   "name": "DESI BAR & GRILL",
+   "location": {
+    "city": "Concord",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4K 5Y5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "east-side-marios-newmarket-l9n-0a2": {
+   "id": "east-side-marios-newmarket-l9n-0a2",
+   "name": "EAST SIDE MARIO'S NEWMARKET",
+   "location": {
+    "city": "East Gwillimbury",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L9N 0A2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "eden-trattoria-m8v-4g1": {
+   "id": "eden-trattoria-m8v-4g1",
+   "name": "Eden Trattoria",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Etobicoke",
+    "street": "58 Marine Parade Drive",
+    "postalCode": "M8V 4G1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "fidaa-authentic-hyderabadi-kitchen-l6y-6b8": {
+   "id": "fidaa-authentic-hyderabadi-kitchen-l6y-6b8",
+   "name": "Fidaa Authentic Hyderabadi Kitchen",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": "50 Sky Harbour Dr",
+    "postalCode": "L6Y 6B8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "food-factory-inc-l4k-1j1": {
+   "id": "food-factory-inc-l4k-1j1",
+   "name": "Food Factory Inc.",
+   "location": {
+    "city": "Concord",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4K 1J1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "fresh-bite-meat-l6p-3w4": {
+   "id": "fresh-bite-meat-l6p-3w4",
+   "name": "Fresh Bite & Meat",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": "25 Cherrycrest Drive",
+    "postalCode": "L6P 3W4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "giro-ditalia-ristorante-l4k-4v3": {
+   "id": "giro-ditalia-ristorante-l4k-4v3",
+   "name": "Giro D’Italia Ristorante",
+   "location": {
+    "city": "Concord",
+    "neighbourhood": null,
+    "street": "8740 Jane Street",
+    "postalCode": "L4K 4V3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "golden-wheat-bakery-cafe-m6m-1b7": {
+   "id": "golden-wheat-bakery-cafe-m6m-1b7",
+   "name": "Golden Wheat Bakery Cafe",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "York",
+    "street": null,
+    "postalCode": "M6M 1B7"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "gurume-sushi-m5b-2h9": {
+   "id": "gurume-sushi-m5b-2h9",
+   "name": "Gurume Sushi",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M5B 2H9"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "il-postino-l3r-2g9": {
+   "id": "il-postino-l3r-2g9",
+   "name": "Il Postino",
+   "location": {
+    "city": "Unionville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L3R 2G9"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "indian-roti-house-m5j-1b5": {
+   "id": "indian-roti-house-m5j-1b5",
+   "name": "Indian Roti House",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "7 - 256 Queens Quay West",
+    "postalCode": "M5J 1B5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "joey-eaton-centre-toronto": {
+   "id": "joey-eaton-centre-toronto",
+   "name": "JOEY Eaton Centre",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://joeyrestaurants.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "kwality-fine-indian-restaurant-l7p-3b6": {
+   "id": "kwality-fine-indian-restaurant-l7p-3b6",
+   "name": "Kwality Fine Indian Restaurant",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": "2301 Ridgeview Crt",
+    "postalCode": "L7P 3B6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "local-public-eatery-leaside-toronto": {
+   "id": "local-public-eatery-leaside-toronto",
+   "name": "LOCAL Public Eatery, Leaside",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://localpubliceatery.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "local-public-eatery-liberty-village-toronto": {
+   "id": "local-public-eatery-liberty-village-toronto",
+   "name": "LOCAL Public Eatery, Liberty Village",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://localpubliceatery.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "local-public-eatery-toronto": {
+   "id": "local-public-eatery-toronto",
+   "name": "LOCAL Public Eatery",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://localpubliceatery.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "marche-leos-market-m5a-0v8": {
+   "id": "marche-leos-market-m5a-0v8",
+   "name": "Marche Leo's Market",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M5A 0V8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "marron-bistro-m6c-2c5": {
+   "id": "marron-bistro-m6c-2c5",
+   "name": "Marron Bistro",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "948 Eglinton Ave. W.",
+    "postalCode": "M6C 2C5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "mcadam-friends-restourant-l4z-1n9": {
+   "id": "mcadam-friends-restourant-l4z-1n9",
+   "name": "McAdam Friends Restourant",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "B9-5969 McAdam Road",
+    "postalCode": "L4Z 1N9"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "mustard-garden-l9t-7h5": {
+   "id": "mustard-garden-l9t-7h5",
+   "name": "Mustard Garden",
+   "location": {
+    "city": "Milton",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L9T 7H5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "oguz-uyghur-cuisine-m3j-2t2": {
+   "id": "oguz-uyghur-cuisine-m3j-2t2",
+   "name": "Oguz Uyghur Cuisine",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": null,
+    "postalCode": "M3J 2T2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "pai-restaurant-inc-m5j-3b2": {
+   "id": "pai-restaurant-inc-m5j-3b2",
+   "name": "PAI RESTAURANT INC",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "81 Bay Street 4th Floor, Toronto ON M5J 3B2",
+    "postalCode": "M5J 3B2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "pak-sweets-l5v-3a4": {
+   "id": "pak-sweets-l5v-3a4",
+   "name": "Pak Sweets",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "1010 Dream Crest Rd suite 1",
+    "postalCode": "L5V 3A4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "pape-market-foodland-m4k-1r2": {
+   "id": "pape-market-foodland-m4k-1r2",
+   "name": "Pape Market Foodland",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M4K 1R2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "pharma-medica-research-inc-m1s-3v6": {
+   "id": "pharma-medica-research-inc-m1s-3v6",
+   "name": "Pharma Medica Research Inc.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1S 3V6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "pizza-pizza-l1n-2j2": {
+   "id": "pizza-pizza-l1n-2j2",
+   "name": "Pizza Pizza",
+   "location": {
+    "city": "Whitby",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L1N 2J2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "prince-of-india-l7s-2h9": {
+   "id": "prince-of-india-l7s-2h9",
+   "name": "PRINCE OF INDIA",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L7S 2H9"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "ravine-cafe-breakfast-lunch-l4k-3p4": {
+   "id": "ravine-cafe-breakfast-lunch-l4k-3p4",
+   "name": "Ravine Cafe - Breakfast & Lunch",
+   "location": {
+    "city": "Concord",
+    "neighbourhood": null,
+    "street": "8575 Keele Street",
+    "postalCode": "L4K 3P4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "red-panda-pavilion-l5g-1j6": {
+   "id": "red-panda-pavilion-l5g-1j6",
+   "name": "Red Panda Pavilion",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "730 Lakeshore Rd E",
+    "postalCode": "L5G 1J6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "royal-paan-l6y-0e3": {
+   "id": "royal-paan-l6y-0e3",
+   "name": "ROYAL PAAN",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": "80 RIVERMONT ROAD",
+    "postalCode": "L6Y 0E3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "sala-modern-thai-kitchen-bar-m4j-1m6": {
+   "id": "sala-modern-thai-kitchen-bar-m4j-1m6",
+   "name": "Sala Modern Thai Kitchen & Bar",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "M4J 1M6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "seen-kitchen-and-lounge-l4l-0k1": {
+   "id": "seen-kitchen-and-lounge-l4l-0k1",
+   "name": "Seen Kitchen and Lounge",
+   "location": {
+    "city": "Woodbridge",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4L 0K1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "swiss-chalet-harveys-m9w-1p7": {
+   "id": "swiss-chalet-harveys-m9w-1p7",
+   "name": "Swiss Chalet/Harvey's",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Etobicoke",
+    "street": null,
+    "postalCode": "M9W 1P7"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "talent-employment-inc-m9l-1s7": {
+   "id": "talent-employment-inc-m9l-1s7",
+   "name": "Talent Employment Inc",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": null,
+    "postalCode": "M9L 1S7"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "the-crepe-kitchen-restaurant-l6j-3c7": {
+   "id": "the-crepe-kitchen-restaurant-l6j-3c7",
+   "name": "The Crepe Kitchen Restaurant",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": "88 Dunn St",
+    "postalCode": "L6J 3C7"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "the-host-fine-indian-cuisine-l4b-1g9": {
+   "id": "the-host-fine-indian-cuisine-l4b-1g9",
+   "name": "The Host Fine Indian Cuisine",
+   "location": {
+    "city": "Richmond Hill",
+    "neighbourhood": null,
+    "street": "14 -10 East Wilmot Street",
+    "postalCode": "L4B 1G9"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "tk-ultra-lounge-l5t-2z8": {
+   "id": "tk-ultra-lounge-l5t-2z8",
+   "name": "Tk Ultra Lounge",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5T 2Z8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "valenca-importers-exporters-ltd-m6n-2h8": {
+   "id": "valenca-importers-exporters-ltd-m6n-2h8",
+   "name": "Valenca Importers & Exporters Ltd.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "York",
+    "street": "450 Alliance Avenue",
+    "postalCode": "M6N 2H8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "vivo-pizza-pasta-l4l-9l9": {
+   "id": "vivo-pizza-pasta-l4l-9l9",
+   "name": "Vivo Pizza & Pasta",
+   "location": {
+    "city": "Woodbridge",
+    "neighbourhood": null,
+    "street": "7540 Weston Rd.",
+    "postalCode": "L4L 9L9"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "wanas-shawarma-inc-m4k-1p1": {
+   "id": "wanas-shawarma-inc-m4k-1p1",
+   "name": "WANAS SHAWARMA INC.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "449 Danforth Ave",
+    "postalCode": "M4K 1P1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "wicked-carib-m1t-1a4": {
+   "id": "wicked-carib-m1t-1a4",
+   "name": "Wicked Carib",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": "2573 Victoria Park Ave.",
+    "postalCode": "M1T 1A4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  },
+  "zen-japanese-restaurant-l3r-2n2": {
+   "id": "zen-japanese-restaurant-l3r-2n2",
+   "name": "Zen Japanese Restaurant",
+   "location": {
+    "city": "Markham",
+    "neighbourhood": null,
+    "street": "7634 Woodbine Avenue",
+    "postalCode": "L3R 2N2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 0,
+   "archived": true
+  }
+ }
+}

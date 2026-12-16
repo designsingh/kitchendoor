@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { jobs, venues } from '@/lib/data';
+import { jobs, venueRedirects, venues } from '@/lib/data';
 import { JobDetailClient } from '@/components/JobDetailClient';
 import { LandingPage } from '@/components/LandingPage';
 import { JsonLd } from '@/components/JsonLd';
@@ -37,14 +37,20 @@ export default async function JobsSlugPage({ params }: { params: Promise<{ slug:
   const job = jobs.find((j) => j.id === slug);
   if (job) {
     const venue = job.venueId ? venues.find((v) => v.id === job.venueId) ?? null : null;
+    const placeHref = !venue && job.venueId && venueRedirects[job.venueId] ? `/place/${venueRedirects[job.venueId]}/` : null;
     const expired = isExpired(job);
     const city = job.location.city;
-    const cityPage = landingBySlug.get(`${job.role}-in-${city.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`);
+    const citySlug = city.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    const cityPage = landingBySlug.get(`${job.role}-in-${citySlug}`);
+    const sameEmployer = liveJobs.filter((j) => j.employer.toLowerCase() === job.employer.toLowerCase() && j.id !== job.id);
+    const sameRoleCity = liveJobs.filter((j) => j.role === job.role && j.location.city === city && j.id !== job.id && !sameEmployer.some((s) => s.id === j.id));
+    const sameRole = liveJobs.filter((j) => j.role === job.role && j.location.city !== city && j.id !== job.id && !sameEmployer.some((s) => s.id === j.id) && !sameRoleCity.some((s) => s.id === j.id));
+    const similar = [...sameEmployer, ...sameRoleCity, ...sameRole].slice(0, 6);
     const related = [
       ...(landingBySlug.has(job.role) ? [{ href: `/jobs/${job.role}/`, label: `${roleLabels[job.role]} jobs` }] : []),
       ...(cityPage ? [{ href: `/jobs/${cityPage.slug}/`, label: `${roleLabels[job.role]} jobs in ${city}` }] : []),
-      ...(landingBySlug.has(city.toLowerCase().replace(/[^a-z0-9]+/g, '-')) ? [{ href: `/jobs/${city.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/`, label: `All jobs in ${city}` }] : []),
-      ...liveJobs.filter((j) => j.venueId && j.venueId === job.venueId && j.id !== job.id).slice(0, 3).map((j) => ({ href: `/jobs/${j.id}/`, label: `${niceTitle(j.title)} at ${j.employer}` })),
+      ...(landingBySlug.has(citySlug) ? [{ href: `/jobs/${citySlug}/`, label: `All jobs in ${city}` }] : []),
+      ...similar.map((j) => ({ href: `/jobs/${j.id}/`, label: `${niceTitle(j.title)} at ${j.employer}` })),
     ];
     return (
       <>
@@ -57,7 +63,7 @@ export default async function JobsSlugPage({ params }: { params: Promise<{ slug:
             { name: niceTitle(job.title), path: `/jobs/${job.id}/` },
           ])}
         />
-        <JobDetailClient job={job} venue={venue} expiredAtBuild={expired} related={related} />
+        <JobDetailClient job={job} venue={venue} placeHref={placeHref} expiredAtBuild={expired} related={related} />
       </>
     );
   }

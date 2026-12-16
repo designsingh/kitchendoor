@@ -57,6 +57,9 @@ for (const [u, p] of pages) if (p.indexable && !smSet.has(u)) warn.push(`indexab
 
 // internal links
 const fsas = new Set(existsSync('public/data/ds/a') ? readdirSync('public/data/ds/a').map((f) => f.replace('.json', '')) : []);
+const venueRedirects = existsSync('lib/generated/venue-redirects.json')
+  ? JSON.parse(readFileSync('lib/generated/venue-redirects.json', 'utf8')).redirects ?? {}
+  : {};
 const resolvable = (path) => {
   const clean = path.split('#')[0].split('?')[0];
   if (!clean || clean === '/') return true;
@@ -64,6 +67,8 @@ const resolvable = (path) => {
   if (clean.startsWith('/place/')) return true; // dynamic, validated against the shards below
   const m = clean.match(/^\/places\/([A-Z0-9]{3})\/$/);
   if (m) return fsas.has(m[1]);
+  const venueM = clean.match(/^\/venues\/([^/]+)\/?$/);
+  if (venueM && venueRedirects[venueM[1]]) return true; // Cloudflare Pages _redirects → /place/
   if (pages.has(clean.endsWith('/') ? clean : clean + '/')) return true;
   return existsSync(join(OUT, clean)) && statSync(join(OUT, clean)).isFile();
 };

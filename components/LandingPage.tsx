@@ -39,10 +39,24 @@ export function LandingPage({ page }: { page: Landing }) {
         </div>
       </div>
       <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <h2 className="mb-3 font-display text-2xl">
-          {page.jobs.length} real {page.jobs.length === 1 ? 'posting' : 'postings'}
-        </h2>
-        <SeoJobList jobs={page.jobs} />
+        {page.jobs.length === 0 ? (
+          <div className="rounded-lg border border-line bg-surface p-5">
+            <h2 className="font-display text-2xl">No open jobs right now</h2>
+            <p className="mt-2 text-sm leading-relaxed">
+              Nothing matching this search is on the board at the moment. Use the links below for nearby roles and cities, or browse the full list.
+            </p>
+            <p className="mt-3 text-sm">
+              <Link href="/jobs/" className="font-bold">Browse all jobs →</Link>
+            </p>
+          </div>
+        ) : (
+          <>
+            <h2 className="mb-3 font-display text-2xl">
+              {page.jobs.length} real {page.jobs.length === 1 ? 'posting' : 'postings'}
+            </h2>
+            <SeoJobList jobs={page.jobs} />
+          </>
+        )}
         {page.related.length > 0 && (
           <nav aria-label="Related pages" className="mt-10">
             <h2 className="font-display text-xl">Keep looking</h2>

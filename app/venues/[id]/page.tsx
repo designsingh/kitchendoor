@@ -42,6 +42,8 @@ function venueFacts(v: (typeof venues)[number]): string[] {
     facts.push(
       `${jobsHere.length} open ${jobsHere.length === 1 ? 'job' : 'jobs'} listed: ${[...new Set(jobsHere.map((j) => j.title.toLowerCase()))].slice(0, 4).join(', ')}${jobsHere.length > 4 ? ' and more' : ''}.${pays.length ? ` Pay as stated in the postings: ${[...new Set(pays)].slice(0, 3).join('; ')}.` : ' The postings do not state pay.'}`
     );
+  } else if (v.archived) {
+    facts.push(`No open jobs at ${v.name} on 86list right now. Browse the jobs list for current openings, or leave a review if you have worked here.`);
   }
   if (insp && insp.i.length) {
     const last = insp.i[0];

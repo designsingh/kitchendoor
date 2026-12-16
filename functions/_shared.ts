@@ -1,6 +1,8 @@
 // Shared helpers for 86list Pages Functions. No route handlers in this file.
 import generated from '../lib/generated/jobs.json';
 import reviewed from '../lib/generated/reviewed-venues.json';
+import venuesArchive from '../lib/generated/venues-archive.json';
+import venueRedirectsJson from '../lib/generated/venue-redirects.json';
 
 import { shardOf } from '../lib/dshash.mjs';
 
@@ -14,8 +16,14 @@ export interface Env {
 
 type GenVenue = { id: string; name: string; location: { neighbourhood?: string | null; city: string; street?: string | null; postalCode?: string | null } };
 type GenVenueFull = GenVenue & { officialSite?: string | null; sources?: string[] };
-// current postings + archived venues that have reviews (same union the site is built from)
-const venueList = [...(generated as unknown as { venues: GenVenueFull[] }).venues, ...(reviewed as unknown as GenVenueFull[])];
+const redirects = (venueRedirectsJson as { redirects?: Record<string, string> }).redirects ?? {};
+const liveVenues = (generated as unknown as { venues: GenVenueFull[] }).venues;
+const reviewedVenues = reviewed as unknown as GenVenueFull[];
+const archivedVenues = Object.values(
+  (venuesArchive as { venues?: Record<string, GenVenueFull> }).venues ?? {}
+).filter((v) => !redirects[v.id]);
+// Live postings + reviewed archives + retired venue pages (redirected ones use /place/ + dsLookup instead)
+const venueList = [...liveVenues, ...reviewedVenues, ...archivedVenues];
 type GenJob = { id: string; title: string; employer: string; venueId: string | null };
 export const jobsById = new Map(((generated as unknown as { jobs: GenJob[] }).jobs).map((j) => [j.id, j] as const));
 export const venuesById = new Map(venueList.map((v) => [v.id, v] as const));
