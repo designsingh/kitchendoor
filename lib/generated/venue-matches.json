@@ -21,13 +21,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "JOEY Eaton Centre",
-  "ds": "Joey",
-  "dsAddress": "1 Dundas St W, M5G 1Z3",
-  "how": "verified-address",
-  "sim": 1
- },
- {
   "jobVenue": "A&W Beaches",
   "ds": "A & W",
   "dsAddress": "2004 Queen St E, M4L 1J3",
@@ -91,6 +84,13 @@
   "sim": 1
  },
  {
+  "jobVenue": "Piano Piano Colborne Inc.",
+  "ds": "Piano Piano",
+  "dsAddress": "55 Colborne St, M5E 1E3",
+  "how": "postal+name",
+  "sim": 0.5
+ },
+ {
   "jobVenue": "Popa",
   "ds": "Popa",
   "dsAddress": "2901 Bayview Ave, M2K 1E6",
@@ -147,6 +147,13 @@
   "sim": 1
  },
  {
+  "jobVenue": "The Flaming Stove at Hasty Market #66",
+  "ds": "Hasty Market /flaming Stove",
+  "dsAddress": "21 Davisville Ave, M4S 1G3",
+  "how": "postal+name",
+  "sim": 0.8
+ },
+ {
   "jobVenue": "THE OVEN FRESH",
   "ds": "The Oven Fresh",
   "dsAddress": "3430 Sheppard Ave E, M1T 3K4",
@@ -159,13 +166,6 @@
   "dsAddress": "31 Howard St, M4X 1J6",
   "how": "postal+name",
   "sim": 0.5
- },
- {
-  "jobVenue": "WANAS SHAWARMA INC.",
-  "ds": "Wanas Shawarma",
-  "dsAddress": "449 Danforth Ave, M4K 1P1",
-  "how": "postal+name",
-  "sim": 1
  },
  {
   "jobVenue": "Lao Lao Bar",
