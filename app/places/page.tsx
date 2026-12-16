@@ -5,7 +5,7 @@ import { directoryMeta, DS_DATASET_URL, DS_HOW_URL, DS_LICENCE_URL, KIND_LABEL }
 import { pageMeta } from '@/lib/site';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Every restaurant, café and bar in Toronto: reviews, pay and health inspections',
+  title: 'Toronto restaurants, cafés & bars by postal area',
   description:
     'Browse restaurants, cafés, bars, bakeries and banquet halls across Toronto by postal area. Leave an anonymous staff ticket and see City of Toronto DineSafe inspections for each place.',
   path: '/places/',

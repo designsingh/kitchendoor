@@ -5,7 +5,7 @@ import { JobDetailClient } from '@/components/JobDetailClient';
 import { LandingPage } from '@/components/LandingPage';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd, jobPostingLd, niceTitle } from '@/lib/jsonld';
-import { isExpired, landingBySlug, landings, liveJobs } from '@/lib/seo';
+import { isExpired, jobPageTitle, landingBySlug, landings, liveJobs } from '@/lib/seo';
 import { formatPay, formatPlace, roleLabels } from '@/lib/filters';
 import { pageMeta } from '@/lib/site';
 
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (job) {
     const pay = job.pay ? ` · ${formatPay(job)}` : '';
     return pageMeta({
-      title: `${niceTitle(job.title)} at ${job.employer}, ${formatPlace(job.location)}`,
+      title: jobPageTitle(job),
       description: `${niceTitle(job.title)} job at ${job.employer} in ${formatPlace(job.location)}${pay}. Posted ${job.postedDate}. See pay, apply at the source, and read what workers say about the place.`.slice(0, 300),
       path: `/jobs/${job.id}/`,
       indexable: !isExpired(job),

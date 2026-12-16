@@ -6,12 +6,16 @@ import { LastUpdated } from '@/components/AnswerBlocks';
 import { venues } from '@/lib/data';
 import { breadcrumbLd } from '@/lib/jsonld';
 import { dataDate, reviewStatFor, venueArea, venueIndexable, venueJobs } from '@/lib/seo';
-import { pageMeta } from '@/lib/site';
+import { pageMeta, pickTitle } from '@/lib/site';
 
 const list = venues.filter(venueIndexable);
 
 export const metadata: Metadata = pageMeta({
-  title: `Toronto & GTA restaurants hiring or reviewed: ${list.length} venues with open jobs`,
+  title: pickTitle([
+    `Toronto & GTA venues hiring or reviewed (${list.length})`,
+    `GTA venues hiring or reviewed (${list.length})`,
+    `GTA venues on 86list (${list.length})`,
+  ]),
   description: `${list.length} real Toronto and GTA restaurants, cafés and bars with open jobs or worker reviews on 86list, listed by city with their open postings and review counts.`,
   path: '/venues/',
   indexable: list.length > 0,

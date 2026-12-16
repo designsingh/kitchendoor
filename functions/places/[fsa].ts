@@ -14,7 +14,7 @@ export const onRequestGet: PagesFunction<Env, 'fsa'> = async ({ request, env, pa
   const list = (await res.json()) as [string, string, string, number, number][];
   const path = `/places/${fsa}/`;
   return renderShell(env, request, {
-    title: `Restaurants, cafés & bars in ${fsa}, Toronto: reviews and inspections`,
+    title: `Places in ${fsa}, Toronto: reviews & inspections`,
     description: `${list.length} restaurants, cafés, bars and bakeries in Toronto postal area ${fsa}. Staff tickets, pay and City of Toronto DineSafe inspections for each.`,
     path,
     // indexable only when this area lists at least one venue with an approved review or an open job (flag 2, see build-directory.mjs)

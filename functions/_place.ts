@@ -73,24 +73,80 @@ export const guestBlock = (id: string) => `<div id="gs-sentinel" aria-hidden="tr
 <p class="mt-2 text-xs text-ink-muted">Guest numbers from <a id="gs-link" href="https://www.google.com/maps" rel="noopener nofollow" target="_blank">Google Maps</a>, fetched live. Staff numbers are 86list tickets, read by a person before they go up.</p>
 </section>`;
 
-/** Inline script: reviews + guest block. No framework. All text via textContent. */
-export const clientScript = (id: string) => `<script>(function(){var id=${JSON.stringify(id)};
+/** Public review shape used by SSR + the inline client script (matches functions/api/reviews.ts). */
+export type PlaceReview = {
+  id: string;
+  role: string;
+  overall: number;
+  again?: string;
+  text?: string;
+  postedDate: string;
+};
+
+const ROLE_LABEL: Record<string, string> = {
+  'line-cook': 'Line cook', 'prep-cook': 'Prep cook', dishwasher: 'Dishwasher', chef: 'Chef / sous',
+  server: 'Server', bartender: 'Bartender', host: 'Host', barista: 'Barista', counter: 'Counter / cashier',
+  'other-boh': 'Back of house', 'other-foh': 'Front of house',
+};
+const AGAIN_LABEL: Record<string, string> = { yes: 'Yes', maybe: 'Maybe', no: 'No' };
+
+function pluralTickets(n: number) {
+  return `${n.toLocaleString('en-CA')} staff ${n === 1 ? 'ticket' : 'tickets'}`;
+}
+
+/**
+ * Server-rendered review list markup (same classes as clientScript).
+ * Pass null when D1 was unavailable (leave the list empty for the client to fill).
+ * Pass [] for a successful empty query (honest empty state in HTML). Never invent tickets.
+ */
+export function reviewsHtml(reviews: PlaceReview[] | null): { sum: string; list: string; ssr: boolean } {
+  if (reviews === null) return { sum: '', list: '', ssr: false };
+  if (!reviews.length) {
+    return {
+      sum: '',
+      list: `<p class="rounded-lg border border-line bg-surface px-4 py-6 text-center text-sm">No tickets on the spike yet. Nobody has fired one for this place, and we will never make one up. Be the first.</p>`,
+      ssr: true,
+    };
+  }
+  const avg = reviews.reduce((a, r) => a + r.overall, 0) / reviews.length;
+  const sum = `${avg.toFixed(1)}/5 overall · ${pluralTickets(reviews.length)}`;
+  const list = reviews
+    .map((r) => {
+      const role = ROLE_LABEL[r.role] || r.role;
+      const again = r.again ? `<p class="mt-2 text-sm">Work there again: ${esc(AGAIN_LABEL[r.again] || r.again)}</p>` : '';
+      const text = r.text ? `<p class="mt-3 whitespace-pre-line">${esc(r.text)}</p>` : '';
+      return `<article class="ticket p-4"><header class="flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2"><p class="font-bold">${esc(role)} · ${r.overall}/5</p><span class="text-xs text-ink-muted">${esc(r.postedDate)}</span></header>${again}${text}</article>`;
+    })
+    .join('');
+  return { sum, list, ssr: true };
+}
+
+/**
+ * Inline script: guest block + reviews hydration.
+ * When the server already rendered #rev-list (data-ssr="1"), do not wipe or rebuild it — only seed window.__staff
+ * for the guest comparison. When SSR was empty/unavailable, fetch as before.
+ */
+export const clientScript = (id: string, ssrReviews: PlaceReview[] | null = null) => `<script>(function(){var id=${JSON.stringify(id)};
 var roles={'line-cook':'Line cook','prep-cook':'Prep cook',dishwasher:'Dishwasher',chef:'Chef / sous',server:'Server',bartender:'Bartender',host:'Host',barista:'Barista',counter:'Counter / cashier','other-boh':'Back of house','other-foh':'Front of house'};
 var again={yes:'Yes',maybe:'Maybe',no:'No'};
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function plural(n,a,b){return n.toLocaleString('en-CA')+' '+(n===1?a:b)}
-var staff=fetch('/api/reviews?venue='+encodeURIComponent(id)).then(function(r){return r.json()}).catch(function(){return null});
-staff.then(function(d){
+function paint(rs){
   var box=document.getElementById('rev-list'),sum=document.getElementById('rev-sum');if(!box)return;
-  var rs=d&&d.ok?d.reviews:[];window.__staff=rs;
+  window.__staff=rs;
+  if(box.getAttribute('data-ssr')==='1')return; // server HTML already shows the tickets / empty state
+  box.textContent='';
   if(!rs.length){box.appendChild(el('p','rounded-lg border border-line bg-surface px-4 py-6 text-center text-sm','No tickets on the spike yet. Nobody has fired one for this place, and we will never make one up. Be the first.'));return}
   var avg=rs.reduce(function(a,r){return a+r.overall},0)/rs.length;
-  sum.textContent=avg.toFixed(1)+'/5 overall · '+plural(rs.length,'staff ticket','staff tickets');
+  if(sum)sum.textContent=avg.toFixed(1)+'/5 overall · '+plural(rs.length,'staff ticket','staff tickets');
   rs.forEach(function(r){var a=el('article','ticket p-4'),h=el('header','flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-2');
     h.appendChild(el('p','font-bold',(roles[r.role]||r.role)+' · '+r.overall+'/5'));h.appendChild(el('span','text-xs text-ink-muted',r.postedDate));a.appendChild(h);
     if(r.again)a.appendChild(el('p','mt-2 text-sm','Work there again: '+(again[r.again]||r.again)));
     if(r.text)a.appendChild(el('p','mt-3 whitespace-pre-line',r.text));box.appendChild(a)})
-});
+}
+var ssr=${JSON.stringify(ssrReviews)};
+var staff=ssr?Promise.resolve({ok:true,reviews:ssr}):fetch('/api/reviews?venue='+encodeURIComponent(id)).then(function(r){return r.json()}).catch(function(){return null});
+staff.then(function(d){paint(d&&d.ok?d.reviews:[])});
 function showGuest(){
   // live Google rating, fetched only now that the block is near the viewport; never stored, never cached
   fetch('/api/guest-rating?venue='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){return r.json()}).catch(function(){return null}).then(function(g){
@@ -108,8 +164,9 @@ var sent=document.getElementById('gs-sentinel');
 if(sent){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();showGuest()}},{rootMargin:'300px'});io.observe(sent)}else showGuest()}
 })();</script>`;
 
-export function placeBody(r: DsRecord): string {
+export function placeBody(r: DsRecord, reviews: PlaceReview[] | null = null): string {
   const area = r.p ? r.p.slice(0, 3) : '';
+  const rev = reviewsHtml(reviews);
   return `<div class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
 <a href="/#rate" class="tap inline-flex items-center text-sm">← Back to search</a>
 <header class="relative mt-3 rounded-lg border border-line bg-surface p-5 sm:p-6">
@@ -128,21 +185,34 @@ export function placeBody(r: DsRecord): string {
 ${guestBlock(r.id)}
 <section class="mt-8" aria-labelledby="rev-h">
 <h2 id="rev-h" class="font-display text-2xl sm:text-3xl">What people say</h2>
-<p id="rev-sum" class="mt-1 text-sm font-bold"></p>
-<div id="rev-list" class="mt-3 space-y-3"></div>
+<p id="rev-sum" class="mt-1 text-sm font-bold">${esc(rev.sum)}</p>
+<div id="rev-list" class="mt-3 space-y-3" data-ssr="${rev.ssr ? '1' : '0'}">${rev.list}</div>
 </section>
 ${inspectionsSection(r)}
 </div>`;
 }
 
-export const placeLd = (r: DsRecord) => ({
-  '@context': 'https://schema.org',
-  '@type': r.k === 'bar' ? 'BarOrPub' : r.k === 'cafe' ? 'CafeOrCoffeeShop' : r.k === 'bakery' ? 'Bakery' : r.k === 'icecream' ? 'IceCreamShop' : r.k === 'restaurant' || r.k === 'takeout' ? 'Restaurant' : 'FoodEstablishment',
-  '@id': `${SITE}/place/${r.id}/`,
-  name: r.n,
-  url: `${SITE}/place/${r.id}/`,
-  address: { '@type': 'PostalAddress', ...(r.st ? { streetAddress: r.st } : {}), addressLocality: 'Toronto', addressRegion: 'ON', ...(r.p ? { postalCode: r.p } : {}), addressCountry: 'CA' },
-});
+export const placeLd = (r: DsRecord, reviews: PlaceReview[] = []) => {
+  const ld: Record<string, unknown> = {
+    '@context': 'https://schema.org',
+    '@type': r.k === 'bar' ? 'BarOrPub' : r.k === 'cafe' ? 'CafeOrCoffeeShop' : r.k === 'bakery' ? 'Bakery' : r.k === 'icecream' ? 'IceCreamShop' : r.k === 'restaurant' || r.k === 'takeout' ? 'Restaurant' : 'FoodEstablishment',
+    '@id': `${SITE}/place/${r.id}/`,
+    name: r.n,
+    url: `${SITE}/place/${r.id}/`,
+    address: { '@type': 'PostalAddress', ...(r.st ? { streetAddress: r.st } : {}), addressLocality: 'Toronto', addressRegion: 'ON', ...(r.p ? { postalCode: r.p } : {}), addressCountry: 'CA' },
+  };
+  if (reviews.length >= 1) {
+    const avg = reviews.reduce((a, x) => a + x.overall, 0) / reviews.length;
+    ld.aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: Math.round(avg * 10) / 10,
+      ratingCount: reviews.length,
+      bestRating: 5,
+      worstRating: 1,
+    };
+  }
+  return ld;
+};
 
 export const breadcrumb = (items: [string, string][]) => ({
   '@context': 'https://schema.org',
@@ -150,13 +220,37 @@ export const breadcrumb = (items: [string, string][]) => ({
   itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + path })),
 });
 
+/** Title body only; shell template adds " | 86list". Keep full document title ≤ 65 chars. */
+const TITLE_BODY_MAX = 56;
+const fitTitleBody = (body: string) => {
+  const s = body.replace(/\s+/g, ' ').trim();
+  if (s.length <= TITLE_BODY_MAX) return s;
+  const cut = s.slice(0, TITLE_BODY_MAX - 1);
+  const at = cut.lastIndexOf(' ');
+  const base = (at >= 24 ? cut.slice(0, at) : cut).replace(/[\s,;:·|/_(\-–—]+$/u, '');
+  return `${base || cut}…`;
+};
+const pickTitleBody = (variants: string[]) =>
+  variants.find((t) => t.replace(/\s+/g, ' ').trim().length <= TITLE_BODY_MAX) ?? fitTitleBody(variants[variants.length - 1] ?? '');
+
 export const placeTitle = (r: DsRecord) => {
   const area = r.p ? `${r.p.slice(0, 3)}, Toronto` : 'Toronto';
-  return [`${r.n} staff reviews, pay & tips (${area})`, `${r.n} staff reviews & pay (${area})`, `${r.n} staff reviews (${area})`, `${r.n} staff reviews`].find((t) => t.length <= 60) ?? `${r.n} staff reviews`;
+  return pickTitleBody([
+    `${r.n} staff reviews, pay & tips (${area})`,
+    `${r.n} staff reviews & pay (${area})`,
+    `${r.n} staff reviews (${area})`,
+    `${r.n} staff reviews`,
+    `${r.n} reviews`,
+  ]);
 };
-export const placeDescription = (r: DsRecord) => {
+export const placeDescription = (r: DsRecord, reviews: PlaceReview[] = []) => {
   const last = r.i[0];
-  return `Worked at ${r.n} on ${r.st}, Toronto? No staff reviews yet. Leave the first anonymous one on pay, tips, scheduling and management. ${r.i.length} City of Toronto DineSafe ${r.i.length === 1 ? 'inspection' : 'inspections'} on record, latest ${fmtDate(last.d)}.`;
+  const insp = `${r.i.length} City of Toronto DineSafe ${r.i.length === 1 ? 'inspection' : 'inspections'} on record, latest ${fmtDate(last.d)}.`;
+  if (reviews.length >= 1) {
+    const avg = reviews.reduce((a, x) => a + x.overall, 0) / reviews.length;
+    return `${reviews.length} staff ${reviews.length === 1 ? 'review' : 'reviews'} of ${r.n} on ${r.st}, Toronto (${avg.toFixed(1)}/5). Pay, tips, scheduling and management from people who worked there. ${insp}`;
+  }
+  return `Worked at ${r.n} on ${r.st}, Toronto? No staff reviews yet. Leave the first anonymous one on pay, tips, scheduling and management. ${insp}`;
 };
 
 /** Area page (/places/M6G/): every place we list in a postal area, with real links so crawlers can reach every venue page. */

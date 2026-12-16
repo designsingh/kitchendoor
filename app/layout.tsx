@@ -12,11 +12,14 @@ const inter = Inter({
   display: "swap",
 });
 
+// Data figures only (pay, ratings, counts). Do not preload: Inter carries first paint; mono loads when data UI appears.
+// Drop unused 500 — UI uses regular + bold (and Tailwind semibold maps to the nearest loaded weight).
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {

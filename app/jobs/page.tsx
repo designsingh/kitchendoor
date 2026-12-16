@@ -4,7 +4,7 @@ import { dataDate, jobStats, landings, liveJobs } from '@/lib/seo';
 import { pageMeta } from '@/lib/site';
 
 const stats = jobStats(liveJobs);
-const TITLE = 'Restaurants hiring in Toronto & the GTA: jobs with pay';
+const TITLE = 'Restaurant jobs hiring in Toronto & the GTA';
 const DESCRIPTION = `${stats.n} real restaurant jobs open now across Toronto and the GTA from ${stats.employers} employers, from Job Bank and employer careers pages, with pay as stated. Cook, chef, server, bartender, dishwasher and more.`;
 
 export const metadata: Metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: '/jobs/' });

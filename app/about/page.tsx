@@ -9,7 +9,7 @@ import { abs, pageMeta } from '@/lib/site';
 import { DS_DATASET_URL, DS_LICENCE_URL } from '@/lib/directory';
 
 const PATH = '/about/';
-const TITLE = 'About 86list: who runs it, how reviews work, where the data comes from';
+const TITLE = 'About 86list: reviews, pay data and who runs it';
 const DESCRIPTION =
   '86list is a free, ad-free site for Toronto and GTA restaurant workers: anonymous workplace reviews, pay by role and real job postings. Who runs it, how every review is moderated, and the public sources behind the jobs and venue data.';
 
