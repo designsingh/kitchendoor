@@ -3,12 +3,13 @@ import { roleLabels, formatPay, formatPlace } from './filters';
 import { MIN_ITEMS_TO_INDEX } from './site';
 import { indexableVenueIds } from './indexable.mjs';
 import reviewStatsJson from './generated/review-stats.json';
+import landingsArchiveJson from './generated/landings-archive.json';
 import { Job, JobRole, Venue } from './types';
 
 /**
  * Everything the search pages say comes from the real postings in lib/generated/jobs.json and (once they exist)
- * approved-review aggregates in lib/generated/review-stats.json. No page is generated for a role/city with no
- * real jobs, and thin pages are noindex + left out of the sitemap.
+ * approved-review aggregates in lib/generated/review-stats.json. Thin / empty landings are noindex + left out of
+ * the sitemap; role-city URLs that once had jobs stay built (landings-archive.json) so they do not 404.
  */
 
 export const slugify = (s: string) =>
@@ -177,6 +178,7 @@ function cityLanding(c: string): Landing {
 
 function roleCityLanding(r: JobRole, c: string): Landing {
   const js = byBoth(r, c), s = jobStats(js);
+  if (js.length === 0) return emptyRoleCityLanding(r, c);
   return {
     kind: 'role-city', slug: `${r}-in-${slugify(c)}`, role: r, city: c, jobs: js, stats: s,
     indexable: js.length >= MIN_ITEMS_TO_INDEX,
@@ -196,10 +198,63 @@ function roleCityLanding(r: JobRole, c: string): Landing {
   };
 }
 
+/** Empty role-city page kept so a URL that once ranked does not 404 when openings dry up. */
+function emptyRoleCityLanding(r: JobRole, c: string): Landing {
+  // Only link to pages that exist from live jobs (or pay pages), so check-site stays clean.
+  const nearbyRoles = roleList
+    .filter((x) => x !== r && byCity(c).some((j) => j.role === x))
+    .slice(0, 4)
+    .map((x) => ({ href: `/jobs/${x}/`, label: `${roleTitle(x)} jobs across the GTA` }));
+  const otherCitiesForRole = cityList
+    .filter((x) => x !== c && byBoth(r, x).length > 0)
+    .slice(0, 4)
+    .map((x) => ({ href: `/jobs/${slugify(x)}/`, label: `Jobs in ${x}` }));
+  const rolePage = roleList.includes(r) ? [{ href: `/jobs/${r}/`, label: `${roleTitle(r)} jobs across the GTA` }] : [];
+  const cityPage = cityList.includes(c) ? [{ href: `/jobs/${slugify(c)}/`, label: `All jobs in ${c}` }] : [];
+  const related = [
+    ...rolePage,
+    ...cityPage,
+    { href: '/jobs/', label: 'All jobs' },
+    ...(payRoles.includes(r) ? [{ href: `/pay/${r}/`, label: `${roleTitle(r)} pay in the GTA` }] : []),
+    ...nearbyRoles.filter((x) => !rolePage.some((r0) => r0.href === x.href)),
+    ...otherCitiesForRole.filter((x) => !cityPage.some((c0) => c0.href === x.href)),
+  ];
+  return {
+    kind: 'role-city',
+    slug: `${r}-in-${slugify(c)}`,
+    role: r,
+    city: c,
+    jobs: [],
+    stats: jobStats([]),
+    indexable: false,
+    title: `${roleTitle(r)} jobs in ${c}: none open right now`,
+    h1: `${roleTitle(r)} jobs in ${c}`,
+    description: `No open ${roleNoun[r]} jobs in ${c} on 86list right now. Browse other hospitality roles nearby, or check back after the next refresh.`,
+    intro: [
+      `There are no open ${roleNoun[r]} postings in ${c} on 86list right now. Listings come from Job Bank and employers' own careers pages, and this page stays up so people who found it before still land somewhere useful.`,
+      `Browse open jobs nearby, or leave an anonymous review of a ${c} kitchen or dining room so the next person knows what it is like.`,
+    ],
+    related,
+  };
+}
+
+type ArchivedLanding = { slug: string; kind: string; role?: JobRole; city?: string };
+const archivedRoleCity = ((landingsArchiveJson as { landings?: ArchivedLanding[] }).landings ?? []).filter(
+  (l) => l.kind === 'role-city' && l.role && l.city
+);
+
+const liveRoleCitySlugs = new Set(
+  roleList.flatMap((r) => cityList.filter((c) => byBoth(r, c).length >= MIN_ITEMS_TO_INDEX).map((c) => `${r}-in-${slugify(c)}`))
+);
+
 export const landings: Landing[] = [
   ...roleList.map(roleLanding),
   ...cityList.map(cityLanding),
   ...roleList.flatMap((r) => cityList.filter((c) => byBoth(r, c).length >= MIN_ITEMS_TO_INDEX).map((c) => roleCityLanding(r, c))),
+  // Role-city URLs that once had enough jobs: keep the page (thin or empty, always noindex when below the bar).
+  ...archivedRoleCity
+    .filter((l) => !liveRoleCitySlugs.has(l.slug))
+    .map((l) => roleCityLanding(l.role as JobRole, l.city as string)),
 ];
 export const landingBySlug = new Map(landings.map((l) => [l.slug, l]));
 

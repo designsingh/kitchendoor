@@ -1,0 +1,95 @@
+{
+ "updatedAt": "2026-12-16T14:58:53-05:00",
+ "landings": [
+  {
+   "slug": "chef-in-brampton",
+   "kind": "role-city",
+   "role": "chef",
+   "city": "Brampton"
+  },
+  {
+   "slug": "chef-in-markham",
+   "kind": "role-city",
+   "role": "chef",
+   "city": "Markham"
+  },
+  {
+   "slug": "chef-in-mississauga",
+   "kind": "role-city",
+   "role": "chef",
+   "city": "Mississauga"
+  },
+  {
+   "slug": "chef-in-richmond-hill",
+   "kind": "role-city",
+   "role": "chef",
+   "city": "Richmond Hill"
+  },
+  {
+   "slug": "chef-in-toronto",
+   "kind": "role-city",
+   "role": "chef",
+   "city": "Toronto"
+  },
+  {
+   "slug": "dishwasher-in-toronto",
+   "kind": "role-city",
+   "role": "dishwasher",
+   "city": "Toronto"
+  },
+  {
+   "slug": "host-in-toronto",
+   "kind": "role-city",
+   "role": "host",
+   "city": "Toronto"
+  },
+  {
+   "slug": "line-cook-in-brampton",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Brampton"
+  },
+  {
+   "slug": "line-cook-in-burlington",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Burlington"
+  },
+  {
+   "slug": "line-cook-in-concord",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Concord"
+  },
+  {
+   "slug": "line-cook-in-mississauga",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Mississauga"
+  },
+  {
+   "slug": "line-cook-in-toronto",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Toronto"
+  },
+  {
+   "slug": "line-cook-in-woodbridge",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Woodbridge"
+  },
+  {
+   "slug": "prep-cook-in-toronto",
+   "kind": "role-city",
+   "role": "prep-cook",
+   "city": "Toronto"
+  },
+  {
+   "slug": "server-in-toronto",
+   "kind": "role-city",
+   "role": "server",
+   "city": "Toronto"
+  }
+ ]
+}

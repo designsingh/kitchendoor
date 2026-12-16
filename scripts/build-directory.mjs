@@ -14,9 +14,16 @@ const RAW = 'data/dinesafe/directory.json';
 const jobs = JSON.parse(readFileSync('lib/generated/jobs.json', 'utf8'));
 const reviewed = existsSync('lib/generated/reviewed-venues.json') ? JSON.parse(readFileSync('lib/generated/reviewed-venues.json', 'utf8')) : [];
 const reviewStats = existsSync('lib/generated/review-stats.json') ? JSON.parse(readFileSync('lib/generated/review-stats.json', 'utf8')) : {};
+const venuesArchive = existsSync('lib/generated/venues-archive.json')
+  ? JSON.parse(readFileSync('lib/generated/venues-archive.json', 'utf8'))
+  : { venues: {} };
+const prevVenueRedirects = existsSync('lib/generated/venue-redirects.json')
+  ? JSON.parse(readFileSync('lib/generated/venue-redirects.json', 'utf8')).redirects ?? {}
+  : {};
 // THE indexing rule (lib/indexable.mjs): an approved review or an open job. Nothing else is indexed or in the sitemap.
 const indexableIds = indexableVenueIds(jobs.jobs, reviewStats);
-const staticVenues = [...jobs.venues, ...reviewed.filter((r) => !jobs.venues.some((v) => v.id === r.id))];
+const liveVenueIds = new Set(jobs.venues.map((v) => v.id));
+const reviewedIds = new Set(reviewed.map((r) => r.id));
 
 const raw = existsSync(RAW) ? JSON.parse(readFileSync(RAW, 'utf8')) : null;
 const dsVenues = raw?.venues ?? [];
@@ -46,6 +53,56 @@ for (const v of dsVenues) {
     (byFsa.get(f) ?? byFsa.set(f, []).get(f)).push(v);
   }
 }
+
+const aliasFile = JSON.parse(readFileSync('lib/venue-aliases.json', 'utf8'));
+
+/** Match one venue record to a DineSafe place (name + postal / street #, or hand alias). Returns the place id or null. */
+function matchPlaceId(sv) {
+  const hand = aliasFile.matches[sv.id];
+  if (hand) {
+    const d = dsVenues.find((x) => x.estId === hand.estId);
+    if (d) return d.id;
+  }
+  const postal = (sv.location.postalCode || '').replace(/\s/g, '').toUpperCase();
+  if (!postal) return null;
+  const c = core(sv.name);
+  const num = streetNo(sv.location.street);
+  let best = null;
+  for (const d of byFsa.get(postal.slice(0, 3)) ?? []) {
+    const samePostal = d.postal && d.postal.replace(/\s/g, '') === postal;
+    const sameNo = num && streetNo(d.street) === num;
+    const sim = jaccard(c, d._core);
+    const contains = c.size && d._core.size && ([...c].every((w) => d._core.has(w)) || [...d._core].every((w) => c.has(w)));
+    const ok = (sim >= 0.67 || (contains && sim >= 0.5)) && (samePostal || sameNo);
+    if (ok && (!best || sim > best.sim)) best = { d, sim };
+  }
+  if (best) return best.d.id;
+  const same = (byFsa.get(postal.slice(0, 3)) ?? []).filter((d) => jaccard(c, d._core) === 1);
+  if (same.length === 1) return same[0].id;
+  return null;
+}
+
+/* Retired job venues → /place/ 301s when a DineSafe page exists (name + postal). Keep prior redirects if
+ * directory.json is missing this run, and drop redirects for venues that are live again. */
+const venueRedirects = { ...prevVenueRedirects };
+for (const id of Object.keys(venueRedirects)) {
+  if (liveVenueIds.has(id) || reviewedIds.has(id)) delete venueRedirects[id];
+}
+if (dsVenues.length) {
+  for (const sv of Object.values(venuesArchive.venues ?? {})) {
+    if (liveVenueIds.has(sv.id) || reviewedIds.has(sv.id)) continue;
+    const placeId = matchPlaceId(sv);
+    if (placeId) venueRedirects[sv.id] = placeId;
+  }
+}
+const redirectedIds = new Set(Object.keys(venueRedirects));
+
+const staticVenues = [
+  ...jobs.venues,
+  ...reviewed.filter((r) => !liveVenueIds.has(r.id)),
+  ...Object.values(venuesArchive.venues ?? {}).filter((v) => !liveVenueIds.has(v.id) && !reviewedIds.has(v.id) && !redirectedIds.has(v.id)),
+];
+
 const staticIds = new Set(staticVenues.map((v) => v.id));
 const alias = new Set(); // directory estIds already matched to a static venue
 const matches = [];
@@ -60,7 +117,6 @@ const claim = (d, sv, how, sim) => {
 
 /* 1) Hand-checked matches (lib/venue-aliases.json): employer-site venues carry no address, so a person verified each
       against the employer's own location page. The DineSafe estId, the address and the evidence URL are recorded. */
-const aliasFile = JSON.parse(readFileSync('lib/venue-aliases.json', 'utf8'));
 for (const [venueId, a] of Object.entries(aliasFile.matches)) {
   const sv = staticVenues.find((v) => v.id === venueId);
   const d = dsVenues.find((x) => x.estId === a.estId);
@@ -161,4 +217,17 @@ writeFileSync('lib/generated/directory-meta.json', JSON.stringify(meta, null, 1)
 console.log(`directory: ${dsVenues.length} venues (${Object.keys(shards).length} shards, ${Object.keys(areas).length} postal areas); ${matches.length} job/review venues matched to DineSafe; ${Object.keys(stat).length} static pages carry inspections; ${indexableIds.size} venue pages indexable (approved review or open job), ${indexableFsas.size} postal areas indexable`);
 writeFileSync('lib/generated/place-aliases.json', JSON.stringify(placeAliases, null, 1) + '\n');
 writeFileSync('lib/generated/venue-matches.json', JSON.stringify(matches, null, 1) + '\n');
+writeFileSync(
+  'lib/generated/venue-redirects.json',
+  JSON.stringify(
+    {
+      _about:
+        'Retired /venues/<id>/ → /place/<id>/ 301s when a DineSafe match exists (name + postal, or hand alias). Consumed by postbuild _redirects.',
+      redirects: Object.fromEntries(Object.entries(venueRedirects).sort(([a], [b]) => a.localeCompare(b))),
+    },
+    null,
+    1
+  ) + '\n'
+);
+console.log(`venue-redirects: ${Object.keys(venueRedirects).length} retired /venues/ → /place/`);
 for (const m of matches) console.log(`  match [${m.how}]: ${m.jobVenue}  <->  ${m.ds}, ${m.dsAddress}  (${m.sim})`);

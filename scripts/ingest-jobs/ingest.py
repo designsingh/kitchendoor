@@ -48,9 +48,14 @@ from zoneinfo import ZoneInfo
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT_PATH = os.path.join(ROOT, "lib", "generated", "jobs.json")
+JOBS_ARCHIVE = os.path.join(ROOT, "lib", "generated", "jobs-archive.json")
+VENUES_ARCHIVE = os.path.join(ROOT, "lib", "generated", "venues-archive.json")
+LANDINGS_ARCHIVE = os.path.join(ROOT, "lib", "generated", "landings-archive.json")
 STATE_DIR = os.path.join(os.path.dirname(__file__), "state")
 DETAIL_CACHE = os.path.join(STATE_DIR, "jobbank-details.json")
 LIST_CACHE = os.path.join(STATE_DIR, "jobbank-list.json")
+# Role-city landings are built when a combo has at least this many open jobs (keep in sync with lib/site.ts).
+MIN_LANDING_JOBS = 3
 
 UA = "86listIngest/0.1 (+https://86list.ca/; job-board preview)"
 TZ = ZoneInfo("America/Toronto")
@@ -633,6 +638,86 @@ def build_venues(jobs: list[dict]) -> list[dict]:
     return sorted(venues.values(), key=lambda v: v["name"].lower())
 
 
+def _load_json(path: str, default):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except Exception:  # noqa: BLE001
+        return default
+
+
+def update_archives(jobs: list[dict], venues: list[dict], generated_at: str) -> None:
+    """Append every ingested job/venue and remember role-city landings so retired URLs keep resolving."""
+    today = dt.datetime.now(TZ).date().isoformat()
+    yesterday = (dt.datetime.now(TZ).date() - dt.timedelta(days=1)).isoformat()
+
+    prev = load_previous()
+    prev_jobs = {j["id"]: j for j in (prev or {}).get("jobs", [])}
+    prev_venues = {v["id"]: v for v in (prev or {}).get("venues", [])}
+    live_job_ids = {j["id"] for j in jobs}
+    live_venue_ids = {v["id"] for v in venues}
+
+    # --- jobs archive: upsert live rows; keep retired rows (mark closed if needed) ---
+    jarch = _load_json(JOBS_ARCHIVE, {"jobs": {}})
+    stored = jarch.get("jobs") or {}
+    if isinstance(stored, list):  # tolerate older shape
+        stored = {j["id"]: j for j in stored}
+    for j in jobs:
+        stored[j["id"]] = j
+    for jid, old in prev_jobs.items():
+        if jid in live_job_ids:
+            continue
+        row = dict(stored.get(jid) or old)
+        vt = row.get("validThrough")
+        if not vt or vt >= today:
+            row["validThrough"] = yesterday
+        stored[jid] = row
+    jarch = {"updatedAt": generated_at, "jobs": dict(sorted(stored.items()))}
+    with open(JOBS_ARCHIVE, "w") as f:
+        json.dump(jarch, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    log(f"jobs-archive: {len(stored)} jobs ({len(stored) - len(live_job_ids)} retired) -> {JOBS_ARCHIVE}")
+
+    # --- venues archive: retire venues that left the live feed ---
+    varch = _load_json(VENUES_ARCHIVE, {"venues": {}})
+    vstored = varch.get("venues") or {}
+    if isinstance(vstored, list):
+        vstored = {v["id"]: v for v in vstored}
+    for vid in list(vstored):
+        if vid in live_venue_ids:
+            del vstored[vid]  # live again
+    for vid, old in prev_venues.items():
+        if vid in live_venue_ids:
+            continue
+        row = dict(vstored.get(vid) or old)
+        row["jobCount"] = 0
+        row["archived"] = True
+        vstored[vid] = row
+    varch = {"updatedAt": generated_at, "venues": dict(sorted(vstored.items()))}
+    with open(VENUES_ARCHIVE, "w") as f:
+        json.dump(varch, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    log(f"venues-archive: {len(vstored)} retired venues -> {VENUES_ARCHIVE}")
+
+    # --- landings archive: remember role-city pages that hit the indexing floor ---
+    larch = _load_json(LANDINGS_ARCHIVE, {"landings": []})
+    by_slug = {l["slug"]: l for l in larch.get("landings") or [] if l.get("slug")}
+    counts: dict[tuple[str, str], int] = {}
+    for j in jobs:
+        key = (j["role"], j["location"]["city"])
+        counts[key] = counts.get(key, 0) + 1
+    for (role, city), n in counts.items():
+        if n < MIN_LANDING_JOBS:
+            continue
+        landing_slug = f"{role}-in-{slug(city)}"
+        by_slug[landing_slug] = {"slug": landing_slug, "kind": "role-city", "role": role, "city": city}
+    landings = sorted(by_slug.values(), key=lambda x: x["slug"])
+    with open(LANDINGS_ARCHIVE, "w") as f:
+        json.dump({"updatedAt": generated_at, "landings": landings}, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    log(f"landings-archive: {len(landings)} role-city landings -> {LANDINGS_ARCHIVE}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true", help="skip fetching uncached Job Bank detail pages")
@@ -652,8 +737,9 @@ def main():
     jobs = dedupe(jobs)
     jobs.sort(key=lambda j: (j["postedDate"], j["id"]), reverse=True)
     venues = build_venues(jobs)
+    generated_at = dt.datetime.now(TZ).isoformat(timespec="seconds")
     out = {
-        "generatedAt": dt.datetime.now(TZ).isoformat(timespec="seconds"),
+        "generatedAt": generated_at,
         "maxAgeDays": MAX_AGE_DAYS,
         "sources": statuses,
         "jobs": jobs,
@@ -663,6 +749,7 @@ def main():
     with open(OUT_PATH, "w") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
     log(f"Wrote {len(jobs)} jobs, {len(venues)} venues -> {OUT_PATH}")
+    update_archives(jobs, venues, generated_at)
 
 
 if __name__ == "__main__":

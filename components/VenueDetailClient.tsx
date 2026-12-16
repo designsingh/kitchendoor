@@ -56,9 +56,16 @@ export function VenueDetailClient({ venue, venueJobs, facts = [], intro }: { ven
             {venue.userAdded
               ? 'Added by workers and confirmed by 86list. No job postings listed.'
               : venue.archived
-              ? 'No current job postings. Kept on the list because people have reviewed this place.'
+              ? 'No open jobs listed here right now. This page stays up so past links still work — browse current openings or leave a review if you have worked here.'
               : `Listed because this employer has a current public job posting. Source: ${venue.sources.join(' / ')} · last updated ${formatUpdated()}`}
           </p>
+          {venue.archived && venueJobs.length === 0 && (
+            <p className="mt-3 text-sm">
+              <Link href="/jobs/" className="font-bold">See open jobs →</Link>
+              {' · '}
+              <Link href={`/?venue=${encodeURIComponent(venue.id)}&from=venue#rate`} className="font-bold">Leave a review →</Link>
+            </p>
+          )}
         </header>
 
         {facts.length > 0 && (
