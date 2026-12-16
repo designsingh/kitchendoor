@@ -188,10 +188,11 @@ def norm_location(locality: str) -> tuple[str, str | None]:
 
 
 def emp_type(text: str) -> str | None:
+    """Map clear FT/PT wording only. Temporary/contract are left for JSON-LD inference from title text."""
     t = (text or "").lower()
-    if "part time" in t or "part-time" in t:
+    if re.search(r"\bpart[\s-]?time\b", t):
         return "part-time"
-    if "full time" in t or "full-time" in t:
+    if re.search(r"\bfull[\s-]?time\b", t):
         return "full-time"
     return None
 
@@ -406,20 +407,65 @@ def jobbank_to_job(it: dict, d: dict, role: str) -> dict | None:
 # Each ingest_* function returns a list of jobs and RAISES if the board cannot be read;
 # main() turns a raise into a status block so the other sources still publish.
 
-WAGE_RE = re.compile(r"\$\s?(\d{2,3}(?:\.\d{1,2})?)\s*(?:-|–|to)\s*\$?\s?(\d{2,3}(?:\.\d{1,2})?)\s*/?\s*(?:per\s*)?(hour|hr)", re.I)
-WAGE1_RE = re.compile(r"\$\s?(\d{2}(?:\.\d{1,2})?)\s*/?\s*(?:per\s*)?(?:hour|hr)\b", re.I)
+WAGE_RE = re.compile(
+    r"\$\s?(\d{2,3}(?:\.\d{1,2})?)\s*(?:-|–|to)\s*\$?\s?(\d{2,3}(?:\.\d{1,2})?)\s*/?\s*(?:per\s*)?(hour|hr|annum|year|yr|month|mo|week|wk|day)\b",
+    re.I,
+)
+WAGE1_RE = re.compile(
+    r"\$\s?(\d{2,3}(?:\.\d{1,2})?)\s*/?\s*(?:per\s*)?(?:hour|hr|annum|year|yr|month|mo|week|wk|day)\b",
+    re.I,
+)
+# Explicit CAD salary lines without a unit word, only when clearly yearly (e.g. "$45,000 - $55,000 per year").
+SALARY_RANGE_RE = re.compile(
+    r"\$\s?(\d{2,3}(?:,\d{3})?(?:\.\d{1,2})?)\s*(?:-|–|to)\s*\$?\s?(\d{2,3}(?:,\d{3})?(?:\.\d{1,2})?)\s*(?:per\s+)?(?:year|annum|yr)\b",
+    re.I,
+)
+SALARY1_RE = re.compile(
+    r"\$\s?(\d{2,3}(?:,\d{3})?(?:\.\d{1,2})?)\s*(?:per\s+)?(?:year|annum|yr)\b",
+    re.I,
+)
+UNIT_MAP = {
+    "hour": "hour", "hr": "hour",
+    "year": "year", "yr": "year", "annum": "year",
+    "month": "month", "mo": "month",
+    "week": "week", "wk": "week",
+    "day": "day",
+}
+
+
+def _money(s: str) -> float:
+    return float(s.replace(",", ""))
 
 
 def parse_pay(desc: str) -> dict | None:
-    """Pay only when the posting states an hourly figure; never estimated."""
+    """Pay only when the posting states an explicit wage/salary; never estimated."""
+    if not desc:
+        return None
     m = WAGE_RE.search(desc)
     if m:
-        pay = {"min": float(m.group(1)), "max": float(m.group(2)), "unit": "hour", "text": m.group(0)}
+        unit = UNIT_MAP[m.group(3).lower()]
+        pay = {"min": _money(m.group(1)), "max": _money(m.group(2)), "unit": unit, "text": m.group(0).strip()}
     else:
         m = WAGE1_RE.search(desc)
-        if not m:
-            return None
-        pay = {"min": float(m.group(1)), "max": float(m.group(1)), "unit": "hour", "text": m.group(0)}
+        if m:
+            # unit is inside the match; re-parse from the matched text
+            um = re.search(r"(hour|hr|annum|year|yr|month|mo|week|wk|day)\b", m.group(0), re.I)
+            unit = UNIT_MAP[(um.group(1) if um else "hour").lower()]
+            pay = {"min": _money(m.group(1)), "max": _money(m.group(1)), "unit": unit, "text": m.group(0).strip()}
+        else:
+            m = SALARY_RANGE_RE.search(desc)
+            if m:
+                pay = {"min": _money(m.group(1)), "max": _money(m.group(2)), "unit": "year", "text": m.group(0).strip()}
+            else:
+                m = SALARY1_RE.search(desc)
+                if not m:
+                    return None
+                pay = {"min": _money(m.group(1)), "max": _money(m.group(1)), "unit": "year", "text": m.group(0).strip()}
+    # Drop implausible hourly figures (and keep yearly/others honest when explicit).
+    if pay["unit"] == "hour" and pay["min"] < 10:
+        return None
+    if pay["unit"] == "year" and pay["min"] < 20_000:
+        return None
     low = desc.lower()
     if "inclusive of the anticipated restaurant tip" in low or "plus total estimated tips" in low:
         pay["text"] += " (employer says this includes anticipated tips)"

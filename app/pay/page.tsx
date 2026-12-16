@@ -9,7 +9,7 @@ import { SiteShell } from '@/components/SiteShell';
 import { PayByRole } from '@/components/PayByRole';
 
 export const metadata: Metadata = pageMeta({
-  title: 'Restaurant job pay & salary in Toronto & the GTA, by role',
+  title: 'Restaurant pay in Toronto & the GTA, by role',
   description: 'What restaurant jobs pay in Toronto and the GTA: posted hourly wages for cooks, chefs, servers, hosts and dishwashers, plus worker-reported median wages, tips per shift and tip-out once 5 workers have shared.',
   path: '/pay/',
 });

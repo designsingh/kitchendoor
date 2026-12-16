@@ -1,6 +1,6 @@
 import { generatedAt, jobs } from './data';
 import { roleLabels, formatPay, formatPlace } from './filters';
-import { MIN_ITEMS_TO_INDEX } from './site';
+import { fitTitle, MIN_ITEMS_TO_INDEX, pickTitle } from './site';
 import { indexableVenueIds } from './indexable.mjs';
 import reviewStatsJson from './generated/review-stats.json';
 import landingsArchiveJson from './generated/landings-archive.json';
@@ -14,6 +14,8 @@ import { Job, JobRole, Venue } from './types';
 
 export const slugify = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+export { fitTitle, pickTitle, TITLE_BODY_MAX, TITLE_MAX, TITLE_SUFFIX } from './site';
 
 /** Today (America/Toronto) as YYYY-MM-DD, evaluated at build time. */
 export const todayISO = (): string => process.env.SEO_TODAY || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
@@ -140,7 +142,12 @@ function roleLanding(r: JobRole): Landing {
   return {
     kind: 'role', slug: r, role: r, jobs: js, stats: s,
     indexable: js.length >= MIN_ITEMS_TO_INDEX,
-    title: `${roleTitle(r)} jobs in Toronto & the GTA: ${js.length} open now, with pay`,
+    title: pickTitle([
+      `${roleTitle(r)} jobs in Toronto & the GTA (${js.length} open)`,
+      `${roleTitle(r)} jobs in Toronto & GTA (${js.length} open)`,
+      `${roleTitle(r)} jobs, Toronto & GTA (${js.length})`,
+      `${roleTitle(r)} jobs in the GTA`,
+    ]),
     h1: `${roleTitle(r)} jobs in Toronto & the GTA`,
     description: `${plural(js.length, `real ${roleNoun[r]} job`)} across the GTA from ${plural(s.employers, 'employer')}${s.hourly ? `, posted wages ${$(s.hourly.low)}–${$(s.hourly.high)}/hr` : ''}. Pay, tips and what workers say about each place.`,
     intro: [
@@ -161,7 +168,11 @@ function cityLanding(c: string): Landing {
   return {
     kind: 'city', slug: slugify(c), city: c, jobs: js, stats: s,
     indexable: js.length >= MIN_ITEMS_TO_INDEX,
-    title: `Restaurant jobs in ${c}: ${js.length} open now, with pay`,
+    title: pickTitle([
+      `Restaurant jobs in ${c} (${js.length} open)`,
+      `Restaurant jobs in ${c}`,
+      `Jobs in ${c}`,
+    ]),
     h1: `Restaurant & kitchen jobs in ${c}`,
     description: `${plural(js.length, `real hospitality job`)} in ${c} from ${plural(s.employers, 'employer')}: ${list(roles.slice(0, 3))}. Stated pay, and honest worker reviews of the places hiring.`,
     intro: [
@@ -182,7 +193,11 @@ function roleCityLanding(r: JobRole, c: string): Landing {
   return {
     kind: 'role-city', slug: `${r}-in-${slugify(c)}`, role: r, city: c, jobs: js, stats: s,
     indexable: js.length >= MIN_ITEMS_TO_INDEX,
-    title: `${roleTitle(r)} jobs in ${c}: ${js.length} open now, with pay`,
+    title: pickTitle([
+      `${roleTitle(r)} jobs in ${c} (${js.length} open)`,
+      `${roleTitle(r)} jobs in ${c}`,
+      `${roleTitle(r)} jobs, ${c}`,
+    ]),
     h1: `${roleTitle(r)} jobs in ${c}`,
     description: `${plural(js.length, `${roleNoun[r]} job`)} in ${c}, ON from ${plural(s.employers, 'employer')}${s.hourly ? `. Posted wages ${$(s.hourly.low)}–${$(s.hourly.high)}/hr` : ''}. Real postings, with what workers say about each place.`,
     intro: [
@@ -227,7 +242,11 @@ function emptyRoleCityLanding(r: JobRole, c: string): Landing {
     jobs: [],
     stats: jobStats([]),
     indexable: false,
-    title: `${roleTitle(r)} jobs in ${c}: none open right now`,
+    title: pickTitle([
+      `${roleTitle(r)} jobs in ${c}: none open now`,
+      `${roleTitle(r)} jobs in ${c}: none open`,
+      `${roleTitle(r)} jobs in ${c}`,
+    ]),
     h1: `${roleTitle(r)} jobs in ${c}`,
     description: `No open ${roleNoun[r]} jobs in ${c} on 86list right now. Browse other hospitality roles nearby, or check back after the next refresh.`,
     intro: [
@@ -275,8 +294,8 @@ const indexableIds = indexableVenueIds(jobs, reviewStats, todayISO());
 export const venueIndexable = (v: Venue) => indexableIds.has(v.id);
 export const venueArea = (v: Venue) => formatPlace(v.location as Job['location']);
 
-/** Title for a venue page, aimed at the "<venue> reviews" search. The site template adds " | 86list", so the body stays
- *  within ~60 characters: the fullest variant that fits, never cutting the venue name. */
+/** Title for a venue page, aimed at the "<venue> reviews" search. Template adds " | 86list"; body stays ≤ TITLE_BODY_MAX.
+ *  Prefer keeping the full venue name; only truncate the name when every natural variant still overflows. */
 export function venueTitle(v: Venue): string {
   const area = venueArea(v);
   const variants = [
@@ -284,8 +303,32 @@ export function venueTitle(v: Venue): string {
     `${v.name} staff reviews & pay (${area})`,
     `${v.name} staff reviews (${area})`,
     `${v.name} staff reviews`,
+    `${v.name} reviews`,
   ];
-  return variants.find((t) => t.length <= 60) ?? variants[variants.length - 1];
+  const fitted = pickTitle(variants);
+  // If the name alone forced a mid-name ellipsis, keep a short unique place marker when it fits.
+  if (fitted.includes('…') && v.location.postalCode) {
+    const withPostal = fitTitle(`${v.name} reviews (${v.location.postalCode.slice(0, 3)})`);
+    if (!withPostal.endsWith('…') || withPostal.length >= fitted.length) return withPostal;
+  }
+  return fitted;
+}
+
+/** Local copy of title-case so seo.ts does not import jsonld (jsonld imports seo for reviewStatFor). */
+const niceJobTitle = (t: string) => t.replace(/\b([a-z])/g, (_, c: string) => c.toUpperCase());
+
+/** Job posting <title> body: keep unique (title + employer + place), truncate cleanly under the 65-char document cap. */
+export function jobPageTitle(job: Job): string {
+  const title = niceJobTitle(job.title);
+  const place = formatPlace(job.location);
+  const city = job.location.city;
+  return pickTitle([
+    `${title} at ${job.employer}, ${place}`,
+    `${title} at ${job.employer} (${city})`,
+    `${title} at ${job.employer}`,
+    `${title} · ${job.employer}`,
+    `${title} (${city})`,
+  ]);
 }
 
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);

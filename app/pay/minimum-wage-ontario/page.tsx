@@ -8,7 +8,7 @@ import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
 import { PAGE_DATES } from '@/lib/page-dates';
 
 const PATH = '/pay/minimum-wage-ontario/';
-const TITLE = 'Ontario minimum wage for restaurant, bar and cafe workers: $17.95 an hour';
+const TITLE = 'Ontario restaurant minimum wage: $17.95/hr';
 const DESCRIPTION =
   'Ontario\'s general minimum wage is $17.95 an hour from October 1, 2026. What it means for servers, bartenders and tipped staff, why tips don\'t count toward it, when it changes next, and the end of the separate liquor-server rate. Sourced from Ontario.ca.';
 const PUBLISHED = PAGE_DATES.minWage.published;

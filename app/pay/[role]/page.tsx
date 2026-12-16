@@ -7,7 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd, webPageLd } from '@/lib/jsonld';
 import { dataDate, landingBySlug, payPageFor, payRoles, roleNoun, roleTitle } from '@/lib/seo';
 import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
-import { pageMeta } from '@/lib/site';
+import { pageMeta, pickTitle } from '@/lib/site';
 import { JobRole } from '@/lib/types';
 
 export function generateStaticParams() {
@@ -33,7 +33,15 @@ export async function generateMetadata({ params }: { params: Promise<{ role: str
   const r = role as JobRole;
   const d = payPageFor(r);
   return pageMeta({
-    title: r === 'host' ? 'Host pay in Toronto & the GTA: wages, and do hosts get tips?' : `${roleTitle(r)} pay in Toronto & the GTA: wages, tips and tip-out`,
+    title: pickTitle(
+      r === 'host'
+        ? ['Host pay in Toronto & the GTA: wages and tips', 'Host pay in Toronto & the GTA', 'Host pay, Toronto & GTA']
+        : [
+            `${roleTitle(r)} pay in Toronto & the GTA: wages & tips`,
+            `${roleTitle(r)} pay in Toronto & the GTA`,
+            `${roleTitle(r)} pay, Toronto & GTA`,
+          ]
+    ),
     description: `What does a ${roleNoun[r]} make in Toronto and the GTA? ${postedWageSentence(r)} Plus what workers report, once enough have shared.`.slice(0, 300),
     path: `/pay/${r}/`,
     indexable: d.indexable,

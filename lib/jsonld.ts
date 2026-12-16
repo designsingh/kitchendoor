@@ -1,6 +1,6 @@
 import { abs } from './site';
 import { formatPlace } from './filters';
-import { reviewStatFor } from './seo';
+import { reviewStatFor, todayISO } from './seo';
 import { Job, Venue } from './types';
 
 type LD = Record<string, unknown>;
@@ -20,10 +20,37 @@ function endOfDayToronto(date: string): string {
 /** Title-case a posting title that arrives lowercase ("cook" -> "Cook"). Display only; schema uses the same string. */
 export const niceTitle = (t: string) => t.replace(/\b([a-z])/g, (_, c: string) => c.toUpperCase());
 
+/** YYYY-MM-DD plus N calendar days (UTC date math; posting dates are calendar days, not datetimes). */
+function addDaysISO(date: string, days: number): string {
+  const [y, m, d] = date.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return dt.toISOString().slice(0, 10);
+}
+
+/**
+ * Schema.org employmentType when the posting clearly states one. Never invents FULL_TIME/PART_TIME from silence.
+ * Checks ingest fields first, then title / employmentTypeText / summary for explicit wording only.
+ */
+function employmentTypeLd(job: Job): string | undefined {
+  if (job.employmentType === 'full-time') return 'FULL_TIME';
+  if (job.employmentType === 'part-time') return 'PART_TIME';
+  const text = [job.title, job.employmentTypeText, job.summary].filter(Boolean).join(' ').toLowerCase();
+  if (!text) return undefined;
+  // Order matters: part-time before full-time; temporary/contract before permanent.
+  if (/\bpart[\s-]?time\b/.test(text)) return 'PART_TIME';
+  if (/\bfull[\s-]?time\b/.test(text)) return 'FULL_TIME';
+  if (/\btemporary\b|\btemp\b(?!\w)/.test(text)) return 'TEMPORARY';
+  if (/\bcontract(or|ing)?\b/.test(text)) return 'CONTRACTOR';
+  if (/\bintern(ship)?\b/.test(text)) return 'INTERN';
+  return undefined;
+}
+
 /**
  * Google for Jobs JobPosting. Real fields only; anything the posting doesn't state is omitted, never guessed.
  * Required: title, description, datePosted, hiringOrganization, jobLocation. Recommended: validThrough, employmentType,
  * baseSalary, directApply, identifier. The original posting (Job Bank or the employer's careers page) is linked via sameAs.
+ * Missing validThrough on an active posting uses datePosted + 30 days (a real-world board-style expiry), never a fake salary.
+ * Employer logos are omitted unless we have a real one (we don't invent them).
  */
 export function jobPostingLd(job: Job): LD {
   const ld: LD = {
@@ -54,8 +81,17 @@ export function jobPostingLd(job: Job): LD {
     sameAs: job.sourceUrl,
     identifier: { '@type': 'PropertyValue', name: job.source, value: job.id },
   };
-  if (job.validThrough) ld.validThrough = endOfDayToronto(job.validThrough);
-  if (job.employmentType) ld.employmentType = job.employmentType === 'full-time' ? 'FULL_TIME' : 'PART_TIME';
+  // Missing expiry: datePosted + 30 days. If that day is already past but the posting is still in our live
+  // feed, use today + 14 so Google does not treat an active board listing as closed.
+  let through = job.validThrough;
+  if (!through) {
+    const plus30 = addDaysISO(job.postedDate, 30);
+    const today = todayISO();
+    through = plus30 >= today ? plus30 : addDaysISO(today, 14);
+  }
+  ld.validThrough = endOfDayToronto(through);
+  const emp = employmentTypeLd(job);
+  if (emp) ld.employmentType = emp;
   if (job.pay) {
     ld.baseSalary = {
       '@type': 'MonetaryAmount',
