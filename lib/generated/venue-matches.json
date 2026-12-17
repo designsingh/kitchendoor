@@ -35,13 +35,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "Barnsteiner's",
-  "ds": "Barnsteiner's",
-  "dsAddress": "1 Balmoral Ave, M4V 3B9",
-  "how": "postal+name",
-  "sim": 1
- },
- {
   "jobVenue": "Chef's Table",
   "ds": "Chef's Table",
   "dsAddress": "789 Don Mills Rd Bsmt-B, M3C 1T5",
@@ -130,13 +123,6 @@
   "ds": "Sofia",
   "dsAddress": "99 Yorkville Ave, M5R 3K5",
   "how": "street-no+name",
-  "sim": 1
- },
- {
-  "jobVenue": "Sushi Yugen",
-  "ds": "Sushi Yugen",
-  "dsAddress": "150 York St, M5H 3S5",
-  "how": "postal+name",
   "sim": 1
  },
  {
