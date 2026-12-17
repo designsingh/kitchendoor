@@ -1,6 +1,30 @@
 {
- "updatedAt": "2026-12-17T06:04:05-05:00",
+ "updatedAt": "2026-12-17T18:23:25-05:00",
  "landings": [
+  {
+   "slug": "barista-in-mississauga",
+   "kind": "role-city",
+   "role": "barista",
+   "city": "Mississauga"
+  },
+  {
+   "slug": "barista-in-oakville",
+   "kind": "role-city",
+   "role": "barista",
+   "city": "Oakville"
+  },
+  {
+   "slug": "barista-in-toronto",
+   "kind": "role-city",
+   "role": "barista",
+   "city": "Toronto"
+  },
+  {
+   "slug": "bartender-in-toronto",
+   "kind": "role-city",
+   "role": "bartender",
+   "city": "Toronto"
+  },
   {
    "slug": "chef-in-brampton",
    "kind": "role-city",
@@ -62,6 +86,18 @@
    "city": "Concord"
   },
   {
+   "slug": "line-cook-in-markham",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Markham"
+  },
+  {
+   "slug": "line-cook-in-milton",
+   "kind": "role-city",
+   "role": "line-cook",
+   "city": "Milton"
+  },
+  {
    "slug": "line-cook-in-mississauga",
    "kind": "role-city",
    "role": "line-cook",
@@ -84,6 +120,12 @@
    "kind": "role-city",
    "role": "prep-cook",
    "city": "Toronto"
+  },
+  {
+   "slug": "server-in-markham",
+   "kind": "role-city",
+   "role": "server",
+   "city": "Markham"
   },
   {
    "slug": "server-in-toronto",

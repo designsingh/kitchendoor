@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T06:04:05-05:00",
+ "updatedAt": "2026-12-17T18:23:25-05:00",
  "venues": {
   "3-mariachis-inc-l4h-2p8": {
    "id": "3-mariachis-inc-l4h-2p8",
@@ -337,22 +337,6 @@
    "jobCount": 0,
    "archived": true
   },
-  "joey-eaton-centre-toronto": {
-   "id": "joey-eaton-centre-toronto",
-   "name": "JOEY Eaton Centre",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://joeyrestaurants.com/",
-   "sources": [
-    "Employer site"
-   ],
-   "jobCount": 0,
-   "archived": true
-  },
   "kwality-fine-indian-restaurant-l7p-3b6": {
    "id": "kwality-fine-indian-restaurant-l7p-3b6",
    "name": "Kwality Fine Indian Restaurant",
@@ -365,54 +349,6 @@
    "officialSite": null,
    "sources": [
     "Job Bank"
-   ],
-   "jobCount": 0,
-   "archived": true
-  },
-  "local-public-eatery-leaside-toronto": {
-   "id": "local-public-eatery-leaside-toronto",
-   "name": "LOCAL Public Eatery, Leaside",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://localpubliceatery.com/",
-   "sources": [
-    "Employer site"
-   ],
-   "jobCount": 0,
-   "archived": true
-  },
-  "local-public-eatery-liberty-village-toronto": {
-   "id": "local-public-eatery-liberty-village-toronto",
-   "name": "LOCAL Public Eatery, Liberty Village",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://localpubliceatery.com/",
-   "sources": [
-    "Employer site"
-   ],
-   "jobCount": 0,
-   "archived": true
-  },
-  "local-public-eatery-toronto": {
-   "id": "local-public-eatery-toronto",
-   "name": "LOCAL Public Eatery",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://localpubliceatery.com/",
-   "sources": [
-    "Employer site"
    ],
    "jobCount": 0,
    "archived": true
