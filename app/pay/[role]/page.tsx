@@ -7,6 +7,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd, webPageLd } from '@/lib/jsonld';
 import { dataDate, landingBySlug, payPageFor, payRoles, roleNoun, roleTitle } from '@/lib/seo';
 import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
+import { InlineReviewPrompt } from '@/components/InlineReviewPrompt';
 import { pageMeta, pickTitle } from '@/lib/site';
 import { JobRole } from '@/lib/types';
 
@@ -99,10 +100,12 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
           median only once at least 5 people have shared, and never one person&apos;s numbers.
         </p>
         <PayByRole role={r} />
-        <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm">
-          <strong>Worked as a {roleNoun[r]} here?</strong> Add yours (optional, anonymous, no sign-up) when you{' '}
-          <Link href="/#rate">leave a ticket</Link>. The more people share, the more useful this page gets.
-        </p>
+        <InlineReviewPrompt
+          from={`pay-${r}`}
+          eyebrow="worked this role?"
+          title={`Worked as a ${roleNoun[r]} in the GTA?`}
+          body="Leave an anonymous review: pay, tip-out, scheduling, management. About a minute, no account. Wage and tips answers are optional, and help fill this page."
+        />
 
         <h2 className="mt-8 font-display text-2xl">What employers are posting</h2>
         <p className="mt-2">{postedWageSentence(r)}</p>

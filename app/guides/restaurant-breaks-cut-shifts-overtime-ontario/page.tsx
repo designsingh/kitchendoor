@@ -6,6 +6,7 @@ import { TapeNote } from '@/components/TapeNote';
 import { breadcrumbLd, orgRef } from '@/lib/jsonld';
 import { abs, pageMeta } from '@/lib/site';
 import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
+import { InlineReviewPrompt } from '@/components/InlineReviewPrompt';
 import { PAGE_DATES } from '@/lib/page-dates';
 
 const PATH = '/guides/restaurant-breaks-cut-shifts-overtime-ontario/';
@@ -358,21 +359,12 @@ export default function BreaksCutShiftsOvertimeGuide() {
           <Link href="/pay/minimum-wage-ontario/">Ontario minimum wage</Link>, and{' '}
           <Link href="/guides/restaurant-jobs-toronto/">how to get a restaurant job in Toronto</Link>.
         </p>
-        <div className="ticket mt-6 p-5">
-          <p className="eyebrow text-door">worked somewhere? tell the next person</p>
-          <p className="mt-3">
-            Rate a place you&apos;ve worked, anonymously, in about 60 seconds. Scheduling and pay questions are optional.
-            No sign-up, no name.
-          </p>
-          <p className="mt-4">
-            <Link
-              href="/?from=guide-breaks-overtime#rate"
-              className="tap inline-flex items-center rounded-md border border-door bg-door px-4 py-2 font-bold text-white no-underline hover:bg-door-hover"
-            >
-              Rate a job (60 sec) →
-            </Link>
-          </p>
-        </div>
+        <InlineReviewPrompt
+          from="guide-breaks-overtime"
+          eyebrow="worked somewhere? tell the next person"
+          title="Worked somewhere in the GTA?"
+          body="Leave an anonymous review: pay, tip-out, scheduling, management. About a minute, no account. Scheduling questions are optional."
+        />
 
         <h2 className="mt-10 font-display text-2xl">Sources</h2>
         <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
