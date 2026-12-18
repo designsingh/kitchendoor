@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-17T18:23:25-05:00",
+ "updatedAt": "2026-12-18T05:55:26-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -6626,6 +6626,99 @@
    "vacancies": 3,
    "employerSite": null,
    "venueId": "peter-and-pauls-hospitality-group-inc-pphg-l4l-9t2"
+  },
+  "jb-50944124": {
+   "id": "jb-50944124",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50944124",
+   "title": "executive chef",
+   "role": "chef",
+   "employer": "Culinaria Restaurant and Events",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "5732 Kennedy Road",
+    "postalCode": "L4Z 1T1",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "36 to 40 hours per week",
+   "postedDate": "2026-12-17",
+   "validThrough": "2027-01-07",
+   "summary": "Education: College, CEGEP or other non-university certificate or diploma from a program of 1 year to 2 years. Work site environment: Noisy. Odours. Hot. Non-smoking. Work setting: Restaurant. Fine dining establishment. Ranks of chefs: Executive chef. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Lead groups and individuals in recreational or leisure programs. Supervision: 5-10 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Cuisine specialties: Canadian. Italian cuisine. Caribbean and Latin American cuisine. Mediterranean cuisine. Food specialties: Fish and seafood. Meat, poultry and game. Stocks, soups and sauces. Area of work experience: Manager. Teaching specialization: Amateur training. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Bending, crouching, kneeling. Screening questions: Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Experience: 2 years to less than 3 years. Employment terms options: Morning. Night. Day. Weekend. Financial benefits: Gratuities. Support for newcomers and refugees: Offers mentorship programs that pair newcomers and/or refugees with experienced employees . Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for youths: Offers on-the-job training tailored to youth. Provides awareness training to employees to create a welcoming work environment for youth. Support for mature workers: Applies hiring policies that discourage age discrimination . Supports for visible minorities: Offers mentorship programs that pair members of visible minorities with experienced employees. Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "culinaria-restaurant-and-events-l4z-1t1"
+  },
+  "jb-50944213": {
+   "id": "jb-50944213",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50944213",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Silver Spoon Take Out & Catering -Milton",
+   "location": {
+    "city": "Milton",
+    "neighbourhood": null,
+    "street": "500 Laurier Avenue",
+    "postalCode": "L9T 4R3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 to 40 hours per week",
+   "postedDate": "2026-12-17",
+   "validThrough": "2027-01-07",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Determine the size of food portions and costs. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Cuisine specialties: Halal. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Standing for extended periods. Work under pressure. Personal suitability: Dependability. Flexibility. Organized. Reliability. Team player. Time management. Government programs: Recognized employer. Employment terms options: Shift. Experience: 2 years to less than 3 years. Employment terms options: Weekend. Overtime available.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "silver-spoon-take-out-catering-milton-l9t-4r3"
+  },
+  "jb-50949559": {
+   "id": "jb-50949559",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50949559",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "India's Taste Fine Indian Cuisine & Sweets",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": "900 Ray Lawson Blvd.",
+    "postalCode": "L6Y 5H7",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 38.0,
+    "unit": "hour",
+    "text": "$37.00 to $38.00 hourly (To be negotiated)"
+   },
+   "workHours": "30 to 40 hours per week",
+   "postedDate": "2026-12-17",
+   "validThrough": "2027-01-07",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Consult with clients regarding weddings, banquets and specialty functions. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Cuisine specialties: South Indian. East Indian. Vegetarian. Gluten-free. Halal. Vegan. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Morning. Weekend. Support for newcomers and refugees: Supports newcomers and/or refugees with foreign credential recognition. Support for youths: Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers . Supports for visible minorities: Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "indias-taste-fine-indian-cuisine-sweets-l6y-5h7"
   },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",

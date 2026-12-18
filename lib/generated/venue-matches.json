@@ -21,6 +21,13 @@
   "sim": 1
  },
  {
+  "jobVenue": "JOEY Eaton Centre",
+  "ds": "Joey",
+  "dsAddress": "1 Dundas St W, M5G 1Z3",
+  "how": "verified-address",
+  "sim": 1
+ },
+ {
   "jobVenue": "A&W Beaches",
   "ds": "A & W",
   "dsAddress": "2004 Queen St E, M4L 1J3",
@@ -35,9 +42,9 @@
   "sim": 1
  },
  {
-  "jobVenue": "Chef's Table",
-  "ds": "Chef's Table",
-  "dsAddress": "789 Don Mills Rd Bsmt-B, M3C 1T5",
+  "jobVenue": "Demetres",
+  "ds": "Demetres",
+  "dsAddress": "28 Gristmill Lane, M5A 3C4",
   "how": "postal+name",
   "sim": 1
  },
@@ -105,6 +112,13 @@
   "sim": 1
  },
  {
+  "jobVenue": "Ruth's Chris Steak House Toronto",
+  "ds": "Ruth's Chris Steak House",
+  "dsAddress": "145 Richmond St W Bsmt-1, M5H 2L2",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
   "jobVenue": "Salu Salo",
   "ds": "Salu Salo",
   "dsAddress": "280 Wilson Ave, M3H 1S8",
@@ -112,11 +126,11 @@
   "sim": 1
  },
  {
-  "jobVenue": "Shahi Manjil",
-  "ds": "Shahi Manjil",
-  "dsAddress": "3820 Victoria Park Ave, M2H 3H7",
+  "jobVenue": "Scooped by Demetres CityPlace",
+  "ds": "Scooped Cityplace",
+  "dsAddress": "85 Queens Wharf Rd, M5V 0J9",
   "how": "postal+name",
-  "sim": 1
+  "sim": 0.5
  },
  {
   "jobVenue": "Sofia",
@@ -152,12 +166,5 @@
   "dsAddress": "31 Howard St, M4X 1J6",
   "how": "postal+name",
   "sim": 0.5
- },
- {
-  "jobVenue": "Lao Lao Bar",
-  "ds": "Lao Lao Bar",
-  "dsAddress": "5 St Joseph St, M4Y 1J6",
-  "how": "same-area-exact-name",
-  "sim": 1
  }
 ]
