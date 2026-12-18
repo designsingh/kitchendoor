@@ -7,6 +7,7 @@ import { breadcrumbLd } from '@/lib/jsonld';
 import { abs, pageMeta } from '@/lib/site';
 import { chainsWithLocations } from '@/lib/chains';
 import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
+import { InlineReviewPrompt } from '@/components/InlineReviewPrompt';
 import { orgRef } from '@/lib/jsonld';
 import { PAGE_DATES } from '@/lib/page-dates';
 
@@ -347,16 +348,12 @@ export default function RestaurantJobsGuide() {
           </section>
         )}
 
-        <div className="ticket mt-8 p-5">
-          <p className="eyebrow text-door">worked somewhere? tell the next person</p>
-          <p className="mt-3">
-            Rate a place you&apos;ve worked, anonymously, in about 60 seconds. No sign-up, no name. Your ticket helps
-            the next cook, server or bartender decide before they say yes.
-          </p>
-          <p className="mt-4">
-            <Link href="/#rate" className="tap inline-flex items-center rounded-md border border-door bg-door px-4 py-2 font-bold text-white no-underline hover:bg-door-hover">Rate a job (60 sec) →</Link>
-          </p>
-        </div>
+        <InlineReviewPrompt
+          from="guide-restaurant-jobs"
+          eyebrow="worked somewhere? tell the next person"
+          title="Worked somewhere in the GTA?"
+          body="Leave an anonymous review: pay, tip-out, scheduling, management. About a minute, no account. Helps the next cook, server or bartender decide before they say yes."
+        />
 
         <h2 id="faq" className="mt-10 font-display text-3xl">FAQ</h2>
         {faqs.map((f) => (
