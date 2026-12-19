@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-18T05:55:26-05:00",
+ "generatedAt": "2026-12-19T06:01:39-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 73
+   "count": 68
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -31,7 +31,7 @@
    "ok": true,
    "error": "",
    "feed": "workable:cobs-bread-2",
-   "count": 28
+   "count": 32
   },
   {
    "name": "Soho House (Greenhouse)",
@@ -71,7 +71,7 @@
    "ok": true,
    "error": "",
    "feed": "breezy:nando-s",
-   "count": 5
+   "count": 6
   },
   {
    "name": "Ruth's Chris Steak House Toronto (BambooHR)",
@@ -147,6 +147,203 @@
   }
  ],
  "jobs": [
+  {
+   "id": "wk-E5C242F7D8",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/E5C242F7D8",
+   "title": "Baker - 3:30am start - Full Time",
+   "role": "prep-cook",
+   "employer": "COBS Bread",
+   "location": {
+    "city": "whitby",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Full-time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Share in something more with a career at COBS Bread Best Workplaces™ in Retail & Hospitality 2025 Great Place To Work Certified™ Our Role When you work with COBS Bread, you’re part of a workplace that is committed to providing you with an experience that will help you rise to any occasion. We’re here to encourage you to grow, connect with your community, have fun with your team, and to share in something more. We’ve got exciting plans in place for you as a passionate, inquisitive and eager team player who wants to make an impact. Your Role as Baker As a Baker at COBS Bread you will lead our fr",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "cobs-bread-whitby"
+  },
+  {
+   "id": "wk-D3B0BA00EC",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/D3B0BA00EC",
+   "title": "Hybrid Sales",
+   "role": "prep-cook",
+   "employer": "Baker COBS Bread Stouffville",
+   "location": {
+    "city": "Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "Other",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Great Place to Work® Certified 2025 Why Work at COBS Bread? At COBS Bread, you are part of a team dedicated to a fun workplace and bringing fresh artisan bread and the best customer service to your community. Our goal is to provide you with the opportunities to learn and grow and be part of your career journey through both hands-on and online development programs. We welcome your passion for teamwork, curiosity, and desire to make an impact. While you're here we are happy to offer perks to make your experience that much sweeter! Your Role as Sales - Baker This role is our special blend! Our Sa",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "baker-cobs-bread-stouffville-stouffville"
+  },
+  {
+   "id": "wk-D188040D8B",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/D188040D8B",
+   "title": "Sales Assistant - Stouffville",
+   "role": "barista",
+   "employer": "COBS Bread",
+   "location": {
+    "city": "Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Join the COBS Bread Family in Stouffville! 2024 Top 50 Best Workplaces™ in Canada by Great Place to Work® Our Role At COBS Bread, we believe in creating an environment that helps you thrive. As a member of our team, you will help to spread joy through quality, freshly baked products every day. We are currently seeking enthusiastic Sales Assistants to join our bakery in Stouffville who are ready to bring their passion for fresh baked goods and customer service to life! Your Role as Sales Assistant Our Sales Assistants are the heart of our bakery, delivering a unique and delightful customer expe",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "cobs-bread-stouffville"
+  },
+  {
+   "id": "wk-0EB7446DC5",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/0EB7446DC5",
+   "title": "Baker",
+   "role": "prep-cook",
+   "employer": "COBS Bread",
+   "location": {
+    "city": "Whitchurch-Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Full-time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Share in something more with a career at COBS Bread 2022 Top 50 Best Workplaces in Canada by Great Place to Work® Why Work With Us? As a Baker with COBS Bread, you are part of a team dedicated to a fun workplace and bringing fresh artisan bread and treats to your community. Our goal is to provide you with the opportunities to learn and grow and be part of your career journey through both hands-on and online development programs. We welcome your passion for teamwork, curiosity, and desire to make an impact. Requirements Your Role as Baker Our Bakers start their day with an empty bakery, filling",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "cobs-bread-whitchurch-stouffville"
+  },
+  {
+   "id": "jb-50955639",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50955639",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Angara Indian & Hakka Downtown",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "536 Queen St W",
+    "postalCode": "M5V 2B5",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.25,
+    "max": 37.25,
+    "unit": "hour",
+    "text": "$37.25 hourly"
+   },
+   "workHours": "37.5 hours per week",
+   "postedDate": "2026-12-18",
+   "validThrough": "2027-01-08",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Cuisine specialties: East Indian. Screening questions: Do you have experience working in this field?. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. Day. Weekend.",
+   "vacancies": 5,
+   "employerSite": null,
+   "venueId": "angara-indian-hakka-downtown-m5v-2b5"
+  },
+  {
+   "id": "jb-50954296",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50954296",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Mughal Mahal Restaurant",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4T 4J3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 25.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$25.00 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-18",
+   "validThrough": "2027-01-08",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Personal suitability: Client focus. Dependability. Excellent oral communication. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 2 years to less than 3 years. Employment terms options: Morning. Night. Day. Weekend. Other benefits: Other benefits.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "mughal-mahal-restaurant-l4t-4j3"
+  },
+  {
+   "id": "bz-129e9b057351",
+   "feed": "breezy:nando-s",
+   "source": "Employer site",
+   "sourceLabel": "Nando's careers site (Breezy HR)",
+   "sourceUrl": "https://nando-s.breezy.hr/p/129e9b057351-front-of-house-nandoca-kennedy-commons",
+   "title": "Front of House Nandoca (Kennedy Commons)",
+   "role": "server",
+   "employer": "Nando's",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "15 William Kitchen Road",
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-Time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Nandos’ is now hiring for Front of House staff. If you are looking for a fun and rewarding job with a great atmosphere, apply today!! Our ideal candidates have great energy and thrive on teamwork. We offer a fun, casual work environment that feels more like being part of a family. Check us out - you'll be happy you did! We are looking for Cashiers, Food Runners, and Hosts. Please find brief descriptions of the jobs below: Cashier: The smiling face at the register? That’s our cashier, the Nandoca that guides the Nando’s experience at the register. The cashier accurately manages cash and credit ",
+   "vacancies": null,
+   "employerSite": "https://www.nandos.ca/",
+   "venueId": "nandos-toronto"
+  },
   {
    "id": "jz-impactkitchen-TZXzJFIzF1",
    "feed": "jazzhr:impactkitchen",
@@ -2013,37 +2210,6 @@
    "venueId": "soho-house-toronto-m5h-0a4"
   },
   {
-   "id": "jb-50866579",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50866579",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Ocean Palate Brampton",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6P 4N4",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 18.56,
-    "max": 18.56,
-    "unit": "hour",
-    "text": "$18.56 hourly"
-   },
-   "workHours": "30 hours per week",
-   "postedDate": "2026-12-04",
-   "validThrough": "2026-12-18",
-   "summary": "Education: No degree, certificate or diploma. Tasks: Determine the size of food portions and costs. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Manage kitchen operations. Work conditions and physical capabilities: Attention to detail. Personal suitability: Initiative. Judgement. Organized. Reliability. Experience: 7 months to less than 1 year.",
-   "vacancies": 3,
-   "employerSite": null,
-   "venueId": "ocean-palate-brampton-l6p-4n4"
-  },
-  {
    "id": "jb-50866570",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -2075,68 +2241,6 @@
    "venueId": "atrium-boutique-inc-l7l-6c7"
   },
   {
-   "id": "jb-50865954",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865954",
-   "title": "executive sous-chef",
-   "role": "chef",
-   "employer": "Riley's Fish & Steak Toronto",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "155 Wellington Street West",
-    "postalCode": "M5V 3L3",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 38.4,
-    "max": 38.4,
-    "unit": "hour",
-    "text": "$38.40 hourly"
-   },
-   "workHours": "30 to 45 hours per week",
-   "postedDate": "2026-12-04",
-   "validThrough": "2026-12-18",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Noisy. Hot. Non-smoking. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: More than 20 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Experience: 3 years to less than 5 years. Employment terms options: To be determined. Health benefits: Dental plan. Health care plan. Paramedical services coverage. Vision care benefits. Financial benefits: Gratuities. Other benefits: Other benefits.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "rileys-fish-steak-toronto-m5v-3l3"
-  },
-  {
-   "id": "jb-50865950",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865950",
-   "title": "chef de cuisine",
-   "role": "chef",
-   "employer": "Riley's Fish & Steak Toronto",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5V 3L3",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 38.4,
-    "max": 38.4,
-    "unit": "hour",
-    "text": "$38.40 hourly"
-   },
-   "workHours": "30 to 45 hours per week",
-   "postedDate": "2026-12-04",
-   "validThrough": "2026-12-18",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Noisy. Hot. Non-smoking. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: More than 20 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Area of work experience: Manager. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Experience: 3 years to less than 5 years. Employment terms options: To be determined. Health benefits: Dental plan. Health care plan. Paramedical services coverage. Vision care benefits. Financial benefits: Gratuities. Other benefits: Other benefits.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "rileys-fish-steak-toronto-m5v-3l3"
-  },
-  {
    "id": "jb-50865928",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -2166,37 +2270,6 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "bombay-vintage-inc-l7l-6m6"
-  },
-  {
-   "id": "jb-50865773",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50865773",
-   "title": "kitchen helper",
-   "role": "dishwasher",
-   "employer": "Epicure Catering Incorporated",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Scarborough",
-    "street": "127 Manville Road",
-    "postalCode": "M1L 4J7",
-    "region": "ON"
-   },
-   "employmentType": "part-time",
-   "employmentTypeText": "Permanent employment Part time leading to full time",
-   "pay": {
-    "min": 17.95,
-    "max": 17.95,
-    "unit": "hour",
-    "text": "$17.95 hourly"
-   },
-   "workHours": "35 hours per week",
-   "postedDate": "2026-12-04",
-   "validThrough": "2026-12-18",
-   "summary": "Education: Secondary (high) school graduation certificate. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Early morning. Experience: 1 year to less than 2 years. Other benefits: Team building opportunities. Parking available.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "epicure-catering-incorporated-m1l-4j7"
   },
   {
    "id": "jb-50865571",
@@ -2771,94 +2844,6 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "osmows-l4k-0h1"
-  },
-  {
-   "id": "jb-50817733",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50817733",
-   "title": "chef de partie",
-   "role": "chef",
-   "employer": "Sofia",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "99 Yorkville Ave",
-    "postalCode": "M5R 1C1",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.0,
-    "max": 38.0,
-    "unit": "hour",
-    "text": "$36.00 to $38.00 hourly (To be negotiated)"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-11-27",
-   "validThrough": "2026-12-18",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Cuisine specialties: Italian cuisine. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Standing for extended periods. Personal suitability: Leadership. Dependability. Organized. Team player. Employment terms options: Evening. Shift. Morning. Experience: 5 years or more. Employment terms options: Day.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "sofia-m5r-1c1"
-  },
-  {
-   "id": "jb-50817707",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50817707",
-   "title": "line cook",
-   "role": "line-cook",
-   "employer": "COOP'S SMOKIN' WING HOUSE",
-   "location": {
-    "city": "Newmarket",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L3Y 8T8",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 19.0,
-    "max": 22.0,
-    "unit": "hour",
-    "text": "$19.00 to $22.00 hourly (To be negotiated)"
-   },
-   "workHours": "40 to 45 hours per week",
-   "postedDate": "2026-11-27",
-   "validThrough": "2026-12-18",
-   "summary": "Education: No degree, certificate or diploma. Screening questions: Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Experience: 1 to less than 7 months. Employment terms options: To be determined.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "coops-smokin-wing-house-l3y-8t8"
-  },
-  {
-   "id": "jb-50813020",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50813020",
-   "title": "head chef",
-   "role": "chef",
-   "employer": "Vesuvio's Ristorante",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": "91 George St. S.",
-    "postalCode": "L6Y 1P4",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": null,
-   "workHours": "37 hours per week",
-   "postedDate": "2026-11-27",
-   "validThrough": "2026-12-18",
-   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Ranks of chefs: Head chef. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 3-4 people. Cuisine specialties: Italian cuisine. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Attention to detail. Personal suitability: Leadership. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Do you have experience working in this field?. Employment terms options: Evening. Experience: 2 years to less than 3 years. Employment terms options: Day. Support for newcomers and refugees: Offers mentorship programs that pair newcomers and/or refugees with experienced employees .",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "vesuvios-ristorante-l6y-1p4"
   },
   {
    "id": "hm-pilotcoffeeroasters-52691",
@@ -7131,6 +7116,21 @@
    "jobCount": 1
   },
   {
+   "id": "angara-indian-hakka-downtown-m5v-2b5",
+   "name": "Angara Indian & Hakka Downtown",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "536 Queen St W",
+    "postalCode": "M5V 2B5"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "aroma-espresso-bar-m5m-4a6",
    "name": "Aroma Espresso Bar",
    "location": {
@@ -7187,6 +7187,21 @@
    "officialSite": null,
    "sources": [
     "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "baker-cobs-bread-stouffville-stouffville",
+   "name": "Baker COBS Bread Stouffville",
+   "location": {
+    "city": "Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://www.cobsbread.com/",
+   "sources": [
+    "Employer site"
    ],
    "jobCount": 1
   },
@@ -7262,6 +7277,51 @@
    "officialSite": null,
    "sources": [
     "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "cobs-bread-whitby",
+   "name": "COBS Bread",
+   "location": {
+    "city": "whitby",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://www.cobsbread.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 2
+  },
+  {
+   "id": "cobs-bread-stouffville",
+   "name": "COBS Bread",
+   "location": {
+    "city": "Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://www.cobsbread.com/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "cobs-bread-whitchurch-stouffville",
+   "name": "COBS Bread",
+   "location": {
+    "city": "Whitchurch-Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null
+   },
+   "officialSite": "https://www.cobsbread.com/",
+   "sources": [
+    "Employer site"
    ],
    "jobCount": 1
   },
@@ -7386,21 +7446,6 @@
    "jobCount": 1
   },
   {
-   "id": "cobs-bread-whitby",
-   "name": "COBS Bread",
-   "location": {
-    "city": "Whitby",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://www.cobsbread.com/",
-   "sources": [
-    "Employer site"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "cobs-bread-oakville",
    "name": "COBS Bread",
    "location": {
@@ -7459,21 +7504,6 @@
     "Employer site"
    ],
    "jobCount": 7
-  },
-  {
-   "id": "coops-smokin-wing-house-l3y-8t8",
-   "name": "COOP'S SMOKIN' WING HOUSE",
-   "location": {
-    "city": "Newmarket",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L3Y 8T8"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
   },
   {
    "id": "culinaria-restaurant-and-events-l4z-1t1",
@@ -7757,21 +7787,6 @@
    "officialSite": "https://demetres.com/",
    "sources": [
     "Employer site"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "epicure-catering-incorporated-m1l-4j7",
-   "name": "Epicure Catering Incorporated",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "Scarborough",
-    "street": "127 Manville Road",
-    "postalCode": "M1L 4J7"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
    ],
    "jobCount": 1
   },
@@ -8166,6 +8181,36 @@
    "jobCount": 1
   },
   {
+   "id": "mughal-mahal-restaurant-l4t-4j3",
+   "name": "Mughal Mahal Restaurant",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4T 4J3"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "nandos-toronto",
+   "name": "Nando's",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "15 William Kitchen Road",
+    "postalCode": null
+   },
+   "officialSite": "https://www.nandos.ca/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 2
+  },
+  {
    "id": "nandos-mississauga",
    "name": "Nando's",
    "location": {
@@ -8179,21 +8224,6 @@
     "Employer site"
    ],
    "jobCount": 2
-  },
-  {
-   "id": "nandos-toronto",
-   "name": "Nando's",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null
-   },
-   "officialSite": "https://www.nandos.ca/",
-   "sources": [
-    "Employer site"
-   ],
-   "jobCount": 1
   },
   {
    "id": "nandos-etobicoke",
@@ -8248,21 +8278,6 @@
     "neighbourhood": null,
     "street": "3635 Cawthra Road",
     "postalCode": "L5A 2Y5"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "ocean-palate-brampton-l6p-4n4",
-   "name": "Ocean Palate Brampton",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6P 4N4"
    },
    "officialSite": null,
    "sources": [
@@ -8481,21 +8496,6 @@
    "jobCount": 1
   },
   {
-   "id": "rileys-fish-steak-toronto-m5v-3l3",
-   "name": "Riley's Fish & Steak Toronto",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "155 Wellington Street West",
-    "postalCode": "M5V 3L3"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 2
-  },
-  {
    "id": "ruths-chris-steak-house-markham-l6g-0e6",
    "name": "Ruth's Chris Steak House Markham",
    "location": {
@@ -8691,21 +8691,6 @@
    "jobCount": 2
   },
   {
-   "id": "sofia-m5r-1c1",
-   "name": "Sofia",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "99 Yorkville Ave",
-    "postalCode": "M5R 1C1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "soho-house-toronto-m5h-0a4",
    "name": "Soho House Toronto",
    "location": {
@@ -8878,21 +8863,6 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L6T 5K3"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "vesuvios-ristorante-l6y-1p4",
-   "name": "Vesuvio's Ristorante",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": "91 George St. S.",
-    "postalCode": "L6Y 1P4"
    },
    "officialSite": null,
    "sources": [

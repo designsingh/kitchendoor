@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T05:55:26-05:00",
+ "updatedAt": "2026-12-19T06:01:39-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -1208,6 +1208,33 @@
    "vacancies": null,
    "employerSite": "https://www.wingstop.ca/",
    "venueId": "wingstop-l9t-6r1"
+  },
+  "bz-129e9b057351": {
+   "id": "bz-129e9b057351",
+   "feed": "breezy:nando-s",
+   "source": "Employer site",
+   "sourceLabel": "Nando's careers site (Breezy HR)",
+   "sourceUrl": "https://nando-s.breezy.hr/p/129e9b057351-front-of-house-nandoca-kennedy-commons",
+   "title": "Front of House Nandoca (Kennedy Commons)",
+   "role": "server",
+   "employer": "Nando's",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "15 William Kitchen Road",
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-Time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Nandos’ is now hiring for Front of House staff. If you are looking for a fun and rewarding job with a great atmosphere, apply today!! Our ideal candidates have great energy and thrive on teamwork. We offer a fun, casual work environment that feels more like being part of a family. Check us out - you'll be happy you did! We are looking for Cashiers, Food Runners, and Hosts. Please find brief descriptions of the jobs below: Cashier: The smiling face at the register? That’s our cashier, the Nandoca that guides the Nando’s experience at the register. The cashier accurately manages cash and credit ",
+   "vacancies": null,
+   "employerSite": "https://www.nandos.ca/",
+   "venueId": "nandos-toronto"
   },
   "bz-1faf618f9d33": {
    "id": "bz-1faf618f9d33",
@@ -6720,6 +6747,68 @@
    "employerSite": null,
    "venueId": "indias-taste-fine-indian-cuisine-sweets-l6y-5h7"
   },
+  "jb-50954296": {
+   "id": "jb-50954296",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50954296",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Mughal Mahal Restaurant",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4T 4J3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 25.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$25.00 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-18",
+   "validThrough": "2027-01-08",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Personal suitability: Client focus. Dependability. Excellent oral communication. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 2 years to less than 3 years. Employment terms options: Morning. Night. Day. Weekend. Other benefits: Other benefits.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "mughal-mahal-restaurant-l4t-4j3"
+  },
+  "jb-50955639": {
+   "id": "jb-50955639",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50955639",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Angara Indian & Hakka Downtown",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "536 Queen St W",
+    "postalCode": "M5V 2B5",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.25,
+    "max": 37.25,
+    "unit": "hour",
+    "text": "$37.25 hourly"
+   },
+   "workHours": "37.5 hours per week",
+   "postedDate": "2026-12-18",
+   "validThrough": "2027-01-08",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Cuisine specialties: East Indian. Screening questions: Do you have experience working in this field?. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. Day. Weekend.",
+   "vacancies": 5,
+   "employerSite": null,
+   "venueId": "angara-indian-hakka-downtown-m5v-2b5"
+  },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",
    "feed": "jazzhr:impactkitchen",
@@ -7152,6 +7241,33 @@
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-yorkdale-toronto"
+  },
+  "wk-0EB7446DC5": {
+   "id": "wk-0EB7446DC5",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/0EB7446DC5",
+   "title": "Baker",
+   "role": "prep-cook",
+   "employer": "COBS Bread",
+   "location": {
+    "city": "Whitchurch-Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Full-time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Share in something more with a career at COBS Bread 2022 Top 50 Best Workplaces in Canada by Great Place to Work® Why Work With Us? As a Baker with COBS Bread, you are part of a team dedicated to a fun workplace and bringing fresh artisan bread and treats to your community. Our goal is to provide you with the opportunities to learn and grow and be part of your career journey through both hands-on and online development programs. We welcome your passion for teamwork, curiosity, and desire to make an impact. Requirements Your Role as Baker Our Bakers start their day with an empty bakery, filling",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "cobs-bread-whitchurch-stouffville"
   },
   "wk-1254BDCB99": {
    "id": "wk-1254BDCB99",
@@ -8739,6 +8855,60 @@
    "employerSite": "https://www.cobsbread.com/",
    "venueId": "cobs-bread-toronto"
   },
+  "wk-D188040D8B": {
+   "id": "wk-D188040D8B",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/D188040D8B",
+   "title": "Sales Assistant - Stouffville",
+   "role": "barista",
+   "employer": "COBS Bread",
+   "location": {
+    "city": "Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Join the COBS Bread Family in Stouffville! 2024 Top 50 Best Workplaces™ in Canada by Great Place to Work® Our Role At COBS Bread, we believe in creating an environment that helps you thrive. As a member of our team, you will help to spread joy through quality, freshly baked products every day. We are currently seeking enthusiastic Sales Assistants to join our bakery in Stouffville who are ready to bring their passion for fresh baked goods and customer service to life! Your Role as Sales Assistant Our Sales Assistants are the heart of our bakery, delivering a unique and delightful customer expe",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "cobs-bread-stouffville"
+  },
+  "wk-D3B0BA00EC": {
+   "id": "wk-D3B0BA00EC",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/D3B0BA00EC",
+   "title": "Hybrid Sales",
+   "role": "prep-cook",
+   "employer": "Baker COBS Bread Stouffville",
+   "location": {
+    "city": "Stouffville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "Other",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Great Place to Work® Certified 2025 Why Work at COBS Bread? At COBS Bread, you are part of a team dedicated to a fun workplace and bringing fresh artisan bread and the best customer service to your community. Our goal is to provide you with the opportunities to learn and grow and be part of your career journey through both hands-on and online development programs. We welcome your passion for teamwork, curiosity, and desire to make an impact. While you're here we are happy to offer perks to make your experience that much sweeter! Your Role as Sales - Baker This role is our special blend! Our Sa",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "baker-cobs-bread-stouffville-stouffville"
+  },
   "wk-DF7E455B98": {
    "id": "wk-DF7E455B98",
    "feed": "workable:local-490",
@@ -8829,6 +8999,33 @@
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-king-street-toronto"
+  },
+  "wk-E5C242F7D8": {
+   "id": "wk-E5C242F7D8",
+   "feed": "workable:cobs-bread-2",
+   "source": "Employer site",
+   "sourceLabel": "COBS Bread careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/E5C242F7D8",
+   "title": "Baker - 3:30am start - Full Time",
+   "role": "prep-cook",
+   "employer": "COBS Bread",
+   "location": {
+    "city": "whitby",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Full-time",
+   "pay": null,
+   "workHours": null,
+   "postedDate": "2026-12-18",
+   "validThrough": null,
+   "summary": "Share in something more with a career at COBS Bread Best Workplaces™ in Retail & Hospitality 2025 Great Place To Work Certified™ Our Role When you work with COBS Bread, you’re part of a workplace that is committed to providing you with an experience that will help you rise to any occasion. We’re here to encourage you to grow, connect with your community, have fun with your team, and to share in something more. We’ve got exciting plans in place for you as a passionate, inquisitive and eager team player who wants to make an impact. Your Role as Baker As a Baker at COBS Bread you will lead our fr",
+   "vacancies": null,
+   "employerSite": "https://www.cobsbread.com/",
+   "venueId": "cobs-bread-whitby"
   },
   "wk-E69B75326A": {
    "id": "wk-E69B75326A",
