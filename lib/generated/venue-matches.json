@@ -35,6 +35,13 @@
   "sim": 0.5
  },
  {
+  "jobVenue": "Angara Indian & Hakka Downtown",
+  "ds": "Angara Indian and Hakka Downtown",
+  "dsAddress": "536 Queen St W, M5V 2B5",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
   "jobVenue": "Aroma Espresso Bar",
   "ds": "Aroma Espresso Bar",
   "dsAddress": "2040 Avenue Rd, M5M 4A6",
@@ -45,13 +52,6 @@
   "jobVenue": "Demetres",
   "ds": "Demetres",
   "dsAddress": "28 Gristmill Lane, M5A 3C4",
-  "how": "postal+name",
-  "sim": 1
- },
- {
-  "jobVenue": "Epicure Catering Incorporated",
-  "ds": "Epicure Catering",
-  "dsAddress": "127 Manville Rd, M1L 4J7",
   "how": "postal+name",
   "sim": 1
  },
@@ -105,13 +105,6 @@
   "sim": 0.5
  },
  {
-  "jobVenue": "Riley's Fish & Steak Toronto",
-  "ds": "Riley's Fish and Steak",
-  "dsAddress": "155 Wellington St W, M5V 3H1",
-  "how": "street-no+name",
-  "sim": 1
- },
- {
   "jobVenue": "Ruth's Chris Steak House Toronto",
   "ds": "Ruth's Chris Steak House",
   "dsAddress": "145 Richmond St W Bsmt-1, M5H 2L2",
@@ -131,13 +124,6 @@
   "dsAddress": "85 Queens Wharf Rd, M5V 0J9",
   "how": "postal+name",
   "sim": 0.5
- },
- {
-  "jobVenue": "Sofia",
-  "ds": "Sofia",
-  "dsAddress": "99 Yorkville Ave, M5R 3K5",
-  "how": "street-no+name",
-  "sim": 1
  },
  {
   "jobVenue": "The Cottage Cheese",

@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T06:01:39-05:00",
+ "updatedAt": "2026-12-20T05:59:22-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -6808,6 +6808,37 @@
    "vacancies": 5,
    "employerSite": null,
    "venueId": "angara-indian-hakka-downtown-m5v-2b5"
+  },
+  "jb-50964332": {
+   "id": "jb-50964332",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50964332",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Mughal spices Bar And Masala grill",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L7L 5P9",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.5,
+    "max": 37.5,
+    "unit": "hour",
+    "text": "$37.50 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-19",
+   "validThrough": "2027-01-02",
+   "summary": "Education: College, CEGEP or other non-university certificate or diploma from a program of 1 year to 2 years. Work setting: Restaurant. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Cuisine specialties: South Indian. Transportation/travel information: Own transportation. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Repetitive tasks. Standing for extended periods. Screening questions: Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Employment terms options: Shift. Experience: 3 years to less than 5 years. Other benefits: Team building opportunities. Parking available.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "mughal-spices-bar-and-masala-grill-l7l-5p9"
   },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",
