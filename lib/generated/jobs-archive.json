@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T06:04:14-05:00",
+ "updatedAt": "2026-12-22T05:57:32-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -6897,6 +6897,161 @@
    "employerSite": null,
    "venueId": "curry-twist-m6p-1z3"
   },
+  "jb-50970746": {
+   "id": "jb-50970746",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50970746",
+   "title": "sous-chef",
+   "role": "chef",
+   "employer": "Kiin",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "326 Adelaide Street West suite 100",
+    "postalCode": "M5V 1R3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-21",
+   "validThrough": "2027-01-11",
+   "summary": "Education: Secondary (high) school graduation certificate. Work site environment: Noisy. Hot. Work setting: Formal dining room. Restaurant. Hospitality industry. Fine dining establishment. Ranks of chefs: Sous-chef. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Advise on menu selections. Supervise kitchen staff and helpers. Ensure that the quality of products meets established standards. Ensure compliance with government regulations. Ensure health and safety regulations are followed. Develop and maintain cost findings, reporting and internal control procedure. Maintain clean and safe work environment. Maintain inventory and records of food, supplies and equipment. Co-ordinate special events. Prepare and cook complete meals or individual dishes and foods. Develop budget to determine cost of food, ingredients, alcohol, kitchen and cleaning supplies. Supervision: 11-15 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Workplace Hazardous Materials Information System (WHMIS) Certificate. Food Safety Certificate. Cuisine specialties: Thai. Food specialties: Cereals, grains and pulses. Eggs and dairy. Fish and seafood. Meat, poultry and game. Stocks, soups and sauces. Vegetables, fruits, nuts and mushrooms. Area of work experience: Manager. Special events. Transportation/travel information: Own transportation. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Repetitive tasks. Manual dexterity. Weight handling: Up to 23 kg (50 lbs). Screening questions: Do you have experience working in this field?. Employment terms options: Evening. Shift. Experience: 2 years to less than 3 years. Employment terms options: Night. On call. Day. Weekend. Overtime available. Health benefits: Dental plan. Health care plan. Vision care benefits. Other benefits: Free parking available. Other benefits.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "kiin-m5v-1r3"
+  },
+  "jb-50971032": {
+   "id": "jb-50971032",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50971032",
+   "title": "line cook",
+   "role": "line-cook",
+   "employer": "PHO MAMA",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6M 4M2",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 21.0,
+    "max": 21.0,
+    "unit": "hour",
+    "text": "$21.00 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-21",
+   "validThrough": "2027-01-11",
+   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare and cook special meals for patients as instructed by dietitian or chef. Supervise kitchen staff and helpers. Clean kitchen and work areas. Ensure that local health and sanitation regulations are carried out. Ensure that food and service meet quality control standards. Cuisine specialties: Vietnamese cuisine. Transportation/travel information: Own transportation. Work conditions and physical capabilities: Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Organized. Team player. Time management. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Morning. Weekend. Overtime required. Overtime available.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "pho-mama-l6m-4m2"
+  },
+  "jb-50972555": {
+   "id": "jb-50972555",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50972555",
+   "title": "chef",
+   "role": "chef",
+   "employer": "Bereket Kebab House",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": "245 Morningside Avenue suite D2",
+    "postalCode": "M1E 0A7",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "30 to 40 hours per week",
+   "postedDate": "2026-12-21",
+   "validThrough": "2027-01-11",
+   "summary": "Education: Other trades certificate or diploma. or equivalent experience. Work site environment: Odours. Hot. Non-smoking. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 3-4 people. Certificates, licences, memberships, and courses : Cook Trade Certification. Cuisine specialties: Turkish. Food specialties: Meat, poultry and game. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Own tools/equipment: Cellular phone. Personal suitability: Dependability. Efficient interpersonal skills. Flexibility. Organized. Reliability. Team player. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Employment terms options: Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. On call. Day. Weekend. Overtime available. Other benefits: Free parking available. Other benefits. Support for newcomers and refugees: Participates in a government or community program or initiative that supports newcomers and/or refugees. Support for youths: Participates in a government or community program or initiative that supports youth employment. Support for Veterans: Participates in a government or community program or initiative that supports Veterans . Support for Indigenous people: Participates in a government or community program or initiative that supports Indigenous people. Support for mature workers: Participates in a government or community program or initiative that supports mature workers . Supports for visible minorities: Participates in a government or community program or initiative that supports members of visible minorities.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "bereket-kebab-house-m1e-0a7"
+  },
+  "jb-50972667": {
+   "id": "jb-50972667",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50972667",
+   "title": "chef",
+   "role": "chef",
+   "employer": "Chuck's Road House Bar and Grill",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "1492 Dundas Street East, Unit 1",
+    "postalCode": "L4X 1L4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 to 44 hours per week",
+   "postedDate": "2026-12-21",
+   "validThrough": "2027-01-11",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Recruit and hire staff. Supervision: 3-4 people. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Standing for extended periods. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Are you currently a student?. Experience: 7 months to less than 1 year. Employment terms options: Evening. Shift. Night. Day. Weekend.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "chucks-road-house-bar-and-grill-l4x-1l4"
+  },
+  "jb-50974248": {
+   "id": "jb-50974248",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50974248",
+   "title": "chef",
+   "role": "chef",
+   "employer": "Genex Traders Inc.",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5N 2K7",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 to 40 hours per week",
+   "postedDate": "2026-12-21",
+   "validThrough": "2027-01-04",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Analyze operating costs and other data. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Experience: 7 months to less than 1 year. Health benefits: Health care plan.",
+   "vacancies": 3,
+   "employerSite": null,
+   "venueId": "genex-traders-inc-l5n-2k7"
+  },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",
    "feed": "jazzhr:impactkitchen",
@@ -7266,7 +7421,7 @@
    "workHours": null,
    "postedDate": "2026-08-14",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Server Liaison at JOEY, you play a key role in how the guest experience comes to life. You keep service flowing, support your team in real time, and ensure every table feels cared for and attended to. With Genuine Warmth & Care, you help create seamless dining moments and contribute to an experience guests want to return to. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant tip portion. This Role at JOEY Deliver dishes and beverages with care and accuracy, cr",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-king-street-toronto"
@@ -7384,7 +7539,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Server or Bartender at JOEY creates exceptional guest experiences through genuine hospitality, strong product knowledge, and a commitment to Genuine Warmth & Care. You bring confidence, precision, and personality to every interaction, delivering seamless service and memorable moments. You thrive in a fast-paced, high-performance environment where connection, teamwork, and attention to detail contribute to overall restaurant success. Wage Range $17.95 / hour + tips This Role at JOEY Deliver personaliz",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-king-street-toronto"
@@ -7416,7 +7571,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Line Cook or Prep Cook at JOEY plays a key role in bringing our culinary standards to life. You prepare ingredients, execute dishes, and support kitchen operations with precision, efficiency, and Genuine Warmth & Care. Whether you are working on the line during service or preparing recipes and ingredients behind the scenes, you help create the quality, consistency, and guest experience JOEY is known for. Wage Range $18 - $23 / hour This compensation is inclusive of the anticipated restaurant tip port",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-don-mills-toronto"
@@ -7571,7 +7726,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Server Liaison at JOEY, you play a key role in how the guest experience comes to life. You keep service flowing, support your team in real time, and ensure every table feels cared for and attended to. With Genuine Warmth & Care, you help create seamless dining moments and contribute to an experience guests want to return to. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant tip portion. This Role at JOEY Deliver dishes and beverages with care and accuracy, cr",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-don-mills-toronto"
@@ -7775,7 +7930,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. Our sushi chefs are a key component to our success, they are detail-oriented, and have a passion for creating iconic culinary experiences through a consistent and world-class product. In this role, you will produce all sushi menu items while rolling under the pressure of a demanding and fast-paced environ",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Sushi Chef at JOEY brings craftsmanship, precision, and artistry to every dish. You prepare and assemble sushi to JOEY standards, ensuring exceptional quality, freshness, and presentation. You contribute to a smooth kitchen flow while embodying Genuine Warmth & Care - creating a memorable dining experience with every roll, slice, and garnish. Wage Range $18 - $28 / hour This compensation is inclusive of the anticipated restaurant tip portion. This Role at JOEY Prepare sushi rolls, sashimi, and specia",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-markville-markham"
@@ -7866,7 +8021,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Line Cook or Prep Cook at JOEY plays a key role in bringing our culinary standards to life. You prepare ingredients, execute dishes, and support kitchen operations with precision, efficiency, and Genuine Warmth & Care. Whether you are working on the line during service or preparing recipes and ingredients behind the scenes, you help create the quality, consistency, and guest experience JOEY is known for. Wage Range $18 - $23 / hour This compensation is inclusive of the anticipated restaurant tip port",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-king-street-toronto"
@@ -8102,7 +8257,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. Guest Service Team Members are the first point of connection at JOEY, setting the tone through Genuine, Warmth & Care from the moment a guest arrives. You create memorable first impressions, guide the flow of the restaurant with confidence, and support the team by ensuring seamless seating, exceptional hospitality, and a world-class environment. This role builds the foundation of an exceptional dining experience. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant t",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-don-mills-toronto"
@@ -8262,6 +8417,38 @@
    "employerSite": "https://www.cobsbread.com/",
    "venueId": "cobs-bread-toronto"
   },
+  "wk-7C5C4227B5": {
+   "id": "wk-7C5C4227B5",
+   "feed": "workable:joey-restaurants-1",
+   "source": "Employer site",
+   "sourceLabel": "JOEY Restaurants careers site (Workable)",
+   "sourceUrl": "https://apply.workable.com/j/7C5C4227B5",
+   "title": "Host / Hostess / Guest Service Team",
+   "role": "host",
+   "employer": "JOEY Eaton Centre",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": null,
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18 - $25 / hour (employer says this includes anticipated tips)"
+   },
+   "workHours": null,
+   "postedDate": "2026-06-18",
+   "validThrough": null,
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. Guest Service Team Members are the first point of connection at JOEY, setting the tone through Genuine, Warmth & Care from the moment a guest arrives. You create memorable first impressions, guide the flow of the restaurant with confidence, and support the team by ensuring seamless seating, exceptional hospitality, and a world-class environment. This role builds the foundation of an exceptional dining experience. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant t",
+   "vacancies": null,
+   "employerSite": "https://joeyrestaurants.com/",
+   "venueId": "joey-eaton-centre-toronto"
+  },
   "wk-7D8C1FE9D1": {
    "id": "wk-7D8C1FE9D1",
    "feed": "workable:local-490",
@@ -8412,7 +8599,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. Our founder Jeff Fuller started his remarkable journey as a Dishwasher. “Learning from the ground up and understanding what success takes.” - Jeff Fuller As a dishwasher, you are the owner and integral part of the kitchen’s success. The guest experience starts and ends with you. In this role, you are resp",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. Dishwasher Recruits at JOEY are an essential part of the kitchen’s success. You take ownership of creating a clean, safe, and well-organized environment that keeps the culinary team moving with pace and confidence. With Genuine Warmth & Care, you anticipate your team’s needs, take pride in high standards, and support a smooth, consistent flow of service. With Genuine Warmth & Care, this role builds strong foundations and opportunities to unleash your potential. Wage Range $18 - $22 / hour This compensa",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-markville-markham"
@@ -8444,7 +8631,7 @@
    "workHours": null,
    "postedDate": "2026-06-27",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Line Cook or Prep Cook at JOEY plays a key role in bringing our culinary standards to life. You prepare ingredients, execute dishes, and support kitchen operations with precision, efficiency, and Genuine Warmth & Care. Whether you are working on the line during service or preparing recipes and ingredients behind the scenes, you help create the quality, consistency, and guest experience JOEY is known for. Wage Range $18 - $23 / hour This compensation is inclusive of the anticipated restaurant tip port",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-markville-markham"
@@ -8476,7 +8663,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Server or Bartender at JOEY creates exceptional guest experiences through genuine hospitality, strong product knowledge, and a commitment to Genuine Warmth & Care. You bring confidence, precision, and personality to every interaction, delivering seamless service and memorable moments. You thrive in a fast-paced, high-performance environment where connection, teamwork, and attention to detail contribute to overall restaurant success. Wage Range $17.95 / hour + tips This Role at JOEY Deliver personaliz",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-markville-markham"
@@ -8508,7 +8695,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Server or Bartender at JOEY creates exceptional guest experiences through genuine hospitality, strong product knowledge, and a commitment to Genuine Warmth & Care. You bring confidence, precision, and personality to every interaction, delivering seamless service and memorable moments. You thrive in a fast-paced, high-performance environment where connection, teamwork, and attention to detail contribute to overall restaurant success. Wage Range $17.95 / hour + tips This Role at JOEY Deliver personaliz",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-eaton-centre-toronto"
@@ -8567,7 +8754,7 @@
    "workHours": null,
    "postedDate": "2026-08-10",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Server or Bartender at JOEY creates exceptional guest experiences through genuine hospitality, strong product knowledge, and a commitment to Genuine Warmth & Care. You bring confidence, precision, and personality to every interaction, delivering seamless service and memorable moments. You thrive in a fast-paced, high-performance environment where connection, teamwork, and attention to detail contribute to overall restaurant success. Wage Range $17.95 / hour + tips This Role at JOEY Deliver personaliz",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-don-mills-toronto"
@@ -8658,7 +8845,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Line Cook or Prep Cook at JOEY plays a key role in bringing our culinary standards to life. You prepare ingredients, execute dishes, and support kitchen operations with precision, efficiency, and Genuine Warmth & Care. Whether you are working on the line during service or preparing recipes and ingredients behind the scenes, you help create the quality, consistency, and guest experience JOEY is known for. Wage Range $18 - $23 / hour This compensation is inclusive of the anticipated restaurant tip port",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-eaton-centre-toronto"
@@ -8669,7 +8856,7 @@
    "source": "Employer site",
    "sourceLabel": "JOEY Restaurants careers site (Workable)",
    "sourceUrl": "https://apply.workable.com/j/A86F187883",
-   "title": "Experienced Server Liaison",
+   "title": "Server Liaison",
    "role": "server",
    "employer": "JOEY Eaton Centre",
    "location": {
@@ -8690,7 +8877,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Server Liaison at JOEY, you play a key role in how the guest experience comes to life. You keep service flowing, support your team in real time, and ensure every table feels cared for and attended to. With Genuine Warmth & Care, you help create seamless dining moments and contribute to an experience guests want to return to. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant tip portion. This Role at JOEY Deliver dishes and beverages with care and accuracy, cr",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-eaton-centre-toronto"
@@ -9083,7 +9270,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Service Leader, you will directly contribute",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. Guest Service Team Members are the first point of connection at JOEY, setting the tone through Genuine, Warmth & Care from the moment a guest arrives. You create memorable first impressions, guide the flow of the restaurant with confidence, and support the team by ensuring seamless seating, exceptional hospitality, and a world-class environment. This role builds the foundation of an exceptional dining experience. Wage Range $19 - $27 / hour This compensation is inclusive of the anticipated restaurant t",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-king-street-toronto"
@@ -9121,7 +9308,7 @@
    "source": "Employer site",
    "sourceLabel": "JOEY Restaurants careers site (Workable)",
    "sourceUrl": "https://apply.workable.com/j/E69B75326A",
-   "title": "Chef de Partie / Jr. Sous Chef",
+   "title": "Chef de Partie",
    "role": "chef",
    "employer": "JOEY Eaton Centre",
    "location": {
@@ -9142,7 +9329,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Chef de Partie at JOEY, you take ownership of your station and inspire those around you through your culinary expertise, attention to detail, and pride in your craft. You set the standard for exceptional food quality and execution while contributing to a kitchen culture built on teamwork, professionalism, and Genuine Warmth & Care. This is an opportunity to elevate your culinary skills, develop others, and grow your leadership potential. Wage Range $21 - $28 / hour This compensation is inclusive o",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-eaton-centre-toronto"
@@ -9174,7 +9361,7 @@
    "workHours": null,
    "postedDate": "2026-06-28",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Chef de Partie at JOEY, you take ownership of your station and inspire those around you through your culinary expertise, attention to detail, and pride in your craft. You set the standard for exceptional food quality and execution while contributing to a kitchen culture built on teamwork, professionalism, and Genuine Warmth & Care. This is an opportunity to elevate your culinary skills, develop others, and grow your leadership potential. Wage Range $21 - $28 / hour This compensation is inclusive o",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-markville-markham"
@@ -9329,7 +9516,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Chef de Partie at JOEY, you take ownership of your station and inspire those around you through your culinary expertise, attention to detail, and pride in your craft. You set the standard for exceptional food quality and execution while contributing to a kitchen culture built on teamwork, professionalism, and Genuine Warmth & Care. This is an opportunity to elevate your culinary skills, develop others, and grow your leadership potential. Wage Range $21 - $28 / hour This compensation is inclusive o",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-don-mills-toronto"
@@ -9420,7 +9607,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. Guest Service Team Members are the first point of connection at JOEY, setting the tone through Genuine, Warmth & Care from the moment a guest arrives. You create memorable first impressions, guide the flow of the restaurant with confidence, and support the team by ensuring seamless seating, exceptional hospitality, and a world-class environment. This role builds the foundation of an exceptional dining experience. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant t",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-markville-markham"
@@ -9549,7 +9736,7 @@
    "source": "Employer site",
    "sourceLabel": "JOEY Restaurants careers site (Workable)",
    "sourceUrl": "https://apply.workable.com/j/FE1F791BAE",
-   "title": "Chef de Partie / Sous Chef",
+   "title": "Chef de Partie",
    "role": "chef",
    "employer": "JOEY King Street",
    "location": {
@@ -9570,7 +9757,7 @@
    "workHours": null,
    "postedDate": "2026-06-18",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Chef de Partie at JOEY, you take ownership of your station and inspire those around you through your culinary expertise, attention to detail, and pride in your craft. You set the standard for exceptional food quality and execution while contributing to a kitchen culture built on teamwork, professionalism, and Genuine Warmth & Care. This is an opportunity to elevate your culinary skills, develop others, and grow your leadership potential. Wage Range $21 - $28 / hour This compensation is inclusive o",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-king-street-toronto"

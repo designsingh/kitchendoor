@@ -49,9 +49,30 @@
   "sim": 1
  },
  {
+  "jobVenue": "Bereket Kebab House",
+  "ds": "Bereket Kebab House",
+  "dsAddress": "245 Morningside Ave, M1E 3E6",
+  "how": "street-no+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "curry twist",
+  "ds": "Curry Twist Restaurant",
+  "dsAddress": "3034 Dundas St W, M6P 1Z3",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
   "jobVenue": "Demetres",
   "ds": "Demetres",
   "dsAddress": "28 Gristmill Lane, M5A 3C4",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "Kiin",
+  "ds": "Kiin Restaurant",
+  "dsAddress": "326 Adelaide St W, M5V 1R3",
   "how": "postal+name",
   "sim": 1
  },
@@ -98,13 +119,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "Rahier Patisserie",
-  "ds": "Rahier",
-  "dsAddress": "1586 Bayview Ave, M4G 3B7",
-  "how": "postal+name",
-  "sim": 0.5
- },
- {
   "jobVenue": "Ruth's Chris Steak House Toronto",
   "ds": "Ruth's Chris Steak House",
   "dsAddress": "145 Richmond St W Bsmt-1, M5H 2L2",
@@ -129,6 +143,13 @@
   "jobVenue": "The Cottage Cheese",
   "ds": "The Cottage Cheese",
   "dsAddress": "64 Oxford St, M5T 1P1",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "The Drake Hotel",
+  "ds": "The Drake Hotel",
+  "dsAddress": "1150 Queen St W, M6J 1J3",
   "how": "postal+name",
   "sim": 1
  },
