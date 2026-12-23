@@ -28,13 +28,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "A&W Beaches",
-  "ds": "A & W",
-  "dsAddress": "2004 Queen St E, M4L 1J3",
-  "how": "postal+name",
-  "sim": 0.5
- },
- {
   "jobVenue": "Angara Indian & Hakka Downtown",
   "ds": "Angara Indian and Hakka Downtown",
   "dsAddress": "536 Queen St W, M5V 2B5",
@@ -115,6 +108,13 @@
   "jobVenue": "Popa",
   "ds": "Popa",
   "dsAddress": "2901 Bayview Ave, M2K 1E6",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "ROYAL FLAVOURS",
+  "ds": "Royal Flavours",
+  "dsAddress": "1850 Ellesmere Rd, M1H 2V5",
   "how": "postal+name",
   "sim": 1
  },

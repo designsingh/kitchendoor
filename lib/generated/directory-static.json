@@ -1,34 +1,4 @@
 {
- "a-w-beaches-m4l-1j3": {
-  "id": "a-w-beaches-m4l-1j3",
-  "n": "A & W",
-  "st": "2004 Queen St E",
-  "p": "M4L 1J3",
-  "k": "restaurant",
-  "t": "Restaurant",
-  "ts": "dinesafe",
-  "a": 1,
-  "i": [
-   {
-    "d": "2026-08-19",
-    "s": "Pass",
-    "i": [
-     [
-      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2025-07-18",
-    "s": "Pass"
-   },
-   {
-    "d": "2024-11-20",
-    "s": "Pass"
-   }
-  ]
- },
  "angara-indian-hakka-downtown-m5v-2b5": {
   "id": "angara-indian-hakka-downtown-m5v-2b5",
   "n": "Angara Indian and Hakka Downtown",
@@ -1527,6 +1497,49 @@
       "M"
      ]
     ]
+   }
+  ]
+ },
+ "royal-flavours-m1h-2v5": {
+  "id": "royal-flavours-m1h-2v5",
+  "n": "Royal Flavours",
+  "st": "1850 Ellesmere Rd",
+  "p": "M1H 2V5",
+  "k": "other",
+  "t": "Food business",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-08-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-02-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with floors in good repair in food-handling room (Sec. 7(1)(g))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-10-08",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-07-07",
+    "s": "Pass"
    }
   ]
  },
