@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T05:57:32-05:00",
+ "updatedAt": "2026-12-23T05:53:53-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -7052,6 +7052,213 @@
    "employerSite": null,
    "venueId": "genex-traders-inc-l5n-2k7"
   },
+  "jb-50976313": {
+   "id": "jb-50976313",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50976313",
+   "title": "banquet chef",
+   "role": "chef",
+   "employer": "Ace Hotel Toronto",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "51 Camden Street",
+    "postalCode": "M5V 1V2",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": null,
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-22",
+   "validThrough": "2027-01-12",
+   "summary": "Education: Secondary (high) school graduation certificate. Work site environment: Wet/damp. Noisy. Hot. Work setting: Restaurant. Urban area. Bar. Hotel, motel, resort. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan menus and ensure food meets quality standards. Recruit and hire staff. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: Staff in various areas of responsibility. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Flexible hours. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. Day. Weekend. Health benefits: Dental plan. Disability benefits. Health care plan. Vision care benefits. Financial benefits: Life insurance. Registered Retirement Savings Plan (RRSP). Other benefits: On-site amenities. Other benefits. Paid time off (volunteering or personal days). Team building opportunities. Wellness program.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "ace-hotel-toronto-m5v-1v2"
+  },
+  "jb-50976581": {
+   "id": "jb-50976581",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50976581",
+   "title": "dishwasher",
+   "role": "dishwasher",
+   "employer": "pane e vino ristorante",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "151 brunel rd.",
+    "postalCode": "L4Z 2H6",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Permanent employment Part time",
+   "pay": {
+    "min": 18.0,
+    "max": 18.0,
+    "unit": "hour",
+    "text": "$18.00 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-22",
+   "validThrough": "2027-01-12",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Tasks: Clear and clean tables, trays and chairs. Load buspans and trays. Operate dishwashers to wash dishes, glassware and flatware. Place dishes in storage area. Sanitize and wash dishes and other items by hand. Scour pots and pans. Portion and wrap foods. Prepare, heat and finish simple food items. Use manual and electrical appliances to clean, peel, slice and trim foodstuffs. Clean and sanitize kitchen including work surfaces, cupboards, storage areas, appliances and equipment. Handle and store cleaning products. Receive, unpack and store supplies in refrigerators, freezers, cupboards and other storage areas. Remove kitchen garbage and trash. Sweep, mop, wash and polish floors. Wash, peel and cut vegetables and fruit. Screening questions: Are you currently a student?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Experience: 7 months to less than 1 year. Employment terms options: Morning. Day. Overtime available. Other benefits: Parking available.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "pane-e-vino-ristorante-l4z-2h6"
+  },
+  "jb-50976755": {
+   "id": "jb-50976755",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50976755",
+   "title": "cook, ethnic foods",
+   "role": "line-cook",
+   "employer": "Daal Roti",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "6990 FINANCIAL DRIVE",
+    "postalCode": "L5N 8J4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 31.0,
+    "max": 35.0,
+    "unit": "hour",
+    "text": "$31.00 to $35.00 hourly (To be negotiated)"
+   },
+   "workHours": "37.5 hours per week",
+   "postedDate": "2026-12-22",
+   "validThrough": "2027-01-12",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Cuisine specialties: East Indian. Experience: 3 years to less than 5 years. Support for youths: Offers on-the-job training tailored to youth.",
+   "vacancies": 5,
+   "employerSite": null,
+   "venueId": "daal-roti-l5n-8j4"
+  },
+  "jb-50977059": {
+   "id": "jb-50977059",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50977059",
+   "title": "chef",
+   "role": "chef",
+   "employer": "ANNALAKSHMI",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L7J 2L9",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.0,
+    "max": 39.0,
+    "unit": "hour",
+    "text": "$36.00 to $39.00 hourly (To be negotiated)"
+   },
+   "workHours": "32 hours per week",
+   "postedDate": "2026-12-22",
+   "validThrough": "2027-01-05",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Employment terms options: Early morning. Evening. Experience: 2 years to less than 3 years. Support for newcomers and refugees: Offers mentorship programs that pair newcomers and/or refugees with experienced employees . Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Does not require Canadian work experience. Support for youths: Offers mentorship, coaching and/or networking opportunities for youth. Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Develops and maintains relationships with indigenous communities, indigenous-owned businesses and organizations . Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers . Facilitates access to Elders who can offer support and guidance to Indigenous workers . Supports for visible minorities: Offers mentorship programs that pair members of visible minorities with experienced employees. Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
+   "vacancies": 3,
+   "employerSite": null,
+   "venueId": "annalakshmi-l7j-2l9"
+  },
+  "jb-50978392": {
+   "id": "jb-50978392",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50978392",
+   "title": "cook, ethnic foods",
+   "role": "line-cook",
+   "employer": "ROYAL FLAVOURS",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1H 2V5",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": null,
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-22",
+   "validThrough": "2027-01-05",
+   "summary": "Education: College, CEGEP or other non-university certificate or diploma from a program of 1 year to 2 years. or equivalent experience. Asset languages: Tamil. Malayalam. Work setting: Restaurant. Tasks: Plan menus and estimate food requirements for their realization. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Cuisine specialties: South Indian. Vegetarian. Security and safety: Criminal record check. Medical exam. Transportation/travel information: Own transportation. Public transportation is available. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Dependability. Excellent oral communication. Flexibility. Judgement. Organized. Team player. Time management. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Early morning. Evening. Shift. Flexible hours. Morning. Experience: 5 years or more. Employment terms options: On call. Day. Weekend. Other benefits: Free parking available. On-site amenities. Parking available. Support for persons with disabilities: Provides awareness training to employees to create a welcoming work environment for persons with disabilities. Support for newcomers and refugees: Participates in a government or community program or initiative that supports newcomers and/or refugees. Supports newcomers and/or refugees with foreign credential recognition. Support for Indigenous people: Participates in a government or community program or initiative that supports Indigenous people.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "royal-flavours-m1h-2v5"
+  },
+  "jb-50979673": {
+   "id": "jb-50979673",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50979673",
+   "title": "chef",
+   "role": "chef",
+   "employer": "Adrak Hospitality",
+   "location": {
+    "city": "Richmond Hill",
+    "neighbourhood": null,
+    "street": "15 Wertheim Court",
+    "postalCode": "L4B 3H7",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Term or contract Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "32 hours per week",
+   "postedDate": "2026-12-22",
+   "validThrough": "2027-01-12",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Train staff in preparation, cooking and handling of food. Supervision: 5-10 people. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Combination of sitting, standing, walking. Standing for extended periods. Personal suitability: Leadership. Efficient interpersonal skills. Excellent oral communication. Team player. Experience: 1 year to less than 2 years.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "adrak-hospitality-l4b-3h7"
+  },
+  "jb-50979674": {
+   "id": "jb-50979674",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50979674",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Adrak Hospitality",
+   "location": {
+    "city": "Richmond Hill",
+    "neighbourhood": null,
+    "street": "15 Wertheim Court",
+    "postalCode": "L4B 3H7",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.5,
+    "max": 36.5,
+    "unit": "hour",
+    "text": "$36.50 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-22",
+   "validThrough": "2027-01-12",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Cuisine specialties: South Indian. East Indian. West Indian. Experience: 1 year to less than 2 years.",
+   "vacancies": 3,
+   "employerSite": null,
+   "venueId": "adrak-hospitality-l4b-3h7"
+  },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",
    "feed": "jazzhr:impactkitchen",
@@ -7635,7 +7842,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Server Liaison at JOEY, you play a key role in how the guest experience comes to life. You keep service flowing, support your team in real time, and ensure every table feels cared for and attended to. With Genuine Warmth & Care, you help create seamless dining moments and contribute to an experience guests want to return to. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant tip portion. This Role at JOEY Deliver dishes and beverages with care and accuracy, cr",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-sherway-gardens-toronto"
@@ -7667,7 +7874,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. Guest Service Team Members are the first point of connection at JOEY, setting the tone through Genuine, Warmth & Care from the moment a guest arrives. You create memorable first impressions, guide the flow of the restaurant with confidence, and support the team by ensuring seamless seating, exceptional hospitality, and a world-class environment. This role builds the foundation of an exceptional dining experience. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant t",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-sherway-gardens-toronto"
@@ -7758,7 +7965,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Line Cook or Prep Cook at JOEY plays a key role in bringing our culinary standards to life. You prepare ingredients, execute dishes, and support kitchen operations with precision, efficiency, and Genuine Warmth & Care. Whether you are working on the line during service or preparing recipes and ingredients behind the scenes, you help create the quality, consistency, and guest experience JOEY is known for. Wage Range $18 - $23 / hour This compensation is inclusive of the anticipated restaurant tip port",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-sherway-gardens-toronto"
@@ -8225,7 +8432,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Server or Bartender at JOEY creates exceptional guest experiences through genuine hospitality, strong product knowledge, and a commitment to Genuine Warmth & Care. You bring confidence, precision, and personality to every interaction, delivering seamless service and memorable moments. You thrive in a fast-paced, high-performance environment where connection, teamwork, and attention to detail contribute to overall restaurant success. Wage Range $17.95 / hour + tips This Role at JOEY Deliver personaliz",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-sherway-gardens-toronto"
@@ -9457,7 +9664,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. Our sushi chefs are a key component to our success, they are detail-oriented, and have a passion for creating iconic culinary experiences through a consistent and world-class product. In this role, you will produce all sushi menu items while rolling under the pressure of a demanding and fast-paced environ",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Sushi Chef at JOEY brings craftsmanship, precision, and artistry to every dish. You prepare and assemble sushi to JOEY standards, ensuring exceptional quality, freshness, and presentation. You contribute to a smooth kitchen flow while embodying Genuine Warmth & Care - creating a memorable dining experience with every roll, slice, and garnish. Wage Range $18 - $28 / hour This compensation is inclusive of the anticipated restaurant tip portion. This Role at JOEY Prepare sushi rolls, sashimi, and specia",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-sherway-gardens-toronto"
@@ -9784,7 +9991,7 @@
    "workHours": null,
    "postedDate": "2026-06-20",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Culinary Leader, you will directly contribute to the overall success of a multi-million-dollar Restaurant and its people. In this role, you will be responsible for attracting, retaining, and developing a high-performing team of 50-100 individuals, while driving their personal growth. You will efficie",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Sous Chef at JOEY is a hands-on culinary leader who drives exceptional kitchen execution through strong people development, operational excellence, and Genuine Warmth & Care. You lead with confidence, setting the standard for food quality, consistency, and teamwork while creating an environment where kitchen partners can grow and perform at their best. Through proactive leadership and attention to detail, you ensure seamless operations and an exceptional guest experience. The Accelerated Leadership P",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-sherway-gardens-toronto"
