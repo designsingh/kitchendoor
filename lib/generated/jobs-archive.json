@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-23T05:53:53-05:00",
+ "updatedAt": "2026-12-24T06:01:25-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -7259,6 +7259,254 @@
    "employerSite": null,
    "venueId": "adrak-hospitality-l4b-3h7"
   },
+  "jb-50981179": {
+   "id": "jb-50981179",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50981179",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "Sofra Grill",
+   "location": {
+    "city": "Thornhill",
+    "neighbourhood": null,
+    "street": "8707 Dufferin Street suite 21",
+    "postalCode": "L4J 0A2",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-13",
+   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Cuisine specialties: Mediterranean cuisine. Turkish. Food specialties: Meat, poultry and game. Stocks, soups and sauces. Vegetables, fruits, nuts and mushrooms. Screening questions: Do you have experience working in this field?. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Day.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "sofra-grill-l4j-0a2"
+  },
+  "jb-50982017": {
+   "id": "jb-50982017",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50982017",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "SHAYRA",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "1200 Derry Road E suite 1 and 2",
+    "postalCode": "L5T 0B3",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "30 to 44 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-13",
+   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Recruit and hire staff. Cuisine specialties: East Indian. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Experience: 2 years to less than 3 years.",
+   "vacancies": 3,
+   "employerSite": null,
+   "venueId": "shayra-l5t-0b3"
+  },
+  "jb-50982044": {
+   "id": "jb-50982044",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50982044",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "BOSTON GROUP BRITANNIA LTD.",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5V 2X8",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.0,
+    "max": 39.0,
+    "unit": "hour",
+    "text": "$36.00 to $39.00 hourly (To be negotiated)"
+   },
+   "workHours": "32 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-06",
+   "summary": "Education: No degree, certificate or diploma. Tasks: Co-ordinate special events. Plan menus and estimate food requirements for their realization. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Order supplies and equipment. Clean kitchen and work areas. Employment terms options: Early morning. Evening. Experience: 3 years to less than 5 years.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "boston-group-britannia-ltd-l5v-2x8"
+  },
+  "jb-50982054": {
+   "id": "jb-50982054",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50982054",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "MISHREE",
+   "location": {
+    "city": "Richmond Hill",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L4B 3B4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 18.0,
+    "max": 22.0,
+    "unit": "hour",
+    "text": "$18.00 to $22.00 hourly (To be negotiated)"
+   },
+   "workHours": "32 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-13",
+   "summary": "Education: No degree, certificate or diploma. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Employment terms options: Early morning. Evening. Experience: 1 year to less than 2 years.",
+   "vacancies": 4,
+   "employerSite": null,
+   "venueId": "mishree-l4b-3b4"
+  },
+  "jb-50982622": {
+   "id": "jb-50982622",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50982622",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Tazah Taste Inc",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "3041 Hurontario St",
+    "postalCode": "L5A 2G9",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.5,
+    "max": 37.5,
+    "unit": "hour",
+    "text": "$37.50 hourly"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-06",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Hotel, motel, resort. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Recruit and hire staff. Organize buffets and banquets. Manage kitchen operations. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Handling heavy loads. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Dependability. Excellent oral communication. Flexibility. Initiative. Judgement. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Morning. Support for youths: Offers on-the-job training tailored to youth. Offers mentorship, coaching and/or networking opportunities for youth. Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Offers mentorship, coaching and/or networking opportunities for Indigenous workers .",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "tazah-taste-inc-l5a-2g9"
+  },
+  "jb-50983344": {
+   "id": "jb-50983344",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50983344",
+   "title": "chef de partie",
+   "role": "chef",
+   "employer": "Sara and Rasa Restaurant",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "2 - 24 CARLAW AVE",
+    "postalCode": "M4M 2R7",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.0,
+    "max": 38.0,
+    "unit": "hour",
+    "text": "$36.00 to $38.00 hourly (To be negotiated)"
+   },
+   "workHours": "30 to 40 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-13",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Supervise kitchen staff and helpers. Plan menus and estimate food requirements for their realization. Cuisine specialties: South Indian. Canadian. East Indian. Italian cuisine. Japanese cuisine. Thai. European. International. Korean. Mediterranean cuisine. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Standing for extended periods. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Day.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "sara-and-rasa-restaurant-m4m-2r7"
+  },
+  "jb-50984132": {
+   "id": "jb-50984132",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50984132",
+   "title": "chef",
+   "role": "chef",
+   "employer": "Kibo Food Station",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": "24 Martin Ross Avenue",
+    "postalCode": "M3J 2K8",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.0,
+    "max": 36.0,
+    "unit": "hour",
+    "text": "$36.00 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-13",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Urban area. Ranks of chefs: Sushi chef. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Cuisine specialties: Sushi preparation techniques. Japanese cuisine. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Tight deadlines. Standing for extended periods. Personal suitability: Leadership. Reliability. Employment terms options: Early morning. Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Night. On call. Day. Weekend. Overtime available.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "kibo-food-station-m3j-2k8"
+  },
+  "jb-50984575": {
+   "id": "jb-50984575",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50984575",
+   "title": "breakfast cook",
+   "role": "line-cook",
+   "employer": "Ravine Cafe - Breakfast & Lunch",
+   "location": {
+    "city": "Concord",
+    "neighbourhood": null,
+    "street": "8575 Keele Street",
+    "postalCode": "L4K 3P4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 18.0,
+    "max": 25.0,
+    "unit": "hour",
+    "text": "$18.00 to $25.00 hourly (To be negotiated)"
+   },
+   "workHours": "35 to 45 hours per week",
+   "postedDate": "2026-12-23",
+   "validThrough": "2027-01-13",
+   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Tasks: Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Standing for extended periods. Work under pressure. Personal suitability: Client focus. Experience: 7 months to less than 1 year. Employment terms options: Morning. Day. Weekend.",
+   "vacancies": 2,
+   "employerSite": null,
+   "venueId": "ravine-cafe-breakfast-lunch-l4k-3p4"
+  },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",
    "feed": "jazzhr:impactkitchen",
@@ -7596,7 +7844,7 @@
    "workHours": null,
    "postedDate": "2026-07-06",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. The Guest Service Team is responsible for the delivery of the guest experience. This team is made of elevated sophistication & professionalism. Our Guest Service team is the producer of great leaders and is the most sought-after position in the restaurant. As a Guest Service Team Leader, you are responsib",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. Guest Service Team Members are the first point of connection at JOEY, setting the tone through Genuine, Warmth & Care from the moment a guest arrives. You create memorable first impressions, guide the flow of the restaurant with confidence, and support the team by ensuring seamless seating, exceptional hospitality, and a world-class environment. This role builds the foundation of an exceptional dining experience. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant t",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-yorkdale-toronto"
@@ -7687,7 +7935,7 @@
    "workHours": null,
    "postedDate": "2026-06-22",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a server, you anticipate guest needs, exude genuine warmth and care, and seek opportunities to deliver the unexpected. Guests trust your expertise and recommendations as you are always building on your knowledge to deliver a world-class experience. You have a passion for hospitality and are a team play",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Server or Bartender at JOEY creates exceptional guest experiences through genuine hospitality, strong product knowledge, and a commitment to Genuine Warmth & Care. You bring confidence, precision, and personality to every interaction, delivering seamless service and memorable moments. You thrive in a fast-paced, high-performance environment where connection, teamwork, and attention to detail contribute to overall restaurant success. Wage Range $17.95 / hour + tips This Role at JOEY Deliver personaliz",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-yorkdale-toronto"
@@ -7789,7 +8037,7 @@
    "source": "Employer site",
    "sourceLabel": "JOEY Restaurants careers site (Workable)",
    "sourceUrl": "https://apply.workable.com/j/144A2FB429",
-   "title": "Chef de Partie / Jr. Sous Chef",
+   "title": "Chef de Partie",
    "role": "chef",
    "employer": "JOEY Yorkdale",
    "location": {
@@ -7810,7 +8058,7 @@
    "workHours": null,
    "postedDate": "2026-06-21",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Chef de Partie, you will support in the contribution of the overall success of a multi-million-dollar Restaurant and its people. In this role. you are responsible for your team’s delivery of a consistent and crafted product and leading through genuine warmth and care, providing our guests with memora",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Chef de Partie at JOEY, you take ownership of your station and inspire those around you through your culinary expertise, attention to detail, and pride in your craft. You set the standard for exceptional food quality and execution while contributing to a kitchen culture built on teamwork, professionalism, and Genuine Warmth & Care. This is an opportunity to elevate your culinary skills, develop others, and grow your leadership potential. Wage Range $21 - $28 / hour This compensation is inclusive o",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-yorkdale-toronto"
@@ -8024,7 +8272,7 @@
    "workHours": null,
    "postedDate": "2026-06-22",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Server Liaison, you support the success of your team. Your continued awareness and eye for detail allows you to anticipate the needs of your team so that they can keep the seamless performance in motion. Always on the move, you are efficient and proactive; you are driven by continuously elevating and",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. As a Server Liaison at JOEY, you play a key role in how the guest experience comes to life. You keep service flowing, support your team in real time, and ensure every table feels cared for and attended to. With Genuine Warmth & Care, you help create seamless dining moments and contribute to an experience guests want to return to. Wage Range $18 - $25 / hour This compensation is inclusive of the anticipated restaurant tip portion. This Role at JOEY Deliver dishes and beverages with care and accuracy, cr",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-yorkdale-toronto"
@@ -9600,7 +9848,7 @@
    "workHours": null,
    "postedDate": "2026-06-22",
    "validThrough": null,
-   "summary": "This is about you. Your passion, purpose and potential. In you we see care, drive, confidence and curiosity. When you join our team, you can expect intensity, excitement and energy. Through our culture of people development, we are committed to the continuous learning and growth of our teams. As a Line Cook, you are responsible for preparing and delivering world-class culinary experiences to our guests with genuine warmth and care. You operate with consistency and precision while utilizing prep and cooking methods for a quick and distinct execution of our menu items. In this role, you will fol",
+   "summary": "This is JOEY - built on great people, the moments they create, and the potential we unleash. A Line Cook or Prep Cook at JOEY plays a key role in bringing our culinary standards to life. You prepare ingredients, execute dishes, and support kitchen operations with precision, efficiency, and Genuine Warmth & Care. Whether you are working on the line during service or preparing recipes and ingredients behind the scenes, you help create the quality, consistency, and guest experience JOEY is known for. Wage Range $18 - $23 / hour This compensation is inclusive of the anticipated restaurant tip port",
    "vacancies": null,
    "employerSite": "https://joeyrestaurants.com/",
    "venueId": "joey-yorkdale-toronto"
