@@ -10,6 +10,36 @@
   "a": 1,
   "i": [
    {
+    "d": "2026-12-23",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to process food in manner safe to eat (Sec. 26(2))",
+      "C"
+     ],
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Fail to protect against harbouring of pests (Sec. 13(1))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean walls in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
     "d": "2026-08-11",
     "s": "Pass",
     "i": [

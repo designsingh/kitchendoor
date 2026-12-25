@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-24T06:01:25-05:00",
+ "updatedAt": "2026-12-25T06:07:45-05:00",
  "venues": {
   "3-mariachis-inc-l4h-2p8": {
    "id": "3-mariachis-inc-l4h-2p8",
@@ -553,22 +553,6 @@
     "neighbourhood": null,
     "street": "80 RIVERMONT ROAD",
     "postalCode": "L6Y 0E3"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 0,
-   "archived": true
-  },
-  "sala-modern-thai-kitchen-bar-m4j-1m6": {
-   "id": "sala-modern-thai-kitchen-bar-m4j-1m6",
-   "name": "Sala Modern Thai Kitchen & Bar",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M4J 1M6"
    },
    "officialSite": null,
    "sources": [
