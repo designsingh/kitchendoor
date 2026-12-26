@@ -10,6 +10,10 @@
   "a": 1,
   "i": [
    {
+    "d": "2026-12-24",
+    "s": "Pass"
+   },
+   {
     "d": "2026-12-23",
     "s": "Conditional Pass",
     "i": [
@@ -993,153 +997,6 @@
    }
   ]
  },
- "l-eat-catering-m3h-3n1": {
-  "id": "l-eat-catering-m3h-3n1",
-  "n": "L-Eat Catering",
-  "st": "3829 Bathurst St",
-  "p": "M3H 3N1",
-  "k": "restaurant",
-  "t": "Restaurant",
-  "ts": "dinesafe",
-  "a": 1,
-  "i": [
-   {
-    "d": "2026-11-30",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2026-08-12",
-    "s": "Pass",
-    "i": [
-     [
-      "Operate food premise - mechanical equipment not maintained to provide sufficient chemical solution rinse (Sec. 20(1)(A)(II)(B))",
-      "S"
-     ],
-     [
-      "Use food equipment not of sound and tight construction (Sec. 8(1)(A))",
-      "S"
-     ],
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2026-03-19",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2025-08-05",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to maintain ventilation system to ensure elimination of fumes (Sec. 11)",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2025-04-14",
-    "s": "Pass",
-    "i": [
-     [
-      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2024-12-05",
-    "s": "Pass",
-    "i": [
-     [
-      "Use food equipment not of sound and tight construction (Sec. 8(1)(A))",
-      "S"
-     ],
-     [
-      "Use utensils not of readily cleanable form (Sec. 8(1)(C))",
-      "S"
-     ],
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2024-07-18",
-    "s": "Pass",
-    "i": [
-     [
-      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
-      "S"
-     ],
-     [
-      "Operate food premise - mechanical equipment not maintained to maintain wash water between 60 c and 71 c (Sec. 20(1)(A)(I))",
-      "S"
-     ],
-     [
-      "Use utensils not of readily cleanable form (Sec. 8(1)(C))",
-      "S"
-     ],
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ]
-    ]
-   },
-   {
-    "d": "2023-11-24",
-    "s": "Pass",
-    "i": [
-     [
-      "Sanitize utensils in chlorine solution of less than 100 p.p.m. of available chlorine (Sec. 19(B))",
-      "S"
-     ],
-     [
-      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
-      "M"
-     ],
-     [
-      "Fail to protect against entry of pests (Sec. 13(1))",
-      "M"
-     ],
-     [
-      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
-      "M"
-     ],
-     [
-      "Food premise not maintained with floors in good repair in food-handling room (Sec. 7(1)(g))",
-      "M"
-     ],
-     [
-      "Fail to ensure completion of food handling training by food handler or supervisor (Sec. 32)"
-     ]
-    ]
-   }
-  ]
- },
  "la-nayarita-mexican-food-m6j-1g6": {
   "id": "la-nayarita-mexican-food-m6j-1g6",
   "n": "La Nayarita",
@@ -1611,6 +1468,62 @@
    }
   ]
  },
+ "sala-modern-thai-kitchen-bar-m4j-1m6": {
+  "id": "sala-modern-thai-kitchen-bar-m4j-1m6",
+  "n": "Sala Modern Thai Kitchen Bar",
+  "st": "1262 Danforth Ave",
+  "p": "M4J 1M6",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-04-15",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-12-17",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-07-30",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain ventilation system to ensure elimination of odours (Sec. 11)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with smooth floor surface where utensils cleaned (Sec. 7(1)(c)(ii))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-01-05",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   }
+  ]
+ },
  "salu-salo-m3h-1s8": {
   "id": "salu-salo-m3h-1s8",
   "n": "Salu Salo",
@@ -1905,6 +1818,188 @@
    {
     "d": "2024-06-04",
     "s": "Pass"
+   }
+  ]
+ },
+ "taste-of-madurai-m1v-5c7": {
+  "id": "taste-of-madurai-m1v-5c7",
+  "n": "Taste of Madurai",
+  "st": "3500 Mcnicoll Ave",
+  "u": "Unit 7",
+  "p": "M1V 4C7",
+  "k": "takeout",
+  "t": "Take-out",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-11-16",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to provide thermometer in refrigeration equipment (Sec. 30(B))",
+      "S"
+     ],
+     [
+      "Fail to ensure presence of food handler or supervisor during all hours of operation (Sec. 32)"
+     ]
+    ]
+   },
+   {
+    "d": "2026-06-05",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-03-12",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-10-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-08-07",
+    "s": "Pass",
+    "i": [
+     [
+      "Use utensils not suitable for intended purpose (Sec. 8(1)(D))",
+      "S"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Fail to provide required illumination during all hours of operation (Sec. 10)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ],
+     [
+      "Fail to ensure presence of food handler or supervisor during all hours of operation (Sec. 32)"
+     ]
+    ]
+   },
+   {
+    "d": "2025-02-20",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-11-22",
+    "s": "Pass"
+   },
+   {
+    "d": "2024-11-21",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to protect food from contamination or adulteration (Sec. 26(1))",
+      "C"
+     ],
+     [
+      "Handwashing stations not conveniently accessible by food handlers (Sec. 7(3)(c))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean walls in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   }
+  ]
+ },
+ "taste-of-madurai-m1s-3g9": {
+  "id": "taste-of-madurai-m1s-3g9",
+  "n": "Taste of Madurai",
+  "st": "4445 Sheppard Ave E",
+  "p": "M1S 1V3",
+  "k": "other",
+  "t": "Food business",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-09-24",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-06-04",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-03-03",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-12-17",
+    "s": "Pass"
+   },
+   {
+    "d": "2025-12-12",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface cleaned as necessary (Sec. 22)",
+      "S"
+     ],
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Fail to protect against harbouring of pests (Sec. 13(1))",
+      "S"
+     ],
+     [
+      "Handwashing stations not conveniently accessible by food handlers (Sec. 7(3)(c))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
    }
   ]
  },

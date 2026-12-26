@@ -77,13 +77,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "L-Eat Catering",
-  "ds": "L-Eat Catering",
-  "dsAddress": "3829 Bathurst St, M3H 3N1",
-  "how": "postal+name",
-  "sim": 1
- },
- {
   "jobVenue": "La Nayarita Mexican food",
   "ds": "La Nayarita",
   "dsAddress": "930 Queen St W, M6J 1G6",
@@ -126,6 +119,13 @@
   "sim": 1
  },
  {
+  "jobVenue": "Sala Modern Thai Kitchen & Bar",
+  "ds": "Sala Modern Thai Kitchen Bar",
+  "dsAddress": "1262 Danforth Ave, M4J 1M6",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
   "jobVenue": "Salu Salo",
   "ds": "Salu Salo",
   "dsAddress": "280 Wilson Ave, M3H 1S8",
@@ -138,6 +138,20 @@
   "dsAddress": "85 Queens Wharf Rd, M5V 0J9",
   "how": "postal+name",
   "sim": 0.5
+ },
+ {
+  "jobVenue": "TASTE OF MADURAI",
+  "ds": "Taste of Madurai",
+  "dsAddress": "4445 Sheppard Ave E, M1S 1V3",
+  "how": "street-no+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "TASTE OF MADURAI",
+  "ds": "Taste of Madurai",
+  "dsAddress": "3500 Mcnicoll Ave, M1V 4C7",
+  "how": "street-no+name",
+  "sim": 1
  },
  {
   "jobVenue": "The Cottage Cheese",
