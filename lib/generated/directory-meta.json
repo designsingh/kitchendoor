@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-25T06:08:20-05:00",
+ "generatedAt": "2026-12-26T05:52:04-05:00",
  "latestInspection": "2026-12-24",
  "source": {
   "name": "City of Toronto DineSafe (Toronto Public Health)",
@@ -12,7 +12,7 @@
  },
  "total": 14579,
  "withStaticPage": 27,
- "indexableVenues": 136,
+ "indexableVenues": 131,
  "indexableFsas": [
   "M1E",
   "M1H",
