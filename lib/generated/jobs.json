@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T05:55:19-05:00",
+ "generatedAt": "2026-12-28T05:57:34-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 70
+   "count": 69
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -1917,37 +1917,6 @@
    "vacancies": 2,
    "employerSite": null,
    "venueId": "1001-western-restaurant-canada-inc-m1v-5m3"
-  },
-  {
-   "id": "jb-50918718",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50918718",
-   "title": "grill cook",
-   "role": "line-cook",
-   "employer": "PRA FOODS INC.",
-   "location": {
-    "city": "Oakville",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6H 6Z3",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 17.95,
-    "max": 18.5,
-    "unit": "hour",
-    "text": "$17.95 to $18.50 hourly (To be negotiated)"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-12-13",
-   "validThrough": "2026-12-27",
-   "summary": "Education: No degree, certificate or diploma. Work setting: Restaurant. Fast food outlet or concession. Tasks: Determine the size of food portions and costs. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Order supplies and equipment. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Food Safety Certificate. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Handling heavy loads. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Employment terms options: Shift. Experience: Experience an asset.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "pra-foods-inc-l6h-6z3"
   },
   {
    "id": "jb-50915281",
@@ -8514,21 +8483,6 @@
     "neighbourhood": "North York",
     "street": "2901 Bayview Avenue",
     "postalCode": "M2K 1E6"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "pra-foods-inc-l6h-6z3",
-   "name": "PRA FOODS INC.",
-   "location": {
-    "city": "Oakville",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6H 6Z3"
    },
    "officialSite": null,
    "sources": [
