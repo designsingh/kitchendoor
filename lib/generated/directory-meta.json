@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-28T05:57:47-05:00",
+ "generatedAt": "2026-12-29T06:02:03-05:00",
  "latestInspection": "2026-12-24",
  "source": {
   "name": "City of Toronto DineSafe (Toronto Public Health)",
@@ -11,17 +11,15 @@
   "licenceId": "open-government-licence-toronto"
  },
  "total": 14579,
- "withStaticPage": 27,
- "indexableVenues": 130,
+ "withStaticPage": 25,
+ "indexableVenues": 122,
  "indexableFsas": [
   "M1E",
   "M1H",
   "M1R",
   "M1S",
-  "M1T",
   "M1V",
   "M2K",
-  "M3H",
   "M4J",
   "M4P",
   "M4S",

@@ -126,13 +126,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "Salu Salo",
-  "ds": "Salu Salo",
-  "dsAddress": "280 Wilson Ave, M3H 1S8",
-  "how": "postal+name",
-  "sim": 1
- },
- {
   "jobVenue": "Scooped by Demetres CityPlace",
   "ds": "Scooped Cityplace",
   "dsAddress": "85 Queens Wharf Rd, M5V 0J9",
@@ -173,13 +166,6 @@
   "dsAddress": "21 Davisville Ave, M4S 1G3",
   "how": "postal+name",
   "sim": 0.8
- },
- {
-  "jobVenue": "THE OVEN FRESH",
-  "ds": "The Oven Fresh",
-  "dsAddress": "3430 Sheppard Ave E, M1T 3K4",
-  "how": "postal+name",
-  "sim": 1
  },
  {
   "jobVenue": "Tinuno Foods",
