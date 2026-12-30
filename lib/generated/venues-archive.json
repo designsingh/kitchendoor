@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-29T06:01:54-05:00",
+ "updatedAt": "2026-12-30T06:00:47-05:00",
  "venues": {
   "3-mariachis-inc-l4h-2p8": {
    "id": "3-mariachis-inc-l4h-2p8",
@@ -681,22 +681,6 @@
     "neighbourhood": null,
     "street": "7540 Weston Rd.",
     "postalCode": "L4L 9L9"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 0,
-   "archived": true
-  },
-  "wanas-shawarma-inc-m4k-1p1": {
-   "id": "wanas-shawarma-inc-m4k-1p1",
-   "name": "WANAS SHAWARMA INC.",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "449 Danforth Ave",
-    "postalCode": "M4K 1P1"
    },
    "officialSite": null,
    "sources": [
