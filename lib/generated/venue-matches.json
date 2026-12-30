@@ -91,13 +91,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "Piano Piano Colborne Inc.",
-  "ds": "Piano Piano",
-  "dsAddress": "55 Colborne St, M5E 1E3",
-  "how": "postal+name",
-  "sim": 0.5
- },
- {
   "jobVenue": "Popa",
   "ds": "Popa",
   "dsAddress": "2901 Bayview Ave, M2K 1E6",
@@ -173,5 +166,12 @@
   "dsAddress": "31 Howard St, M4X 1J6",
   "how": "postal+name",
   "sim": 0.5
+ },
+ {
+  "jobVenue": "WANAS SHAWARMA INC.",
+  "ds": "Wanas Shawarma",
+  "dsAddress": "449 Danforth Ave, M4K 1P1",
+  "how": "postal+name",
+  "sim": 1
  }
 ]
