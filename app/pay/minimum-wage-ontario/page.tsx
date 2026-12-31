@@ -258,6 +258,8 @@ export default function MinimumWagePage() {
           </li>
           <li>
             <strong>Tips are on top.</strong> They aren&apos;t counted toward minimum wage.
+            Questions servers, waitresses and bartenders ask about this:{' '}
+            <Link href="/guides/server-bartender-minimum-wage-ontario/">do servers and bartenders get minimum wage in Ontario?</Link>
           </li>
           <li>
             <strong>Tip-out comes from tips only.</strong> See{' '}

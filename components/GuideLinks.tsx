@@ -11,6 +11,7 @@ export function GuideLinks({ heading = 'Know your rights at work', className = '
     { href: '/guides/restaurant-jobs-toronto/', label: 'How to get a restaurant job in Toronto' },
     { href: '/pay/', label: 'Restaurant pay by role in the GTA' },
     { href: '/pay/minimum-wage-ontario/', label: 'Ontario minimum wage explained' },
+    { href: '/guides/server-bartender-minimum-wage-ontario/', label: 'Do servers and bartenders get minimum wage in Ontario?' },
   ];
   return (
     <nav aria-label={heading} className={`${className} rounded-lg border border-line bg-surface p-4 text-sm`}>

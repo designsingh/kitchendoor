@@ -34,6 +34,12 @@ const GUIDES = [
     modified: PAGE_DATES.breaksOvertime.modified,
   },
   {
+    href: '/guides/server-bartender-minimum-wage-ontario/',
+    title: 'Do servers, waitresses and bartenders get minimum wage in Ontario?',
+    blurb: 'Yes: the general minimum wage, $17.95 an hour from October 1, 2026. Why tips do not count toward it, the student rate, and how to check your own pay.',
+    modified: PAGE_DATES.serverMinWage.modified,
+  },
+  {
     href: '/guides/restaurant-jobs-toronto/',
     title: 'How to get a restaurant job in Toronto',
     blurb: 'Where openings are posted, Smart Serve and Food Handler certificates, trial shifts, and what to ask before you accept.',

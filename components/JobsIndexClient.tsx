@@ -9,7 +9,7 @@ import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { LastUpdated } from '@/components/AnswerBlocks';
 import { rememberFrom } from '@/lib/reviews-api';
 
-export function JobsIndexClient({ browse, intro = [], updated }: { browse: { role: { href: string; label: string }[]; city: { href: string; label: string }[] }; intro?: string[]; updated?: string }) {
+export function JobsIndexClient({ browse, intro = [], facts = [], updated }: { browse: { role: { href: string; label: string }[]; city: { href: string; label: string }[] }; intro?: string[]; facts?: string[]; updated?: string }) {
   return (
     <SiteShell>
       <div className="border-b border-line">
@@ -66,6 +66,27 @@ export function JobsIndexClient({ browse, intro = [], updated }: { browse: { rol
         <Suspense fallback={<p className="rounded-lg border border-line p-6">Plating the openings…</p>}>
           <JobsBoard basePath="/jobs/" heading={null} syncUrl />
         </Suspense>
+        {facts.length > 0 && (
+          <section aria-labelledby="jobs-facts" className="mt-10 rounded-lg border border-line bg-surface p-5">
+            <h2 id="jobs-facts" className="font-display text-2xl">What the current postings show</h2>
+            {facts.map((f) => (
+              <p key={f} className="mt-2 max-w-3xl text-sm leading-relaxed">{f}</p>
+            ))}
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed">
+              Posted pay is what the employer wrote, not what people take home, and tips are usually extra for front-of-house
+              roles. Compare roles on <Link href="/pay/">pay by role</Link>. Ontario&apos;s minimum wage is $17.95 an hour from
+              October 1, 2026, and it applies to servers and bartenders too:{' '}
+              <Link href="/guides/server-bartender-minimum-wage-ontario/">do servers and bartenders get minimum wage in Ontario?</Link>
+            </p>
+            <p className="mt-2 max-w-3xl text-sm leading-relaxed">
+              Before you accept an offer, check whether a trial shift is paid (
+              <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">unpaid trial shifts and late pay in Ontario</Link>), how
+              tip-out works where you&apos;re applying (<Link href="/guides/tip-out-ontario/">tip-out in Ontario</Link>), and your
+              rights on breaks and overtime (<Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/">breaks, cut shifts
+              and overtime</Link>). Every listing links to the original posting; apply there, and never pay a fee to get a job.
+            </p>
+          </section>
+        )}
         <GuideLinks heading="Before you apply: know your rights" />
       </div>
     </SiteShell>

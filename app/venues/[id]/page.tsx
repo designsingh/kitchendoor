@@ -4,7 +4,7 @@ import { venues } from '@/lib/data';
 import { VenueDetailClient } from '@/components/VenueDetailClient';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd, venueLd } from '@/lib/jsonld';
-import { dataDate, reviewStatFor, venueDescription, venueIndexable, venueIntro, venueJobs, venueTitle } from '@/lib/seo';
+import { dataDate, reviewStatFor, uniqueVenueDescription, uniqueVenueTitle, venueIndexable, venueIntro, venueJobs } from '@/lib/seo';
 import { fmtDate, inspectionsFor } from '@/lib/directory';
 import { formatPay } from '@/lib/filters';
 import { pageMeta } from '@/lib/site';
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const v = venues.find((x) => x.id === id);
   if (!v) return {};
   return pageMeta({
-    title: venueTitle(v),
-    description: venueDescription(v),
+    title: uniqueVenueTitle(v),
+    description: uniqueVenueDescription(v),
     path: `/venues/${v.id}/`,
     indexable: venueIndexable(v),
   });

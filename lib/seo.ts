@@ -1,4 +1,4 @@
-import { generatedAt, jobs } from './data';
+import { currentJobs, generatedAt, jobs, venues } from './data';
 import { roleLabels, formatPay, formatPlace } from './filters';
 import { fitTitle, MIN_ITEMS_TO_INDEX, pickTitle } from './site';
 import { indexableVenueIds } from './indexable.mjs';
@@ -21,7 +21,9 @@ export { fitTitle, pickTitle, TITLE_BODY_MAX, TITLE_MAX, TITLE_SUFFIX } from './
 export const todayISO = (): string => process.env.SEO_TODAY || new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
 
 export const isExpired = (j: Pick<Job, 'validThrough'>): boolean => !!j.validThrough && j.validThrough < todayISO();
-export const liveJobs: Job[] = jobs.filter((j) => !isExpired(j));
+/** Currently open postings: in the latest refresh and not past validThrough. Retired archived postings (kept only so
+ *  their old URLs resolve) are excluded, so every "open jobs" / "current postings" count reflects current data. */
+export const liveJobs: Job[] = currentJobs.filter((j) => !isExpired(j));
 
 /** Date of the last data refresh (YYYY-MM-DD, Toronto), used as sitemap lastmod for list pages. */
 export const dataDate = new Date(generatedAt).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
@@ -331,7 +333,64 @@ export function jobPageTitle(job: Job): string {
   ]);
 }
 
+/** Some employers post the same job twice (a repost, or the same role at two locations that share a neighbourhood label), which
+ *  gave two pages the same <title> and description. For those, add the street, else the posted date, else the posting id. */
+const jobTitleCounts = new Map<string, number>();
+for (const j of jobs) jobTitleCounts.set(jobPageTitle(j), (jobTitleCounts.get(jobPageTitle(j)) ?? 0) + 1);
+const shortDate = (iso: string) => new Date(`${iso}T12:00:00`).toLocaleDateString('en-CA', { month: 'short', day: 'numeric' });
+const jobSiblings = (job: Job) => jobs.filter((j) => jobPageTitle(j) === jobPageTitle(job));
+
+/** Short marker for duplicate titles: street number + street name when the locations differ, else the posted date, else the id. */
+function jobPageTag(job: Job, siblings: Job[]): string {
+  const streets = new Set(siblings.map((s) => (s.location.street ?? '').toLowerCase()));
+  if (job.location.street && streets.size > 1) return job.location.street.replace(/\s+suite.*$/i, '').split(' ').slice(0, 2).join(' ');
+  const dates = new Set(siblings.map((s) => s.postedDate));
+  if (dates.size > 1) return shortDate(job.postedDate);
+  return job.id;
+}
+
+/** Compact base title used only when the normal title is shared and a marker has to fit in the 56-character title body. */
+function jobPageTitleShort(job: Job): string {
+  return `${niceJobTitle(job.title)} at ${job.employer}, ${job.location.city}`;
+}
+
+export function uniqueJobPageTitle(job: Job): string {
+  const base = jobPageTitle(job);
+  if ((jobTitleCounts.get(base) ?? 0) < 2) return base;
+  const tag = jobPageTag(job, jobSiblings(job));
+  const short = jobPageTitleShort(job);
+  return fitTitle(`${short} (${tag})`);
+}
+
+export function jobPageDescription(job: Job, pay: string): string {
+  const base = `${niceJobTitle(job.title)} job at ${job.employer} in ${formatPlace(job.location)}${pay}. Posted ${job.postedDate}.`;
+  const tail = ' See pay, apply at the source, and read what workers say about the place.';
+  if ((jobTitleCounts.get(jobPageTitle(job)) ?? 0) < 2) return (base + tail).slice(0, 300);
+  const sib = jobSiblings(job);
+  const streets = new Set(sib.map((s) => (s.location.street ?? '').toLowerCase()));
+  const where = job.location.street && streets.size > 1 ? ` Location: ${job.location.street}.` : ` Posting ref ${job.id}.`;
+  return (base + where + tail).slice(0, 300);
+}
+
 const clip = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
+
+/** Two locations of the same chain can share a name and neighbourhood (e.g. two Scarborough branches), which gave both venue
+ *  pages the same title and description. For those, add the street so each page is distinct. */
+const venueTitleCounts = new Map<string, number>();
+for (const v of venues) venueTitleCounts.set(venueTitle(v), (venueTitleCounts.get(venueTitle(v)) ?? 0) + 1);
+const venueStreet = (v: Venue) => ((v.location as Job['location']).street ?? '').trim();
+
+export function uniqueVenueTitle(v: Venue): string {
+  const base = venueTitle(v);
+  if ((venueTitleCounts.get(base) ?? 0) < 2 || !venueStreet(v)) return base;
+  return fitTitle(`${v.name} staff reviews (${venueStreet(v).replace(/\s+suite.*$/i, '')})`);
+}
+
+export function uniqueVenueDescription(v: Venue): string {
+  const base = venueDescription(v);
+  if ((venueTitleCounts.get(venueTitle(v)) ?? 0) < 2 || !venueStreet(v)) return base;
+  return `${venueStreet(v)}. ${base}`.slice(0, 300);
+}
 
 /** Meta description: says plainly whether there are reviews, and invites the first one when there are none. */
 export function venueDescription(v: Venue): string {
