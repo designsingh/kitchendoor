@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { jobs as allJobs, venues, formatUpdated, maxAgeDays } from '@/lib/data';
+import { jobs as allJobs, currentJobs, venues, formatUpdated, maxAgeDays } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
 import { GuideLinks } from '@/components/GuideLinks';
 import { JobsBoard } from '@/components/JobsBoard';
@@ -42,7 +42,7 @@ export function HomeClient() {
   const areas = useMemo(() => [...cities, ...neighbourhoods].sort(), [cities, neighbourhoods]);
 
   const median = useMemo(() => {
-    const hourly = allJobs
+    const hourly = currentJobs
       .filter((j) => j.pay && j.pay.unit === 'hour')
       .map((j) => (j.pay!.min + j.pay!.max) / 2)
       .sort((a, b) => a - b);
@@ -51,7 +51,7 @@ export function HomeClient() {
     const v = hourly.length % 2 ? hourly[(hourly.length - 1) / 2] : (hourly[m - 1] + hourly[m]) / 2;
     return { v, n: hourly.length };
   }, []);
-  const statedCount = useMemo(() => allJobs.filter((j) => j.pay).length, []);
+  const statedCount = useMemo(() => currentJobs.filter((j) => j.pay).length, []);
 
   function pick(v: TicketVenue) {
     setVenue(v);
@@ -151,7 +151,7 @@ export function HomeClient() {
               <dt className="text-xs sm:text-sm">places in the book</dt>
             </div>
             <div className="rounded-lg border border-line bg-surface p-3">
-              <dd className="font-mono text-2xl font-bold sm:text-3xl">{allJobs.length}</dd>
+              <dd className="font-mono text-2xl font-bold sm:text-3xl">{currentJobs.length}</dd>
               <dt className="text-xs sm:text-sm">real open jobs</dt>
             </div>
           </dl>
@@ -255,7 +255,7 @@ export function HomeClient() {
           {median && (
             <p className="mt-3 inline-block rounded-md border border-line-strong bg-surface px-3 py-2 text-sm">
               <span className="mark-hl font-bold">Pay check:</span> only {statedCount} of{' '}
-              {allJobs.length} postings state their pay. Median of the {median.n} hourly ranges
+              {currentJobs.length} postings state their pay. Median of the {median.n} hourly ranges
               posted: <strong>${median.v.toFixed(2)}/hr</strong> (Ontario minimum is $17.95).
             </p>
           )}

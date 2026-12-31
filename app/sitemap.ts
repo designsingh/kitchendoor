@@ -48,11 +48,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ['/fraud-policy/', g(['app/fraud-policy', 'components/FraudReportForm.tsx'])],
     ['/privacy/', g(['app/privacy'])],
     ['/takedown/', g(['app/takedown'])],
-    ['/guides/', [PAGE_DATES.tipOut.modified, PAGE_DATES.restaurantJobs.modified, PAGE_DATES.trialPay.modified, PAGE_DATES.breaksOvertime.modified].sort().at(-1) as string],
+    ['/guides/', [PAGE_DATES.tipOut.modified, PAGE_DATES.restaurantJobs.modified, PAGE_DATES.trialPay.modified, PAGE_DATES.breaksOvertime.modified, PAGE_DATES.serverMinWage.modified].sort().at(-1) as string],
     ['/guides/tip-out-ontario/', PAGE_DATES.tipOut.modified],
     ['/guides/restaurant-jobs-toronto/', PAGE_DATES.restaurantJobs.modified],
     ['/guides/unpaid-trial-shifts-late-pay-ontario/', PAGE_DATES.trialPay.modified],
     ['/guides/restaurant-breaks-cut-shifts-overtime-ontario/', PAGE_DATES.breaksOvertime.modified],
+    ['/guides/server-bartender-minimum-wage-ontario/', PAGE_DATES.serverMinWage.modified],
     ['/pay/minimum-wage-ontario/', PAGE_DATES.minWage.modified],
   ];
   const venueList = venues.filter(venueIndexable);
