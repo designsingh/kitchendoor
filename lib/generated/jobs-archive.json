@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-30T06:00:47-05:00",
+ "updatedAt": "2026-12-31T05:55:29-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -1208,6 +1208,70 @@
    "vacancies": null,
    "employerSite": "https://www.wingstop.ca/",
    "venueId": "wingstop-l9t-6r1"
+  },
+  "bb-wingcanada-66": {
+   "id": "bb-wingcanada-66",
+   "feed": "bamboohr:wingcanada",
+   "source": "Employer site",
+   "sourceLabel": "Wingstop careers site (BambooHR)",
+   "sourceUrl": "https://wingcanada.bamboohr.com/careers/66",
+   "title": "Crew Member Closer",
+   "role": "line-cook",
+   "employer": "Wingstop",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6M 3R2",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-Time",
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 per hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-30",
+   "validThrough": null,
+   "summary": "Pay: CA$17.95 per hour Location: Oakville Are you ready to turn up the heat in the kitchen? Please Note: This role requires flexible and open availability, including evenings, closing shifts as late as 3am on weekends. Candidates must be comfortable working a variety of shifts based on business needs. At Wingstop Canada, we’re not just serving wings—we’re serving FLAVOUR with a side of good vibes! We’re on the hunt for crew legends who can bring the energy, the passion, and the perfect ingredients to our team. What You’ll Be Doing (AKA Your Superpowers): Wing Wizardry: Cooking up our famous wi",
+   "vacancies": null,
+   "employerSite": "https://www.wingstop.ca/",
+   "venueId": "wingstop-l6m-3r2"
+  },
+  "bb-wingcanada-68": {
+   "id": "bb-wingcanada-68",
+   "feed": "bamboohr:wingcanada",
+   "source": "Employer site",
+   "sourceLabel": "Wingstop careers site (BambooHR)",
+   "sourceUrl": "https://wingcanada.bamboohr.com/careers/68",
+   "title": "Crew Member Closer",
+   "role": "line-cook",
+   "employer": "Wingstop",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5R 4G6",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-Time",
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 per hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "Pay: CA$17.95 per hour Location: Mississauga Are you ready to turn up the heat in the kitchen? Please Note: This role requires flexible and open availability, including evenings, closing shifts as late as 3am on weekends. Candidates must be comfortable working a variety of shifts based on business needs. At Wingstop Canada, we’re not just serving wings—we’re serving FLAVOUR with a side of good vibes! We’re on the hunt for crew legends who can bring the energy, the passion, and the perfect ingredients to our team. What You’ll Be Doing (AKA Your Superpowers): Wing Wizardry: Cooking up our famous",
+   "vacancies": null,
+   "employerSite": "https://www.wingstop.ca/",
+   "venueId": "wingstop-l5r-4g6"
   },
   "bz-129e9b057351": {
    "id": "bz-129e9b057351",
@@ -8025,6 +8089,68 @@
    "vacancies": 2,
    "employerSite": null,
    "venueId": "rk-sweets-restaurant-l5c-3b6"
+  },
+  "jb-51015330": {
+   "id": "jb-51015330",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51015330",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "Mother's Dumplings Ltd.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "421 Spadina Avenue",
+    "postalCode": "M5T 2G6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-30",
+   "validThrough": "2027-01-20",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Create new recipes. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Train staff in preparation, cooking and handling of food. Supervision: 3-4 people. Cuisine specialties: Cantonese cuisine . Dim Sum. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Attention to detail. Standing for extended periods. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Flexibility. Initiative. Organized. Reliability. Team player. Experience: 3 years to less than 5 years.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "mothers-dumplings-ltd-m5t-2g6"
+  },
+  "jb-51015470": {
+   "id": "jb-51015470",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51015470",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Konak Turkish Cuisine Ltd.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1T 1A1",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 28.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$28.00 to $37.00 hourly (To be negotiated)"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-30",
+   "validThrough": "2027-01-20",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Cuisine specialties: Turkish. Halal. Work conditions and physical capabilities: Attention to detail. Repetitive tasks. Work under pressure. Screening questions: Do you have experience working in this field?. Employment terms options: Early morning. Evening. Experience: 2 years to less than 3 years. Employment terms options: Morning. Day.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "konak-turkish-cuisine-ltd-m1t-1a1"
   },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",

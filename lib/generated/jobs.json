@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-30T06:00:47-05:00",
+ "generatedAt": "2026-12-31T05:55:29-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -111,7 +111,7 @@
    "ok": true,
    "error": "",
    "feed": "bamboohr:wingcanada",
-   "count": 2
+   "count": 4
   },
   {
    "name": "Big League Food Company (Humi)",
@@ -147,6 +147,132 @@
   }
  ],
  "jobs": [
+  {
+   "id": "bb-wingcanada-68",
+   "feed": "bamboohr:wingcanada",
+   "source": "Employer site",
+   "sourceLabel": "Wingstop careers site (BambooHR)",
+   "sourceUrl": "https://wingcanada.bamboohr.com/careers/68",
+   "title": "Crew Member Closer",
+   "role": "line-cook",
+   "employer": "Wingstop",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5R 4G6",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-Time",
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 per hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "Pay: CA$17.95 per hour Location: Mississauga Are you ready to turn up the heat in the kitchen? Please Note: This role requires flexible and open availability, including evenings, closing shifts as late as 3am on weekends. Candidates must be comfortable working a variety of shifts based on business needs. At Wingstop Canada, we’re not just serving wings—we’re serving FLAVOUR with a side of good vibes! We’re on the hunt for crew legends who can bring the energy, the passion, and the perfect ingredients to our team. What You’ll Be Doing (AKA Your Superpowers): Wing Wizardry: Cooking up our famous",
+   "vacancies": null,
+   "employerSite": "https://www.wingstop.ca/",
+   "venueId": "wingstop-l5r-4g6"
+  },
+  {
+   "id": "jb-51015470",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51015470",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Konak Turkish Cuisine Ltd.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1T 1A1",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 28.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$28.00 to $37.00 hourly (To be negotiated)"
+   },
+   "workHours": "40 hours per week",
+   "postedDate": "2026-12-30",
+   "validThrough": "2027-01-20",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Cuisine specialties: Turkish. Halal. Work conditions and physical capabilities: Attention to detail. Repetitive tasks. Work under pressure. Screening questions: Do you have experience working in this field?. Employment terms options: Early morning. Evening. Experience: 2 years to less than 3 years. Employment terms options: Morning. Day.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "konak-turkish-cuisine-ltd-m1t-1a1"
+  },
+  {
+   "id": "jb-51015330",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51015330",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "Mother's Dumplings Ltd.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "421 Spadina Avenue",
+    "postalCode": "M5T 2G6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-30",
+   "validThrough": "2027-01-20",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Create new recipes. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Train staff in preparation, cooking and handling of food. Supervision: 3-4 people. Cuisine specialties: Cantonese cuisine . Dim Sum. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Attention to detail. Standing for extended periods. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Flexibility. Initiative. Organized. Reliability. Team player. Experience: 3 years to less than 5 years.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "mothers-dumplings-ltd-m5t-2g6"
+  },
+  {
+   "id": "bb-wingcanada-66",
+   "feed": "bamboohr:wingcanada",
+   "source": "Employer site",
+   "sourceLabel": "Wingstop careers site (BambooHR)",
+   "sourceUrl": "https://wingcanada.bamboohr.com/careers/66",
+   "title": "Crew Member Closer",
+   "role": "line-cook",
+   "employer": "Wingstop",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6M 3R2",
+    "region": "ON"
+   },
+   "employmentType": "part-time",
+   "employmentTypeText": "Part-Time",
+   "pay": {
+    "min": 17.95,
+    "max": 17.95,
+    "unit": "hour",
+    "text": "$17.95 per hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-30",
+   "validThrough": null,
+   "summary": "Pay: CA$17.95 per hour Location: Oakville Are you ready to turn up the heat in the kitchen? Please Note: This role requires flexible and open availability, including evenings, closing shifts as late as 3am on weekends. Candidates must be comfortable working a variety of shifts based on business needs. At Wingstop Canada, we’re not just serving wings—we’re serving FLAVOUR with a side of good vibes! We’re on the hunt for crew legends who can bring the energy, the passion, and the perfect ingredients to our team. What You’ll Be Doing (AKA Your Superpowers): Wing Wizardry: Cooking up our famous wi",
+   "vacancies": null,
+   "employerSite": "https://www.wingstop.ca/",
+   "venueId": "wingstop-l6m-3r2"
+  },
   {
    "id": "jb-51014054",
    "source": "Job Bank",
@@ -2422,68 +2548,6 @@
    "vacancies": null,
    "employerSite": "https://www.impactkitchen.com/",
    "venueId": "impact-kitchen-toronto"
-  },
-  {
-   "id": "jb-50892613",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50892613",
-   "title": "pastry chef",
-   "role": "chef",
-   "employer": "ISTANBUL DONER HOUSE",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "1201 BRITANNIA RD W. suite #6",
-    "postalCode": "L5V 1N2",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "30 hours per week",
-   "postedDate": "2026-12-09",
-   "validThrough": "2026-12-30",
-   "summary": "Education: Other trades certificate or diploma. or equivalent experience. Work site environment: Odours. Hot. Non-smoking. Work setting: Restaurant. Ranks of chefs: Pastry chef. Tasks: Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Supervision: 1 to 2 people. Certificates, licences, memberships, and courses : Safe Food Handling certificate. Cuisine specialties: Turkish. Halal. Food specialties: Bakery goods and desserts. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Physically demanding. Attention to detail. Combination of sitting, standing, walking. Bending, crouching, kneeling. Own tools/equipment: Internet access. Cellular phone. Personal suitability: Organized. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Flexible hours. Experience: 3 years to less than 5 years. Employment terms options: On call. Day. Weekend. Financial benefits: Gratuities. Other benefits: Free parking available. Other benefits.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "istanbul-doner-house-l5v-1n2"
-  },
-  {
-   "id": "jb-50891649",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50891649",
-   "title": "specialist chef",
-   "role": "chef",
-   "employer": "Amaya Natural Foods",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L5N 6A3",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-12-09",
-   "validThrough": "2026-12-30",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Central food commissary. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 5-10 people. Food specialties: Cereals, grains and pulses. Cold kitchen. Eggs and dairy. Fish and seafood. Meat, poultry and game. Vegetables, fruits, nuts and mushrooms. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Attention to detail. Personal suitability: Dependability. Flexibility. Initiative. Organized. Reliability. Team player. Employment terms options: Evening. Experience: 3 years to less than 5 years. Employment terms options: Morning. Day.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "amaya-natural-foods-l5n-6a3"
   },
   {
    "id": "hm-bigleaguefoodcomany-52921",
@@ -6923,21 +6987,6 @@
    "jobCount": 1
   },
   {
-   "id": "amaya-natural-foods-l5n-6a3",
-   "name": "Amaya Natural Foods",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L5N 6A3"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "angara-indian-hakka-downtown-m5v-2b5",
    "name": "Angara Indian & Hakka Downtown",
    "location": {
@@ -7673,21 +7722,6 @@
    "jobCount": 1
   },
   {
-   "id": "istanbul-doner-house-l5v-1n2",
-   "name": "ISTANBUL DONER HOUSE",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "1201 BRITANNIA RD W. suite #6",
-    "postalCode": "L5V 1N2"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "joey-don-mills-toronto",
    "name": "JOEY Don Mills",
    "location": {
@@ -7868,6 +7902,21 @@
    "jobCount": 1
   },
   {
+   "id": "konak-turkish-cuisine-ltd-m1t-1a1",
+   "name": "Konak Turkish Cuisine Ltd.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": null,
+    "postalCode": "M1T 1A1"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "la-nayarita-mexican-food-m6j-1g6",
    "name": "La Nayarita Mexican food",
    "location": {
@@ -7995,6 +8044,21 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L4B 3B4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "mothers-dumplings-ltd-m5t-2g6",
+   "name": "Mother's Dumplings Ltd.",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "421 Spadina Avenue",
+    "postalCode": "M5T 2G6"
    },
    "officialSite": null,
    "sources": [
@@ -8689,6 +8753,36 @@
    "officialSite": null,
    "sources": [
     "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "wingstop-l5r-4g6",
+   "name": "Wingstop",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5R 4G6"
+   },
+   "officialSite": "https://www.wingstop.ca/",
+   "sources": [
+    "Employer site"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "wingstop-l6m-3r2",
+   "name": "Wingstop",
+   "location": {
+    "city": "Oakville",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L6M 3R2"
+   },
+   "officialSite": "https://www.wingstop.ca/",
+   "sources": [
+    "Employer site"
    ],
    "jobCount": 1
   },
