@@ -160,6 +160,7 @@ export default function RestaurantJobsGuide() {
         data={[
           breadcrumbLd([
             { name: 'Home', path: '/' },
+            { name: 'Guides', path: '/guides/' },
             { name: 'How to get a restaurant job in Toronto', path: PATH },
           ]),
           articleLd,

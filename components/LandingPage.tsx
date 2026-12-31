@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SiteShell } from '@/components/SiteShell';
+import { GuideLinks } from '@/components/GuideLinks';
 import { SeoJobList } from '@/components/SeoJobList';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd } from '@/lib/jsonld';
@@ -67,6 +68,7 @@ export function LandingPage({ page }: { page: Landing }) {
             </ul>
           </nav>
         )}
+        <GuideLinks heading="Before you apply: know your rights" className="mt-10" />
         <p className="mt-8 text-xs text-ink-muted">
           Listings are real public postings from Job Bank (Government of Canada) and employers&apos; own careers pages. Apply links go to the original source.
         </p>

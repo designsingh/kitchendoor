@@ -6,6 +6,7 @@ import { Job, Venue } from '@/lib/types';
 import { formatDate, formatEmployment, formatPay, formatPlace, roleLabels } from '@/lib/filters';
 import { formatUpdated } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
+import { GuideLinks } from '@/components/GuideLinks';
 import { PayBadge } from '@/components/PayBadge';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { rememberFrom } from '@/lib/reviews-api';
@@ -154,6 +155,8 @@ export function JobDetailClient({
           <p className="mt-3 text-xs leading-relaxed text-ink-muted">
             Tips and tip-out policy are not listed in this posting. Ontario minimum wage is $17.95/hr. What
             people really take home is on the <Link href={payRoles.includes(job.role) ? `/pay/${job.role}/` : '/pay/'}>{payRoles.includes(job.role) ? `${roleLabels[job.role].toLowerCase()} pay page` : 'pay by role page'}</Link>.
+            Asked to do a trial shift first? See{' '}
+            <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">whether unpaid trial shifts are legal in Ontario</Link>.
           </p>
         </section>
 
@@ -180,6 +183,8 @@ export function JobDetailClient({
             <Link href="/fraud-policy/" className="font-bold">Read fraud policy</Link>
           </div>
         </section>
+
+        <GuideLinks heading="Know your rights before you take this job" className="mt-8" />
 
         {related.length > 0 && (
           <nav aria-label="More like this" className="mt-8 text-sm">

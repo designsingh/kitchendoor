@@ -19,7 +19,7 @@ export function ExploreLinks() {
     <nav aria-label="Explore 86list" className="border-t border-line bg-surface">
       <div className="mx-auto grid max-w-5xl gap-6 px-4 py-8 text-sm sm:px-6 md:grid-cols-2">
         <div>
-          <h2 className="font-display text-xl">Guides</h2>
+          <h2 className="font-display text-xl"><Link href="/guides/">Guides</Link></h2>
           <ul className="mt-2 space-y-1">
             <li><Link href="/guides/tip-out-ontario/" className="tap inline-flex items-center">Tip-out in Ontario: how it works and what the law says</Link></li>
             <li><Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">How to get a restaurant job in Toronto</Link></li>
