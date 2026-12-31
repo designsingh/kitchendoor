@@ -77,6 +77,13 @@
   "sim": 1
  },
  {
+  "jobVenue": "Konak Turkish Cuisine Ltd.",
+  "ds": "Konak Turkish Cuisine",
+  "dsAddress": "2501 Victoria Park Ave, M1T 1A1",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
   "jobVenue": "La Nayarita Mexican food",
   "ds": "La Nayarita",
   "dsAddress": "930 Queen St W, M6J 1G6",
@@ -87,6 +94,13 @@
   "jobVenue": "MANGAL KEBAB HOUSE",
   "ds": "Mangal Kebab House",
   "dsAddress": "1585 Warden Ave, M1R 2S9",
+  "how": "postal+name",
+  "sim": 1
+ },
+ {
+  "jobVenue": "Mother's Dumplings Ltd.",
+  "ds": "Mother's Dumplings",
+  "dsAddress": "421 Spadina Ave, M5T 2G6",
   "how": "postal+name",
   "sim": 1
  },

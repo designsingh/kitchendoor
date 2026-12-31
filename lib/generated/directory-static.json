@@ -997,6 +997,112 @@
    }
   ]
  },
+ "konak-turkish-cuisine-ltd-m1t-1a1": {
+  "id": "konak-turkish-cuisine-ltd-m1t-1a1",
+  "n": "Konak Turkish Cuisine",
+  "st": "2501 Victoria Park Ave",
+  "u": "Unit 3",
+  "p": "M1T 1A1",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "name",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-10-13",
+    "s": "Pass",
+    "i": [
+     [
+      "Use equipment not suitable for intended purpose (Sec. 8(1)(D))",
+      "S"
+     ],
+     [
+      "Operate food premise - equipment not arranged to permit maintenance in sanitary condition (Sec. 9)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-06-24",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-06-03",
+    "s": "Pass",
+    "i": [
+     [
+      "Operate food premise - equipment not constructed to permit cleaning (Sec. 9)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-01-12",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-10-02",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-07-18",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Operate food premise - fail to equip sanitary facility with toilet paper (Sec. 25(3)(B))",
+      "S"
+     ]
+    ]
+   },
+   {
+    "d": "2025-02-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to protect against entry of pests (Sec. 13(1))",
+      "M"
+     ],
+     [
+      "Operate food premise - equipment not arranged to permit maintenance in sanitary condition (Sec. 9)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-11-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Fail to include location in notice of intention to commence food premise (Sec. 5)"
+     ]
+    ]
+   }
+  ]
+ },
  "la-nayarita-mexican-food-m6j-1g6": {
   "id": "la-nayarita-mexican-food-m6j-1g6",
   "n": "La Nayarita",
@@ -1171,6 +1277,190 @@
      ],
      [
       "Fail to ensure presence of food handler or supervisor during all hours of operation (Sec. 32)"
+     ]
+    ]
+   }
+  ]
+ },
+ "mothers-dumplings-ltd-m5t-2g6": {
+  "id": "mothers-dumplings-ltd-m5t-2g6",
+  "n": "Mother's Dumplings",
+  "st": "421 Spadina Ave",
+  "p": "M5T 2G6",
+  "k": "restaurant",
+  "t": "Restaurant",
+  "ts": "dinesafe",
+  "a": 1,
+  "i": [
+   {
+    "d": "2026-11-27",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-08-18",
+    "s": "Pass",
+    "i": [
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2026-02-17",
+    "s": "Pass"
+   },
+   {
+    "d": "2026-02-13",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to protect against harbouring of pests (Sec. 13(1))",
+      "S"
+     ]
+    ]
+   },
+   {
+    "d": "2025-09-16",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-06-05",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-02-06",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Use shelves not of readily cleanable design (Sec. 31)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2025-02-04",
+    "s": "Conditional Pass",
+    "i": [
+     [
+      "Fail to protect against harbouring of pests (Sec. 13(1))",
+      "S"
+     ],
+     [
+      "Fail to provide handwashing stations with adequate supplies (hot and cold water) (Sec. 7(3)(c))",
+      "S"
+     ],
+     [
+      "Use utensils not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean walls in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Use shelves not of readily cleanable design (Sec. 31)",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-10-15",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Use food equipment not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-05-29",
+    "s": "Pass",
+    "i": [
+     [
+      "Use utensils not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Fail to ensure equipment surface sanitized as necessary (Sec. 22)",
+      "M"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ]
+    ]
+   },
+   {
+    "d": "2024-02-07",
+    "s": "Pass",
+    "i": [
+     [
+      "Fail to maintain handwashing stations (liquid soap and paper towels) (Sec. 7(3)(C))",
+      "S"
+     ],
+     [
+      "Use food equipment not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Use utensils not of readily cleanable form (Sec. 8(1)(C))",
+      "S"
+     ],
+     [
+      "Food premise not maintained with clean floors in food-handling room (Sec. 7(1)(G))",
+      "M"
+     ],
+     [
+      "Food premise not maintained with food handling room in sanitary condition (Sec. 7(1)(E))",
+      "M"
      ]
     ]
    }
