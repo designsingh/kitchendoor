@@ -3,6 +3,7 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { SiteShell } from '@/components/SiteShell';
+import { GuideLinks } from '@/components/GuideLinks';
 import { JobsBoard } from '@/components/JobsBoard';
 import { FeaturedHiringLink } from '@/components/FeaturedHiringLink';
 import { LastUpdated } from '@/components/AnswerBlocks';
@@ -65,6 +66,7 @@ export function JobsIndexClient({ browse, intro = [], updated }: { browse: { rol
         <Suspense fallback={<p className="rounded-lg border border-line p-6">Plating the openings…</p>}>
           <JobsBoard basePath="/jobs/" heading={null} syncUrl />
         </Suspense>
+        <GuideLinks heading="Before you apply: know your rights" />
       </div>
     </SiteShell>
   );

@@ -207,6 +207,7 @@ export default function TipOutGuide() {
         data={[
           breadcrumbLd([
             { name: 'Home', path: '/' },
+            { name: 'Guides', path: '/guides/' },
             { name: 'Tip-out in Ontario', path: PATH },
           ]),
           articleLd,

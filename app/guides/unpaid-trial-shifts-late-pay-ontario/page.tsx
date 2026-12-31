@@ -42,7 +42,7 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
 /** FAQ. The visible Q&A below and the FAQPage structured data are built from this same list, so they always match. */
 const faqs: { q: string; a: string; body: React.ReactNode }[] = [
   {
-    q: 'Are unpaid trial shifts legal in Ontario?',
+    q: 'Are unpaid trial shifts legal in Ontario, and are trial shifts paid?',
     a: 'Generally, no. The Ontario government\'s guide to the Employment Standards Act (ESA) says that, effective March 21, 2024, a person who performs work for an employer during a trial period is an employee under the ESA if the skills being assessed are skills used by the employer\'s employees (or that could be used by employees if the employer has no other employees). Its example is a restaurant asking a job candidate to work a trial shift waiting tables, even where no job offer has been made: that person is an employee. The hours worked during the trial period must be counted as work time. Employees are entitled to rights such as minimum wage.',
     body: (
       <>
@@ -83,6 +83,44 @@ const faqs: { q: string; a: string; body: React.ReactNode }[] = [
     ),
   },
   {
+    q: 'Are trial shifts illegal in Ontario?',
+    a: 'An unpaid trial shift generally is. Since March 21, 2024, the Ontario ESA guide treats a person who performs work during a trial period as an employee if the skills being assessed are skills used by the employer\'s employees, even where no employment offer has been made, and says the hours worked during the trial period must be counted as work time. A paid trial shift is not a problem. What the rule rules out is having someone do the job\'s work for free.',
+    body: (
+      <>
+        <p>
+          <strong>An unpaid one generally is.</strong> Since March 21, 2024, the Ontario ESA guide treats a person who
+          performs work during a trial period as an employee if the skills being assessed are skills used by the
+          employer&apos;s employees, even where no employment offer has been made. It says the hours worked during the
+          trial period must be counted as work time. <Ext href={ESA_HOURS}>Ontario.ca: Hours of work ↗</Ext>
+        </p>
+        <p className="mt-3">
+          A <em>paid</em> trial shift is not a problem. What the rule rules out is having someone do the job&apos;s work
+          for free. The same guide says the ESA does not apply to volunteers, and that someone called an
+          &quot;intern&quot; or a &quot;trainee&quot; will generally be considered an employee if they receive training
+          from an employer in a skill that the employer&apos;s employees use.{' '}
+          <Ext href={ESA_STATUS}>Ontario.ca: Employee status ↗</Ext>
+        </p>
+      </>
+    ),
+  },
+  {
+    q: 'Is training paid in Ontario?',
+    a: 'Often, yes. The Ontario ESA guide says time spent in training that is required by the employer or by law is counted as work time, for example training required because the employee is new, or required as a condition of continued employment. Time spent in training that is not required by the employer or by law is not counted as work time, for example an employee who takes training to qualify for a promotion.',
+    body: (
+      <>
+        <p>
+          <strong>Often, yes.</strong> The Ontario ESA guide says time spent in training that is required by the employer
+          or by law is counted as work time. Its examples are training required because the employee is new, and training
+          required as a condition of continued employment. <Ext href={ESA_HOURS}>Ontario.ca: Hours of work ↗</Ext>
+        </p>
+        <p className="mt-3">
+          Training that is <em>not</em> required by the employer or by law is not counted as work time. The guide&apos;s
+          example is an employee who takes training to qualify for a promotion.
+        </p>
+      </>
+    ),
+  },
+  {
     q: 'How often does my employer have to pay me, and what has to be on my pay stub?',
     a: 'Under the Ontario ESA guide, employers must establish a regular pay period and a regular pay day, and must pay all wages earned in each pay period (other than accruing vacation pay) no later than the regular pay day for that period. On or before pay day the employer must give a wage statement showing the pay period, the wage rate (if there is one), the gross wages and how they were calculated (unless you were told in another way, such as in a contract), the amount and purpose of each deduction, any room or board amounts, and the net wages. It must be in writing, or by email if you can print it.',
     body: (
@@ -106,6 +144,12 @@ const faqs: { q: string; a: string; body: React.ReactNode }[] = [
           separate from your cheque. Tips are not wages under the ESA, so the ESA doesn&apos;t require them to appear on
           the wage statement.{' '}
           <Ext href={ESA_MANUAL_PAY}>Ontario.ca: ESA Policy and Interpretation Manual, Part V ↗</Ext>
+        </p>
+        <p className="mt-3">
+          <strong>How you can be paid:</strong> the Ontario guide says an employer may pay wages by cash, by cheque, or by
+          direct deposit (which includes Interac e-Transfer). The employer picks the method. Since June 21, 2024, if pay
+          goes by direct deposit, the account must be one you select.{' '}
+          <Ext href={ESA_PAY}>Ontario.ca: Payment of wages ↗</Ext>
         </p>
       </>
     ),
@@ -246,6 +290,7 @@ export default function UnpaidTrialShiftsLatePayGuide() {
         data={[
           breadcrumbLd([
             { name: 'Home', path: '/' },
+            { name: 'Guides', path: '/guides/' },
             { name: 'Unpaid trial shifts and late pay in Ontario', path: PATH },
           ]),
           articleLd,
@@ -258,7 +303,8 @@ export default function UnpaidTrialShiftsLatePayGuide() {
         <LastUpdated date={MODIFIED} />
         <QuickAnswer>
           <p>
-            <strong>Since March 21, 2024, a trial shift counts as work.</strong> Ontario&apos;s Employment Standards Act
+            <strong>No. An unpaid trial shift is generally not allowed in Ontario, so yes, trial shifts are paid.</strong>{' '}
+            Since March 21, 2024, a trial shift counts as work. Ontario&apos;s Employment Standards Act
             (ESA) treats a person who works during a trial period as an employee if the skills being assessed are ones the
             employer&apos;s employees use, even if no job offer has been made. The hours must be counted as work time, so
             minimum wage applies. An unpaid trial shift is generally not allowed.
@@ -275,7 +321,7 @@ export default function UnpaidTrialShiftsLatePayGuide() {
         </p>
         <p className="mt-4 rounded-lg border border-line bg-door-soft/50 p-4 text-sm" data-testid="not-legal-advice">
           <strong>General information, not legal advice.</strong> The legal parts below summarize the Government of
-          Ontario&apos;s own guide to the Employment Standards Act, linked inline, and were checked on December 10, 2026.
+          Ontario&apos;s own guide to the Employment Standards Act, linked inline, and were checked on December 30, 2026.
           Rules change, exceptions exist, and your situation may be different (for example if you&apos;re in a union or work
           for a federally regulated employer). For your case, talk to the Employment Standards Information Centre, a legal
           clinic, or a lawyer or paralegal. Links are at the end of this page.
@@ -285,6 +331,7 @@ export default function UnpaidTrialShiftsLatePayGuide() {
           <p className="font-bold">On this ticket</p>
           <ul className="mt-2 grid gap-1 sm:grid-cols-2">
             <li><a href="#trial">Trial shifts and stages</a></li>
+            <li><a href="#names">Stages, trails, training shifts and cash pay</a></li>
             <li><a href="#payday">Pay day and pay stubs</a></li>
             <li><a href="#unpaid">Late or unpaid wages: what to do</a></li>
             <li><a href="#law">The rules, question by question (FAQ)</a></li>
@@ -305,6 +352,28 @@ export default function UnpaidTrialShiftsLatePayGuide() {
           working, and those hours count as work time. <Ext href={ESA_HOURS}>Ontario.ca: Hours of work ↗</Ext> More on
           trial shifts in our guide to{' '}
           <Link href="/guides/restaurant-jobs-toronto/">getting a restaurant job in Toronto</Link>.
+        </p>
+
+        <h2 id="names" className="mt-10 font-display text-2xl">Stages, trails, training shifts and cash pay</h2>
+        <p className="mt-3">
+          Restaurants use different words for the same thing: a <em>stage</em>, a <em>trail</em>, a <em>working
+          interview</em>, a <em>training shift</em>. The Ontario guide doesn&apos;t use those words. It talks about a
+          &quot;trial period&quot;, and it says the label doesn&apos;t decide the question: someone called an
+          &quot;intern&quot; or a &quot;trainee&quot; will generally be considered an employee if they receive training
+          from an employer in a skill that the employer&apos;s employees use.{' '}
+          <Ext href={ESA_STATUS}>Ontario.ca: Employee status ↗</Ext> The same guide says time spent in training that the
+          employer or the law requires, such as training for a new employee, is counted as work time.{' '}
+          <Ext href={ESA_HOURS}>Ontario.ca: Hours of work ↗</Ext>
+        </p>
+        <p className="mt-3">
+          So the useful question isn&apos;t what the shift is called. It&apos;s whether you were doing the work the
+          restaurant&apos;s staff do, or training the restaurant required. If you&apos;re unsure where your situation
+          falls, the Employment Standards Information Centre can help (details below).
+        </p>
+        <p className="mt-3">
+          Being paid in cash doesn&apos;t change any of this. Cash is one of the ways the Ontario guide says wages may be
+          paid, along with cheque and direct deposit, and you are still owed a wage statement on or before pay day.{' '}
+          <Ext href={ESA_PAY}>Ontario.ca: Payment of wages ↗</Ext>
         </p>
 
         <h2 id="payday" className="mt-10 font-display text-2xl">Pay day and pay stubs</h2>
@@ -407,7 +476,7 @@ export default function UnpaidTrialShiftsLatePayGuide() {
           <li><Ext href={LAO_CLINICS}>Legal Aid Ontario: Find a legal clinic ↗</Ext></li>
         </ul>
         <p className="mt-4 text-xs text-ink-muted">
-          Checked December 10, 2026. This page is general information for hospitality workers, not legal advice.
+          Checked December 30, 2026. This page is general information for hospitality workers, not legal advice.
         </p>
       </article>
     </SiteShell>

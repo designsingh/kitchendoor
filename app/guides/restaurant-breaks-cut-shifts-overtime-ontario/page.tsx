@@ -221,6 +221,7 @@ export default function BreaksCutShiftsOvertimeGuide() {
         data={[
           breadcrumbLd([
             { name: 'Home', path: '/' },
+            { name: 'Guides', path: '/guides/' },
             { name: 'Breaks, cut shifts and overtime in Ontario', path: PATH },
           ]),
           articleLd,

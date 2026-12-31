@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { jobs as allJobs, venues, formatUpdated, maxAgeDays } from '@/lib/data';
 import { SiteShell } from '@/components/SiteShell';
+import { GuideLinks } from '@/components/GuideLinks';
 import { JobsBoard } from '@/components/JobsBoard';
 import { getUniqueCities, getUniqueNeighbourhoods } from '@/lib/filters';
 import { ReviewTicket, TicketVenue } from '@/components/ReviewTicket';
@@ -269,6 +270,7 @@ export function HomeClient() {
               Open the full jobs page →
             </Link>
           </p>
+          <GuideLinks />
           <p className="mt-6 text-sm">
             Hiring?{' '}
             <Link href="/employers/" className="font-bold">
