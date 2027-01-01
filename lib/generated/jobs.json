@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-31T05:55:29-05:00",
+ "generatedAt": "2027-01-01T05:58:29-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -147,6 +147,473 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jz-impactkitchen-tqQU0fpmKp",
+   "feed": "jazzhr:impactkitchen",
+   "source": "Employer site",
+   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
+   "sourceUrl": "https://impactkitchen.applytojob.com/apply/tqQU0fpmKp/Culinary-Experience-Team-Lead",
+   "title": "Culinary Experience Team Lead",
+   "role": "line-cook",
+   "employer": "Impact Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "FULL_TIME",
+   "pay": {
+    "min": 20.5,
+    "max": 20.5,
+    "unit": "hour",
+    "text": "$20.5/hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
+   "vacancies": null,
+   "employerSite": "https://www.impactkitchen.com/",
+   "venueId": "impact-kitchen-toronto"
+  },
+  {
+   "id": "jz-impactkitchen-e04nyK8wL1",
+   "feed": "jazzhr:impactkitchen",
+   "source": "Employer site",
+   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
+   "sourceUrl": "https://impactkitchen.applytojob.com/apply/e04nyK8wL1/Commissary-Production-Prep-Cook-And-Driver",
+   "title": "Commissary Production Prep Cook and Driver",
+   "role": "prep-cook",
+   "employer": "Impact Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "FULL_TIME",
+   "pay": {
+    "min": 19.5,
+    "max": 19.5,
+    "unit": "hour",
+    "text": "$19.5/hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
+   "vacancies": null,
+   "employerSite": "https://www.impactkitchen.com/",
+   "venueId": "impact-kitchen-toronto"
+  },
+  {
+   "id": "jz-impactkitchen-T0aeGChkiI",
+   "feed": "jazzhr:impactkitchen",
+   "source": "Employer site",
+   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
+   "sourceUrl": "https://impactkitchen.applytojob.com/apply/T0aeGChkiI/Culinary-Experience-Team-Member",
+   "title": "Culinary Experience Team Member",
+   "role": "line-cook",
+   "employer": "Impact Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "FULL_TIME",
+   "pay": {
+    "min": 19.0,
+    "max": 19.0,
+    "unit": "hour",
+    "text": "$19/hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
+   "vacancies": null,
+   "employerSite": "https://www.impactkitchen.com/",
+   "venueId": "impact-kitchen-toronto"
+  },
+  {
+   "id": "jz-impactkitchen-KwdoGv3Sko",
+   "feed": "jazzhr:impactkitchen",
+   "source": "Employer site",
+   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
+   "sourceUrl": "https://impactkitchen.applytojob.com/apply/KwdoGv3Sko/Guest-Experience-Team-Member",
+   "title": "Guest Experience Team Member",
+   "role": "host",
+   "employer": "Impact Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "FULL_TIME",
+   "pay": {
+    "min": 19.0,
+    "max": 19.0,
+    "unit": "hour",
+    "text": "$19/hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
+   "vacancies": null,
+   "employerSite": "https://www.impactkitchen.com/",
+   "venueId": "impact-kitchen-toronto"
+  },
+  {
+   "id": "jz-impactkitchen-GULRcZTeCk",
+   "feed": "jazzhr:impactkitchen",
+   "source": "Employer site",
+   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
+   "sourceUrl": "https://impactkitchen.applytojob.com/apply/GULRcZTeCk/Commissary-Production-Team-Member",
+   "title": "Commissary Production Team Member",
+   "role": "prep-cook",
+   "employer": "Impact Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "FULL_TIME",
+   "pay": {
+    "min": 19.5,
+    "max": 19.5,
+    "unit": "hour",
+    "text": "$19.5/hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
+   "vacancies": null,
+   "employerSite": "https://www.impactkitchen.com/",
+   "venueId": "impact-kitchen-toronto"
+  },
+  {
+   "id": "jz-impactkitchen-FCOOU00IZ1",
+   "feed": "jazzhr:impactkitchen",
+   "source": "Employer site",
+   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
+   "sourceUrl": "https://impactkitchen.applytojob.com/apply/FCOOU00IZ1/Commissary-Production-Team-Lead",
+   "title": "Commissary Production Team Lead",
+   "role": "prep-cook",
+   "employer": "Impact Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "FULL_TIME",
+   "pay": {
+    "min": 21.5,
+    "max": 21.5,
+    "unit": "hour",
+    "text": "$21.5/hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
+   "vacancies": null,
+   "employerSite": "https://www.impactkitchen.com/",
+   "venueId": "impact-kitchen-toronto"
+  },
+  {
+   "id": "jz-impactkitchen-5og6KUQanm",
+   "feed": "jazzhr:impactkitchen",
+   "source": "Employer site",
+   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
+   "sourceUrl": "https://impactkitchen.applytojob.com/apply/5og6KUQanm/Performance-Bar-Team-Member",
+   "title": "Performance Bar Team Member",
+   "role": "bartender",
+   "employer": "Impact Kitchen",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": null,
+    "region": "ON"
+   },
+   "employmentType": null,
+   "employmentTypeText": "FULL_TIME",
+   "pay": {
+    "min": 20.0,
+    "max": 20.0,
+    "unit": "hour",
+    "text": "$20/hour"
+   },
+   "workHours": null,
+   "postedDate": "2026-12-31",
+   "validThrough": null,
+   "summary": "MAKE YOUR IMPACT At Impact Kitchen, we believe what you eat matters. Since 2015, our mission has been to empower our community to thrive through healthy, nutrient-dense food made with high-quality, ethically-sourced ingredients. From our restaurants in Toronto and New York City to fueling professional athletes, sports teams, and wellness-driven communities, Impact Kitchen is built on passion, purpose, and performance. You’d make a great addition to Team Impact if you: Bring positive energy and genuinely enjoy connecting with people and building community. Thrive in a collaborative environment ",
+   "vacancies": null,
+   "employerSite": "https://www.impactkitchen.com/",
+   "venueId": "impact-kitchen-toronto"
+  },
+  {
+   "id": "jb-51017969",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017969",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "Ocean Palate Brampton",
+   "location": {
+    "city": "Brampton",
+    "neighbourhood": null,
+    "street": "10910 Goreway Drive",
+    "postalCode": "L6P 4N4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-21",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Supervision: 3-4 people. Cuisine specialties: South Indian. Food specialties: Fish and seafood. Vegetables, fruits, nuts and mushrooms. Work conditions and physical capabilities: Attention to detail. Personal suitability: Initiative. Organized. Reliability. Team player. Experience: 1 year to less than 2 years.",
+   "vacancies": 3,
+   "employerSite": null,
+   "venueId": "ocean-palate-brampton-l6p-4n4"
+  },
+  {
+   "id": "jb-51017841",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017841",
+   "title": "specialist chef",
+   "role": "chef",
+   "employer": "Squires Gastro Pub",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": "3537 Fairview St",
+    "postalCode": "L7N 2R4",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-21",
+   "summary": "Education: Secondary (high) school graduation certificate. Work site environment: Noisy. Odours. Hot. Cold/refrigerated. Non-smoking. Work setting: Restaurant. Bar. Relocation costs not covered by employer. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 3-4 people. Cuisine specialties: South Indian. East Indian. Italian cuisine. European. International. Vegan. Food specialties: Eggs and dairy. Fish and seafood. Meat, poultry and game. Stocks, soups and sauces. Vegetables, fruits, nuts and mushrooms. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Attention to detail. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Flexibility. Organized. Reliability. Team player. Screening questions: Are you currently a student?. Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Early morning. Evening. Shift. Flexible hours. Morning. Experience: 5 years or more. Employment terms options: Night. Day. Weekend. Overtime required. Overtime available. Other benefits: Free parking available. Other benefits.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "squires-gastro-pub-l7n-2r4"
+  },
+  {
+   "id": "jb-51017699",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017699",
+   "title": "chef",
+   "role": "chef",
+   "employer": "Gurulukshami Restaurant",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "7070 saint Barbara Blvd.",
+    "postalCode": "L5W 0E6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 38.0,
+    "max": 38.0,
+    "unit": "hour",
+    "text": "$38.00 hourly"
+   },
+   "workHours": "32 to 35 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-14",
+   "summary": "Education: College/CEGEP. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Provide advice in the area of food preparation and storage, and food safety. Cuisine specialties: South Indian. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Personal suitability: Efficient interpersonal skills. Excellent oral communication. Flexibility. Organized. Team player. Employment terms options: Shift. Experience: 2 years to less than 3 years. Employment terms options: Flexible hours. Other benefits: Free parking available. Support for persons with disabilities: Provides awareness training to employees to create a welcoming work environment for persons with disabilities. Support for newcomers and refugees: Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for youths: Provides awareness training to employees to create a welcoming work environment for youth. Support for Veterans: Offers mentorship, coaching and/or networking opportunities for Veterans. Support for Indigenous people: Provides cultural competency training and/or awareness training to all employees to create a welcoming work environment for Indigenous workers . Support for mature workers: Provides workspace accommodations, such as age-appropriate ergonomic considerations, to meet the physical needs of mature workers (for example: adjustable desks and chairs, accessible parking, etc.) . Supports for visible minorities: Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "gurulukshami-restaurant-l5w-0e6"
+  },
+  {
+   "id": "jb-51017642",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017642",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Gurulukshami Restaurant",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5W 0E6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 38.0,
+    "max": 38.0,
+    "unit": "hour",
+    "text": "$38.00 hourly"
+   },
+   "workHours": "34 to 36 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-14",
+   "summary": "Education: College/CEGEP. Work setting: Restaurant. Tasks: Co-ordinate special events. Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Cuisine specialties: South Indian. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Organized. Reliability. Team player. Time management. Employment terms options: Shift. Experience: 5 years or more. Other benefits: Free parking available. On-site amenities. Support for newcomers and refugees: Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for youths: Provides awareness training to employees to create a welcoming work environment for youth. Support for Indigenous people: Offers mentorship, coaching and/or networking opportunities for Indigenous workers . Supports for visible minorities: Provides diversity and cross-cultural training to create a welcoming work environment for members of visible minorities.",
+   "vacancies": 7,
+   "employerSite": null,
+   "venueId": "gurulukshami-restaurant-l5w-0e6"
+  },
+  {
+   "id": "jb-51017636",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017636",
+   "title": "head chef",
+   "role": "chef",
+   "employer": "Dragon Pearl Buffet",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": null,
+    "postalCode": "M3B 1Y6",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": null,
+   "workHours": "30 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-21",
+   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Ranks of chefs: Head chef. Tasks: Estimate amount and costs of supplies and food items. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Consult with clients regarding weddings, banquets and specialty functions. Plan menus and ensure food meets quality standards. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Supervision: 3-4 people. Cuisine specialties: Cantonese cuisine . Dim Sum. Food specialties: Bakery goods and desserts. Cold kitchen. Eggs and dairy. Fish and seafood. Meat, poultry and game. Vegetables, fruits, nuts and mushrooms. Work conditions and physical capabilities: Fast-paced environment. Tight deadlines. Combination of sitting, standing, walking. Personal suitability: Leadership. Efficient interpersonal skills. Organized. Reliability. Team player. Employment terms options: Shift. Experience: 5 years or more. Employment terms options: Overtime available. Support for newcomers and refugees: Provides diversity and cross-cultural trainings to create a welcoming work environment for newcomers and/or refugees . Support for mature workers: Provides staff with awareness training to create a welcoming work environment for mature workers .",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "dragon-pearl-buffet-m3b-1y6"
+  },
+  {
+   "id": "jb-51017582",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017582",
+   "title": "cook, ethnic foods",
+   "role": "line-cook",
+   "employer": "SILVERSPOON TAKE OUT & CATERING-SCARBOROUGH",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": "4800 SHEPPARD AVE E UNIT 124",
+    "postalCode": "M1S 4N5",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 to 40 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-21",
+   "summary": "Education: Secondary (high) school graduation certificate. Tasks: Co-ordinate special events. Requisition food and kitchen supplies. Prepare and cook complete meals or individual dishes and foods. Inspect kitchens and food service areas. Order supplies and equipment. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Cuisine specialties: South Indian. East Indian. Halal. Work conditions and physical capabilities: Attention to detail. Fast-paced environment. Handling heavy loads. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Personal suitability: Dependability. Flexibility. Organized. Reliability. Team player. Time management. Experience: 1 year to less than 2 years. Employment terms options: Shift. On call. Weekend. Overtime available.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "silverspoon-take-out-catering-scarborough-m1s-4n5"
+  },
+  {
+   "id": "jb-51017114",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017114",
+   "title": "cook",
+   "role": "line-cook",
+   "employer": "Mary Brown Brooklin",
+   "location": {
+    "city": "Whitby",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L1M 2J7",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 18.0,
+    "max": 18.0,
+    "unit": "hour",
+    "text": "$18.00 hourly"
+   },
+   "workHours": "30 to 40 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-21",
+   "summary": "Education: Secondary (high) school graduation certificate. Experience: 1 year to less than 2 years.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "mary-brown-brooklin-l1m-2j7"
+  },
+  {
+   "id": "jb-51017009",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51017009",
+   "title": "sous-chef",
+   "role": "chef",
+   "employer": "Maha's restaurant",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "226 Greenwood Avenue",
+    "postalCode": "M4L 2R2",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 37.0,
+    "max": 37.0,
+    "unit": "hour",
+    "text": "$37.00 hourly"
+   },
+   "workHours": "35 to 40 hours per week",
+   "postedDate": "2026-12-31",
+   "validThrough": "2027-01-14",
+   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Employment terms options: Shift. Experience: 2 years to less than 3 years. Employment terms options: Overtime available.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "mahas-restaurant-m4l-2r2"
+  },
   {
    "id": "bb-wingcanada-68",
    "feed": "bamboohr:wingcanada",
@@ -1595,38 +2062,6 @@
    "venueId": "nandos-toronto"
   },
   {
-   "id": "jz-impactkitchen-TZXzJFIzF1",
-   "feed": "jazzhr:impactkitchen",
-   "source": "Employer site",
-   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
-   "sourceUrl": "https://impactkitchen.applytojob.com/apply/TZXzJFIzF1/Performance-Bar-Team-Member",
-   "title": "Performance Bar Team Member",
-   "role": "bartender",
-   "employer": "Impact Kitchen",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": "FULL_TIME",
-   "pay": {
-    "min": 20.0,
-    "max": 20.0,
-    "unit": "hour",
-    "text": "$20/hour"
-   },
-   "workHours": null,
-   "postedDate": "2026-12-17",
-   "validThrough": null,
-   "summary": "MAKE YOUR IMPACT At Impact Kitchen, we believe what you eat matters. Since 2015, our mission has been to empower our community to thrive through healthy, nutrient-dense food made with high-quality, ethically-sourced ingredients. From our restaurants in Toronto and New York City to fueling professional athletes, sports teams, and wellness-driven communities, Impact Kitchen is built on passion, purpose, and performance. You’d make a great addition to Team Impact if you: Bring positive energy and genuinely enjoy connecting with people and building community. Thrive in a collaborative environment ",
-   "vacancies": null,
-   "employerSite": "https://www.impactkitchen.com/",
-   "venueId": "impact-kitchen-toronto"
-  },
-  {
    "id": "jz-impactkitchen-8RHVstCBRT",
    "feed": "jazzhr:impactkitchen",
    "source": "Employer site",
@@ -1777,38 +2212,6 @@
    "vacancies": null,
    "employerSite": "https://www.nandos.ca/",
    "venueId": "nandos-mississauga"
-  },
-  {
-   "id": "jz-impactkitchen-X6yFG7rS6S",
-   "feed": "jazzhr:impactkitchen",
-   "source": "Employer site",
-   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
-   "sourceUrl": "https://impactkitchen.applytojob.com/apply/X6yFG7rS6S/Culinary-Experience-Team-Lead",
-   "title": "Culinary Experience Team Lead",
-   "role": "line-cook",
-   "employer": "Impact Kitchen",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": "FULL_TIME",
-   "pay": {
-    "min": 20.5,
-    "max": 20.5,
-    "unit": "hour",
-    "text": "$20.5/hour"
-   },
-   "workHours": null,
-   "postedDate": "2026-12-16",
-   "validThrough": null,
-   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 5 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
-   "vacancies": null,
-   "employerSite": "https://www.impactkitchen.com/",
-   "venueId": "impact-kitchen-toronto"
   },
   {
    "id": "jb-50937634",
@@ -2239,37 +2642,6 @@
    "venueId": "popa-m2k-1e6"
   },
   {
-   "id": "jb-50902444",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50902444",
-   "title": "cook",
-   "role": "line-cook",
-   "employer": "Siam Dish Thai Cuisine",
-   "location": {
-    "city": "Burlington",
-    "neighbourhood": null,
-    "street": "730 Guelph Line Unit 4",
-    "postalCode": "L7R 3N5",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 17.95,
-    "max": 22.0,
-    "unit": "hour",
-    "text": "$17.95 to $22.00 hourly (To be negotiated)"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-12-11",
-   "validThrough": "2026-12-31",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work setting: Restaurant. Staff accommodation available. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Inspect kitchens and food service areas. Supervise kitchen staff and helpers. Maintain inventory and records of food, supplies and equipment. Clean kitchen and work areas. Manage kitchen operations. Supervision: Cook (general). Cuisine specialties: Cantonese cuisine . Szechuan. Japanese cuisine. Thai. International. Security and safety: Criminal record check. Transportation/travel information: Public transportation is available. Work conditions and physical capabilities: Fast-paced environment. Physically demanding. Repetitive tasks. Standing for extended periods. Work under pressure. Weight handling: Between 45 and 60 kg (100-132 lbs). Personal suitability: Client focus. Flexibility. Organized. Reliability. Team player. Time management. Screening questions: Are you available for shift or on-call work?. Are you available to start on the date listed in the job posting?. Are you currently a student?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Other: Use of artificial intelligence. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Shift. Flexible hours. Night. On call. To be determined. Day. Weekend. Financial benefits: Gratuities. Other benefits: Other benefits.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "siam-dish-thai-cuisine-l7r-3n5"
-  },
-  {
    "id": "jb-50901024",
    "source": "Job Bank",
    "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
@@ -2299,255 +2671,6 @@
    "vacancies": 1,
    "employerSite": null,
    "venueId": "tinuno-foods-m4x-1j6"
-  },
-  {
-   "id": "jb-50899195",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50899195",
-   "title": "chef",
-   "role": "chef",
-   "employer": "PUNJAB LAND",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6W 3E7",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 31.5,
-    "max": 31.5,
-    "unit": "hour",
-    "text": "$31.50 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-12-10",
-   "validThrough": "2026-12-31",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 1 to 2 people. 3-4 people. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Attention to detail. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Experience: 2 years to less than 3 years. Financial benefits: Gratuities.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "punjab-land-l6w-3e7"
-  },
-  {
-   "id": "jb-50898539",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50898539",
-   "title": "chef de partie",
-   "role": "chef",
-   "employer": "Palma Pasta Corporation",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "3475 Semenyk Court",
-    "postalCode": "L5C 4P9",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 25.0,
-    "max": 25.0,
-    "unit": "hour",
-    "text": "$25.00 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-12-10",
-   "validThrough": "2026-12-31",
-   "summary": "Education: No degree, certificate or diploma. Work site environment: Noisy. Hot. Non-smoking. Work setting: Urban area. Central food commissary. Ranks of chefs: Chef de partie. Tasks: Estimate amount and costs of supplies and food items. Demonstrate new cooking techniques and new equipment to cooking staff. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Train staff in preparation, cooking and handling of food. Supervision: 3-4 people. Food specialties: Stocks, soups and sauces. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Excellent oral communication. Organized. Reliability. Team player. Screening questions: Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Early morning. Flexible hours. Experience: 3 years to less than 5 years. Employment terms options: Morning. Day. Weekend. Support for youths: Offers on-the-job training tailored to youth.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "palma-pasta-corporation-l5c-4p9"
-  },
-  {
-   "id": "jb-50898044",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50898044",
-   "title": "specialty foods chef",
-   "role": "chef",
-   "employer": "The Cottage Cheese",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5T 1P1",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-12-10",
-   "validThrough": "2026-12-31",
-   "summary": "Education: Secondary (high) school graduation certificate. Work site environment: Hot. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: 3-4 people. Cuisine specialties: South Indian. West Indian. Transportation/travel information: Own transportation. Work conditions and physical capabilities: Work under pressure. Bending, crouching, kneeling. Personal suitability: Flexibility. Organized. Reliability. Screening questions: Are you available for shift or on-call work?. Do you have experience working in this field?. Employment terms options: Early morning. Evening. Experience: 3 years to less than 5 years. Employment terms options: Morning. Day. Overtime available. Financial benefits: Bonus. Other benefits: Parking available.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "the-cottage-cheese-m5t-1p1"
-  },
-  {
-   "id": "jb-50897036",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50897036",
-   "title": "ethnic food cook",
-   "role": "line-cook",
-   "employer": "ACHYUTAM GROUP INC. o/a Dum Pukht",
-   "location": {
-    "city": "Markham",
-    "neighbourhood": null,
-    "street": "323 Denison St",
-    "postalCode": "L3R 1E8",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.0,
-    "max": 36.0,
-    "unit": "hour",
-    "text": "$36.00 hourly"
-   },
-   "workHours": "35 to 40 hours per week",
-   "postedDate": "2026-12-10",
-   "validThrough": "2026-12-31",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Determine the size of food portions and costs. Plan menus and estimate food requirements for their realization. Prepare and cook complete meals or individual dishes and foods. Prepare dishes for customers with food allergies or intolerances. Prepare and cook special meals for patients as instructed by dietitian or chef. Inspect kitchens and food service areas. Train staff in preparation, cooking and handling of food. Order supplies and equipment. Clean kitchen and work areas. Organize buffets and banquets. Manage kitchen operations. Cuisine specialties: East Indian. Manufacturing sector experience: Food. Work conditions and physical capabilities: Fast-paced environment. Physically demanding. Repetitive tasks. Work under pressure. Personal suitability: Client focus. Flexibility. Organized. Team player. Time management. Screening questions: Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Government programs: Recognized employer. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Morning. Night. Other benefits: Parking available.",
-   "vacancies": 2,
-   "employerSite": null,
-   "venueId": "achyutam-group-inc-o-a-dum-pukht-l3r-1e8"
-  },
-  {
-   "id": "jb-50896393",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50896393",
-   "title": "executive chef",
-   "role": "chef",
-   "employer": "KIM’S Noodle",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "30 Eglinton Ave. E.",
-    "postalCode": "M4P 1A6",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 35.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$35.00 to $37.00 hourly (To be negotiated)"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-12-10",
-   "validThrough": "2026-12-31",
-   "summary": "Education: Secondary (high) school graduation certificate. Ranks of chefs: Executive chef. Tasks: Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Arrange for equipment purchases and repairs. Plan menus and ensure food meets quality standards. Recruit and hire staff. Cuisine specialties: Korean. Work conditions and physical capabilities: Fast-paced environment. Personal suitability: Leadership. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Weekend.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "kims-noodle-m4p-1a6"
-  },
-  {
-   "id": "jb-50895766",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50895766",
-   "title": "specialty foods chef",
-   "role": "chef",
-   "employer": "TASTE OF MALAYALEES",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "15 - 1325 EGLINGTON AVENUE",
-    "postalCode": "L4W 4L9",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.5,
-    "max": 37.5,
-    "unit": "hour",
-    "text": "$37.50 hourly"
-   },
-   "workHours": "30 to 40 hours per week",
-   "postedDate": "2026-12-10",
-   "validThrough": "2026-12-31",
-   "summary": "Education: No degree, certificate or diploma. Work site environment: Hot. Work setting: Restaurant. Ranks of chefs: Chef. Tasks: Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Train staff in preparation, cooking and handling of food. Supervision: Staff in various areas of responsibility. Cuisine specialties: South Indian. Food specialties: Bakery goods and desserts. Cereals, grains and pulses. Eggs and dairy. Fish and seafood. Meat, poultry and game. Stocks, soups and sauces. Vegetables, fruits, nuts and mushrooms. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Do you have experience working in this field?. Employment terms options: Early morning. Government programs: Recognized employer. Employment terms options: Evening. Experience: 1 year to less than 2 years. Employment terms options: Morning. Day. Weekend.",
-   "vacancies": 3,
-   "employerSite": null,
-   "venueId": "taste-of-malayalees-l4w-4l9"
-  },
-  {
-   "id": "jb-50895429",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50895429",
-   "title": "head chef",
-   "role": "chef",
-   "employer": "La Nayarita Mexican food",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M6J 1G6",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 37.0,
-    "max": 37.0,
-    "unit": "hour",
-    "text": "$37.00 hourly"
-   },
-   "workHours": "30 to 44 hours per week",
-   "postedDate": "2026-12-10",
-   "validThrough": "2026-12-31",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Work site environment: Wet/damp. Noisy. Odours. Hot. Cold/refrigerated. Non-smoking. Work setting: Restaurant. Urban area. Tasks: Maintain records of food costs, consumption, sales and inventory. Analyze operating costs and other data. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Plan menus and ensure food meets quality standards. Recruit and hire staff. Supervision: 5-10 people. Certificates, licences, memberships, and courses : Cook Trade Certification. Safe Food Handling certificate. Food Safety Certificate. Cuisine specialties: Canadian. Portuguese. Spanish. Food specialties: Fish and seafood. Meat, poultry and game. Stocks, soups and sauces. Vegetables, fruits, nuts and mushrooms. Area of work experience: Manager. Security and safety: Medical exam. Transportation/travel information: Own vehicle. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Handling heavy loads. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Bending, crouching, kneeling. Weight handling: Between 45 and 60 kg (100-132 lbs). Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Are you available to start on the date listed in the job posting?. Do you have experience working in this field?. Do you have the required certifications listed in the job posting?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Early morning. Evening. Experience: 2 years to less than 3 years. Employment terms options: Flexible hours. Morning. Night. Weekend. Overtime required. Health benefits: Paramedical services coverage. Other benefits: Free parking available. Parking available. Support for youths: Offers on-the-job training tailored to youth.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "la-nayarita-mexican-food-m6j-1g6"
-  },
-  {
-   "id": "jz-impactkitchen-LOsK8SkyYs",
-   "feed": "jazzhr:impactkitchen",
-   "source": "Employer site",
-   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
-   "sourceUrl": "https://impactkitchen.applytojob.com/apply/LOsK8SkyYs/Culinary-Experience-Team-Member",
-   "title": "Culinary Experience Team Member",
-   "role": "line-cook",
-   "employer": "Impact Kitchen",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": "FULL_TIME",
-   "pay": {
-    "min": 19.0,
-    "max": 19.0,
-    "unit": "hour",
-    "text": "$19/hour"
-   },
-   "workHours": null,
-   "postedDate": "2026-12-09",
-   "validThrough": null,
-   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 5 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
-   "vacancies": null,
-   "employerSite": "https://www.impactkitchen.com/",
-   "venueId": "impact-kitchen-toronto"
   },
   {
    "id": "hm-bigleaguefoodcomany-52921",
@@ -2580,38 +2703,6 @@
    "vacancies": null,
    "employerSite": "https://www.bigleaguefoodcompany.com/",
    "venueId": "dear-grain-toronto"
-  },
-  {
-   "id": "jz-impactkitchen-3nt1Uty8yO",
-   "feed": "jazzhr:impactkitchen",
-   "source": "Employer site",
-   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
-   "sourceUrl": "https://impactkitchen.applytojob.com/apply/3nt1Uty8yO/Guest-Experience-Team-Member",
-   "title": "Guest Experience Team Member",
-   "role": "host",
-   "employer": "Impact Kitchen",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": "FULL_TIME",
-   "pay": {
-    "min": 19.0,
-    "max": 19.0,
-    "unit": "hour",
-    "text": "$19/hour"
-   },
-   "workHours": null,
-   "postedDate": "2026-12-08",
-   "validThrough": null,
-   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 5 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
-   "vacancies": null,
-   "employerSite": "https://www.impactkitchen.com/",
-   "venueId": "impact-kitchen-toronto"
   },
   {
    "id": "gh-8228449003",
@@ -2924,70 +3015,6 @@
    "vacancies": null,
    "employerSite": "https://www.cobsbread.com/",
    "venueId": "cobs-bread-mississauga"
-  },
-  {
-   "id": "jz-impactkitchen-ezzCZjITvJ",
-   "feed": "jazzhr:impactkitchen",
-   "source": "Employer site",
-   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
-   "sourceUrl": "https://impactkitchen.applytojob.com/apply/ezzCZjITvJ/Commissary-Production-Team-Member",
-   "title": "Commissary Production Team Member",
-   "role": "prep-cook",
-   "employer": "Impact Kitchen",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": "FULL_TIME",
-   "pay": {
-    "min": 19.5,
-    "max": 19.5,
-    "unit": "hour",
-    "text": "$19.5/hour"
-   },
-   "workHours": null,
-   "postedDate": "2026-11-18",
-   "validThrough": null,
-   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
-   "vacancies": null,
-   "employerSite": "https://www.impactkitchen.com/",
-   "venueId": "impact-kitchen-toronto"
-  },
-  {
-   "id": "jz-impactkitchen-ayfOL7iU9U",
-   "feed": "jazzhr:impactkitchen",
-   "source": "Employer site",
-   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
-   "sourceUrl": "https://impactkitchen.applytojob.com/apply/ayfOL7iU9U/Commissary-Production-Team-Lead",
-   "title": "Commissary Production Team Lead",
-   "role": "prep-cook",
-   "employer": "Impact Kitchen",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": "FULL_TIME",
-   "pay": {
-    "min": 21.5,
-    "max": 21.5,
-    "unit": "hour",
-    "text": "$21.5/hour"
-   },
-   "workHours": null,
-   "postedDate": "2026-11-18",
-   "validThrough": null,
-   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 5 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
-   "vacancies": null,
-   "employerSite": "https://www.impactkitchen.com/",
-   "venueId": "impact-kitchen-toronto"
   },
   {
    "id": "wk-906893D5BB",
@@ -3315,38 +3342,6 @@
    "vacancies": null,
    "employerSite": "https://www.bigleaguefoodcompany.com/",
    "venueId": "big-league-food-company-toronto"
-  },
-  {
-   "id": "jz-impactkitchen-fbMKO6iGYr",
-   "feed": "jazzhr:impactkitchen",
-   "source": "Employer site",
-   "sourceLabel": "Impact Kitchen careers site (JazzHR)",
-   "sourceUrl": "https://impactkitchen.applytojob.com/apply/fbMKO6iGYr/Commissary-Production-Prep-Cook-And-Driver",
-   "title": "Commissary Production Prep Cook and Driver",
-   "role": "prep-cook",
-   "employer": "Impact Kitchen",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": null,
-    "region": "ON"
-   },
-   "employmentType": null,
-   "employmentTypeText": "FULL_TIME",
-   "pay": {
-    "min": 19.5,
-    "max": 19.5,
-    "unit": "hour",
-    "text": "$19.5/hour"
-   },
-   "workHours": null,
-   "postedDate": "2026-09-24",
-   "validThrough": null,
-   "summary": "MAKE YOUR IMPACT Impact Kitchen is on a mission to empower our community to eat healthy, nutritionally-dense foods with a focus on quality and sustainability. We know that what you eat matters, and we seek to make an impact by choosing local, ethically-sourced ingredients that will nourish you and help you thrive everyday. Founded in 2015, Impact Kitchen is the brainchild of former personal trainer and nutrition expert, Josh Broun, and Frank Toskan (co-founder of M·A·C Cosmetics). In addition to our 7 restaurants located within Toronto’s core, Impact Kitchen fuels many of the city's major spor",
-   "vacancies": null,
-   "employerSite": "https://www.impactkitchen.com/",
-   "venueId": "impact-kitchen-toronto"
   },
   {
    "id": "wk-53AEC8A9ED",
@@ -6957,21 +6952,6 @@
    "jobCount": 1
   },
   {
-   "id": "achyutam-group-inc-o-a-dum-pukht-l3r-1e8",
-   "name": "ACHYUTAM GROUP INC. o/a Dum Pukht",
-   "location": {
-    "city": "Markham",
-    "neighbourhood": null,
-    "street": "323 Denison St",
-    "postalCode": "L3R 1E8"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "amaro-ristorante-l0j-1c0",
    "name": "Amaro Ristorante",
    "location": {
@@ -7662,6 +7642,21 @@
    "jobCount": 1
   },
   {
+   "id": "dragon-pearl-buffet-m3b-1y6",
+   "name": "Dragon Pearl Buffet",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": "North York",
+    "street": null,
+    "postalCode": "M3B 1Y6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "dufferin-m6a-2t3",
    "name": "Dufferin",
    "location": {
@@ -7690,6 +7685,21 @@
     "Job Bank"
    ],
    "jobCount": 1
+  },
+  {
+   "id": "gurulukshami-restaurant-l5w-0e6",
+   "name": "Gurulukshami Restaurant",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": "7070 saint Barbara Blvd.",
+    "postalCode": "L5W 0E6"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 2
   },
   {
    "id": "impact-kitchen-toronto",
@@ -7887,21 +7897,6 @@
    "jobCount": 1
   },
   {
-   "id": "kims-noodle-m4p-1a6",
-   "name": "KIM’S Noodle",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": "30 Eglinton Ave. E.",
-    "postalCode": "M4P 1A6"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "konak-turkish-cuisine-ltd-m1t-1a1",
    "name": "Konak Turkish Cuisine Ltd.",
    "location": {
@@ -7909,21 +7904,6 @@
     "neighbourhood": "Scarborough",
     "street": null,
     "postalCode": "M1T 1A1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "la-nayarita-mexican-food-m6j-1g6",
-   "name": "La Nayarita Mexican food",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M6J 1G6"
    },
    "officialSite": null,
    "sources": [
@@ -8007,6 +7987,21 @@
    "jobCount": 5
   },
   {
+   "id": "mahas-restaurant-m4l-2r2",
+   "name": "Maha's restaurant",
+   "location": {
+    "city": "Toronto",
+    "neighbourhood": null,
+    "street": "226 Greenwood Avenue",
+    "postalCode": "M4L 2R2"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "mangal-kebab-house-m1r-2s9",
    "name": "MANGAL KEBAB HOUSE",
    "location": {
@@ -8029,6 +8024,21 @@
     "neighbourhood": "Scarborough",
     "street": "30 Ironside Cr",
     "postalCode": "M1X 0B7"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
+   "id": "mary-brown-brooklin-l1m-2j7",
+   "name": "Mary Brown Brooklin",
+   "location": {
+    "city": "Whitby",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L1M 2J7"
    },
    "officialSite": null,
    "sources": [
@@ -8142,13 +8152,13 @@
    "jobCount": 2
   },
   {
-   "id": "palma-pasta-corporation-l5c-4p9",
-   "name": "Palma Pasta Corporation",
+   "id": "ocean-palate-brampton-l6p-4n4",
+   "name": "Ocean Palate Brampton",
    "location": {
-    "city": "Mississauga",
+    "city": "Brampton",
     "neighbourhood": null,
-    "street": "3475 Semenyk Court",
-    "postalCode": "L5C 4P9"
+    "street": "10910 Goreway Drive",
+    "postalCode": "L6P 4N4"
    },
    "officialSite": null,
    "sources": [
@@ -8254,21 +8264,6 @@
     "neighbourhood": null,
     "street": null,
     "postalCode": "L5M 2N1"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "punjab-land-l6w-3e7",
-   "name": "PUNJAB LAND",
-   "location": {
-    "city": "Brampton",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "L6W 3E7"
    },
    "officialSite": null,
    "sources": [
@@ -8502,13 +8497,13 @@
    "jobCount": 1
   },
   {
-   "id": "siam-dish-thai-cuisine-l7r-3n5",
-   "name": "Siam Dish Thai Cuisine",
+   "id": "silver-spoon-take-out-catering-milton-l9t-4r3",
+   "name": "Silver Spoon Take Out & Catering -Milton",
    "location": {
-    "city": "Burlington",
+    "city": "Milton",
     "neighbourhood": null,
-    "street": "730 Guelph Line Unit 4",
-    "postalCode": "L7R 3N5"
+    "street": "500 Laurier Avenue",
+    "postalCode": "L9T 4R3"
    },
    "officialSite": null,
    "sources": [
@@ -8517,13 +8512,13 @@
    "jobCount": 1
   },
   {
-   "id": "silver-spoon-take-out-catering-milton-l9t-4r3",
-   "name": "Silver Spoon Take Out & Catering -Milton",
+   "id": "silverspoon-take-out-catering-scarborough-m1s-4n5",
+   "name": "SILVERSPOON TAKE OUT & CATERING-SCARBOROUGH",
    "location": {
-    "city": "Milton",
-    "neighbourhood": null,
-    "street": "500 Laurier Avenue",
-    "postalCode": "L9T 4R3"
+    "city": "Toronto",
+    "neighbourhood": "Scarborough",
+    "street": "4800 SHEPPARD AVE E UNIT 124",
+    "postalCode": "M1S 4N5"
    },
    "officialSite": null,
    "sources": [
@@ -8560,6 +8555,21 @@
     "Employer site"
    ],
    "jobCount": 2
+  },
+  {
+   "id": "squires-gastro-pub-l7n-2r4",
+   "name": "Squires Gastro Pub",
+   "location": {
+    "city": "Burlington",
+    "neighbourhood": null,
+    "street": "3537 Fairview St",
+    "postalCode": "L7N 2R4"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
   },
   {
    "id": "taste-of-madurai-m1s-3g9",
@@ -8607,21 +8617,6 @@
    "jobCount": 1
   },
   {
-   "id": "taste-of-malayalees-l4w-4l9",
-   "name": "TASTE OF MALAYALEES",
-   "location": {
-    "city": "Mississauga",
-    "neighbourhood": null,
-    "street": "15 - 1325 EGLINGTON AVENUE",
-    "postalCode": "L4W 4L9"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "tazah-taste-inc-l5a-2g9",
    "name": "Tazah Taste Inc",
    "location": {
@@ -8629,21 +8624,6 @@
     "neighbourhood": null,
     "street": "3041 Hurontario St",
     "postalCode": "L5A 2G9"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "the-cottage-cheese-m5t-1p1",
-   "name": "The Cottage Cheese",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M5T 1P1"
    },
    "officialSite": null,
    "sources": [
