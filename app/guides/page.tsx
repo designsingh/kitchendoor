@@ -40,6 +40,18 @@ const GUIDES = [
     modified: PAGE_DATES.serverMinWage.modified,
   },
   {
+    href: '/guides/public-holiday-pay-ontario/',
+    title: 'Public holiday pay in Ontario for restaurant workers',
+    blurb: 'Working New Year\'s Day or another public holiday? How public holiday pay is calculated, when restaurants and bars can require you to work, and premium pay.',
+    modified: PAGE_DATES.holidayPay.modified,
+  },
+  {
+    href: '/guides/vacation-pay-ontario/',
+    title: 'Vacation pay in Ontario: 4%, 6% and when you get it',
+    blurb: '4% or 6% of wages, when vacation pay has to be paid, what you are owed when you quit or are let go, and why tips are not included.',
+    modified: PAGE_DATES.vacationPay.modified,
+  },
+  {
     href: '/guides/restaurant-jobs-toronto/',
     title: 'How to get a restaurant job in Toronto',
     blurb: 'Where openings are posted, Smart Serve and Food Handler certificates, trial shifts, and what to ask before you accept.',

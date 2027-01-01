@@ -26,6 +26,8 @@ export function ExploreLinks() {
             <li><Link href="/guides/unpaid-trial-shifts-late-pay-ontario/" className="tap inline-flex items-center">Unpaid trial shifts and late pay in Ontario</Link></li>
             <li><Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/" className="tap inline-flex items-center">Breaks, cut shifts and overtime in Ontario</Link></li>
             <li><Link href="/guides/server-bartender-minimum-wage-ontario/" className="tap inline-flex items-center">Do servers, waitresses and bartenders get minimum wage in Ontario?</Link></li>
+            <li><Link href="/guides/public-holiday-pay-ontario/" className="tap inline-flex items-center">Public holiday pay in Ontario for restaurant workers</Link></li>
+            <li><Link href="/guides/vacation-pay-ontario/" className="tap inline-flex items-center">Vacation pay in Ontario: 4%, 6% and when you get it</Link></li>
           </ul>
           <h2 className="mt-5 font-display text-xl">Pay by role</h2>
           <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1">

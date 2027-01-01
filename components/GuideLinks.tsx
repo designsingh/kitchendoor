@@ -12,6 +12,8 @@ export function GuideLinks({ heading = 'Know your rights at work', className = '
     { href: '/pay/', label: 'Restaurant pay by role in the GTA' },
     { href: '/pay/minimum-wage-ontario/', label: 'Ontario minimum wage explained' },
     { href: '/guides/server-bartender-minimum-wage-ontario/', label: 'Do servers and bartenders get minimum wage in Ontario?' },
+    { href: '/guides/public-holiday-pay-ontario/', label: 'Public holiday pay in Ontario for restaurant workers' },
+    { href: '/guides/vacation-pay-ontario/', label: 'Vacation pay in Ontario: 4%, 6% and when you get it' },
   ];
   return (
     <nav aria-label={heading} className={`${className} rounded-lg border border-line bg-surface p-4 text-sm`}>

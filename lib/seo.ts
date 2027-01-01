@@ -1,6 +1,6 @@
 import { currentJobs, generatedAt, jobs, venues } from './data';
 import { roleLabels, formatPay, formatPlace } from './filters';
-import { fitTitle, MIN_ITEMS_TO_INDEX, pickTitle } from './site';
+import { fitTitle, MIN_ITEMS_TO_INDEX, pickTitle, TITLE_BODY_MAX } from './site';
 import { indexableVenueIds } from './indexable.mjs';
 import reviewStatsJson from './generated/review-stats.json';
 import landingsArchiveJson from './generated/landings-archive.json';
@@ -117,11 +117,25 @@ export type Landing = {
 };
 
 const roleList = (Object.keys(roleLabels) as JobRole[]).filter((r) => liveJobs.some((j) => j.role === r));
-const cityList = [...new Set(liveJobs.map((j) => j.location.city))];
+/** One entry per city, case-insensitive: feeds sometimes write "whitby" and "Whitby", which produced two landing pages on
+ *  the same /jobs/whitby/ URL (one indexable, one noindex). Use the most common spelling, preferring a capitalized one. */
+const cityList = (() => {
+  const bySlug = new Map<string, Map<string, number>>();
+  for (const j of liveJobs) {
+    const c = j.location.city;
+    const s = slugify(c);
+    const m = bySlug.get(s) ?? new Map<string, number>();
+    m.set(c, (m.get(c) ?? 0) + 1);
+    bySlug.set(s, m);
+  }
+  return [...bySlug.values()].map((m) =>
+    [...m.entries()].sort((a, b) => Number(/^[A-Z]/.test(b[0])) - Number(/^[A-Z]/.test(a[0])) || b[1] - a[1] || a[0].localeCompare(b[0]))[0][0]
+  );
+})();
 
 const byRole = (r: JobRole) => liveJobs.filter((j) => j.role === r);
-const byCity = (c: string) => liveJobs.filter((j) => j.location.city === c);
-const byBoth = (r: JobRole, c: string) => liveJobs.filter((j) => j.role === r && j.location.city === c);
+const byCity = (c: string) => liveJobs.filter((j) => slugify(j.location.city) === slugify(c));
+const byBoth = (r: JobRole, c: string) => liveJobs.filter((j) => j.role === r && slugify(j.location.city) === slugify(c));
 
 const cityIs = (c: string) => (c === 'Toronto' ? 'Toronto' : `${c} (GTA)`);
 const empLine = (s: JobStats) => {
@@ -346,7 +360,7 @@ function jobPageTag(job: Job, siblings: Job[]): string {
   if (job.location.street && streets.size > 1) return job.location.street.replace(/\s+suite.*$/i, '').split(' ').slice(0, 2).join(' ');
   const dates = new Set(siblings.map((s) => s.postedDate));
   if (dates.size > 1) return shortDate(job.postedDate);
-  return job.id;
+  return `ref ${job.id.slice(-4)}`;
 }
 
 /** Compact base title used only when the normal title is shared and a marker has to fit in the 56-character title body. */
@@ -359,7 +373,11 @@ export function uniqueJobPageTitle(job: Job): string {
   if ((jobTitleCounts.get(base) ?? 0) < 2) return base;
   const tag = jobPageTag(job, jobSiblings(job));
   const short = jobPageTitleShort(job);
-  return fitTitle(`${short} (${tag})`);
+  const withCity = `${short} (${tag})`;
+  if (withCity.length <= TITLE_BODY_MAX) return withCity;
+  const noCity = `${niceJobTitle(job.title)} at ${job.employer} (${tag})`;
+  if (noCity.length <= TITLE_BODY_MAX) return noCity;
+  return fitTitle(`${niceJobTitle(job.title)} (${tag})`);
 }
 
 export function jobPageDescription(job: Job, pay: string): string {

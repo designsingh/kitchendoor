@@ -25,6 +25,8 @@ export function Footer() {
           <li><Link href="/guides/restaurant-jobs-toronto/" className="tap inline-flex items-center">Getting a restaurant job (guide)</Link></li>
           <li><Link href="/guides/restaurant-breaks-cut-shifts-overtime-ontario/" className="tap inline-flex items-center">Breaks, cut shifts &amp; overtime (guide)</Link></li>
           <li><Link href="/guides/server-bartender-minimum-wage-ontario/" className="tap inline-flex items-center">Server &amp; bartender minimum wage (guide)</Link></li>
+          <li><Link href="/guides/public-holiday-pay-ontario/" className="tap inline-flex items-center">Public holiday pay (guide)</Link></li>
+          <li><Link href="/guides/vacation-pay-ontario/" className="tap inline-flex items-center">Vacation pay (guide)</Link></li>
           <li><Link href="/guides/" className="tap inline-flex items-center">All guides</Link></li>
           <li><Link href="/employers/" className="tap inline-flex items-center">For employers</Link></li>
         </ul>
