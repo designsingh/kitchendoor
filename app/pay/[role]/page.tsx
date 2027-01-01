@@ -5,7 +5,7 @@ import { SiteShell } from '@/components/SiteShell';
 import { PayByRole } from '@/components/PayByRole';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbLd, webPageLd } from '@/lib/jsonld';
-import { dataDate, landingBySlug, payPageFor, payRoles, roleNoun, roleTitle } from '@/lib/seo';
+import { dataDate, landingBySlug, liveJobs, payPageFor, payRoles, roleNoun, roleTitle } from '@/lib/seo';
 import { QuickAnswer, LastUpdated } from '@/components/AnswerBlocks';
 import { InlineReviewPrompt } from '@/components/InlineReviewPrompt';
 import { pageMeta, pickTitle } from '@/lib/site';
@@ -94,6 +94,8 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
           </section>
         )}
 
+        {r === 'server' && <ServerPostedBreakdown />}
+
         <h2 className="mt-6 font-display text-2xl">What workers report</h2>
         <p className="mt-2">
           Wages, tips per shift and tip-out as shared by people who have worked as a {roleNoun[r]} in the GTA. We show a
@@ -155,5 +157,75 @@ export default async function PayRolePage({ params }: { params: Promise<{ role: 
         </nav>
       </article>
     </SiteShell>
+  );
+}
+
+/** Breakdown of posted hourly wages in current server postings, straight from the latest job refresh. Real data only. */
+function ServerPostedBreakdown() {
+  const js = liveJobs.filter((j) => j.role === 'server');
+  if (!js.length) return null;
+  const hourly = js.filter((j) => j.pay?.unit === 'hour');
+  const groups = new Map<string, number>();
+  for (const j of hourly) {
+    const p = j.pay!;
+    const label = p.min === p.max ? `${$(p.min)} an hour` : `${$(p.min)} to ${$(p.max)} an hour`;
+    groups.set(label, (groups.get(label) ?? 0) + 1);
+  }
+  const rows = [...groups.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  const atFloor = hourly.filter((j) => j.pay!.min === 17.95 && j.pay!.max === 17.95).length;
+  const unstated = js.length - js.filter((j) => j.pay).length;
+  const cities = new Map<string, number>();
+  for (const j of js) cities.set(j.location.city, (cities.get(j.location.city) ?? 0) + 1);
+  const cityLine = [...cities.entries()].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${n} in ${c}`).join(', ');
+  return (
+    <section className="mt-8" aria-labelledby="server-posted">
+      <h2 id="server-posted" className="font-display text-2xl">Posted server wages, broken down</h2>
+      <p className="mt-2">
+        Here is what each of the {js.length} current server postings says about pay ({cityLine}).{' '}
+        {atFloor > 0 && <>{atFloor} of them post exactly $17.95 an hour, the current minimum wage.</>}
+      </p>
+      <div className="mt-3 overflow-x-auto">
+        <table className="w-full text-sm">
+          <thead>
+            <tr className="border-b border-line text-left"><th className="py-2 pr-4">Posted hourly wage</th><th className="py-2">Postings</th></tr>
+          </thead>
+          <tbody className="font-mono">
+            {rows.map(([label, n]) => (
+              <tr key={label} className="border-b border-line"><td className="py-2 pr-4">{label}</td><td className="py-2">{n}</td></tr>
+            ))}
+            {unstated > 0 && (
+              <tr className="border-b border-line"><td className="py-2 pr-4 font-sans">Pay not stated</td><td className="py-2">{unstated}</td></tr>
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-sm text-ink-muted">
+        Posted wages are before tips. Tips and tip-out can change what a server actually takes home, and tips are not wages
+        under Ontario&apos;s Employment Standards Act.
+      </p>
+      <h3 className="mt-6 font-display text-xl">Pay rules that matter for servers</h3>
+      <ul className="mt-2 list-disc space-y-2 pl-5 text-sm">
+        <li>
+          <strong>Minimum wage:</strong> servers get the general minimum wage, and tips don&apos;t count toward it.{' '}
+          <Link href="/guides/server-bartender-minimum-wage-ontario/">Do servers and bartenders get minimum wage in Ontario?</Link>
+        </li>
+        <li>
+          <strong>Tips and tip-out:</strong> an employer generally can&apos;t keep your tips, and tip pool amounts can only come from tips.{' '}
+          <Link href="/guides/tip-out-ontario/">Tip-out in Ontario</Link>
+        </li>
+        <li>
+          <strong>Public holidays:</strong> restaurants can sometimes require you to work a public holiday, and you are owed holiday pay or a substitute day.{' '}
+          <Link href="/guides/public-holiday-pay-ontario/">Public holiday pay in Ontario</Link>
+        </li>
+        <li>
+          <strong>Vacation pay:</strong> at least 4% of gross wages, or 6% after five years, paid out when you leave if it hasn&apos;t been paid.{' '}
+          <Link href="/guides/vacation-pay-ontario/">Vacation pay in Ontario</Link>
+        </li>
+        <li>
+          <strong>Trial shifts:</strong> a trial shift that tests the skills of the job is paid work.{' '}
+          <Link href="/guides/unpaid-trial-shifts-late-pay-ontario/">Unpaid trial shifts and late pay</Link>
+        </li>
+      </ul>
+    </section>
   );
 }

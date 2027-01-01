@@ -8,5 +8,7 @@ export const PAGE_DATES = {
   breaksOvertime: { published: '2026-12-16', modified: '2026-12-16' },
   minWage: { published: '2026-12-10', modified: '2026-12-10' },
   serverMinWage: { published: '2026-12-31', modified: '2026-12-31' },
+  holidayPay: { published: '2027-01-01', modified: '2027-01-01' },
+  vacationPay: { published: '2027-01-01', modified: '2027-01-01' },
   about: { published: '2026-12-09', modified: '2026-12-09' },
 } as const;
