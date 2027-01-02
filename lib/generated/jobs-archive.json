@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T05:58:29-05:00",
+ "updatedAt": "2027-01-02T06:03:17-05:00",
  "jobs": {
   "bb-demetres-10": {
    "id": "bb-demetres-10",
@@ -8395,6 +8395,37 @@
    "employerSite": null,
    "venueId": "ocean-palate-brampton-l6p-4n4"
   },
+  "jb-51019374": {
+   "id": "jb-51019374",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51019374",
+   "title": "master chef",
+   "role": "chef",
+   "employer": "Butt Karahi",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5L 2V8",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.95,
+    "max": 36.95,
+    "unit": "hour",
+    "text": "$36.95 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2027-01-01",
+   "validThrough": "2027-01-22",
+   "summary": "Education: Secondary (high) school graduation certificate. Work site environment: Odours. Hot. Work setting: Restaurant. Ranks of chefs: Head chef. Tasks: Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Supervision: 1 to 2 people. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Physically demanding. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Dependability. Flexibility. Organized. Reliability. Team player. Experience: 1 year to less than 2 years.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "butt-karahi-l5l-2v8"
+  },
   "jz-impactkitchen-3nt1Uty8yO": {
    "id": "jz-impactkitchen-3nt1Uty8yO",
    "feed": "jazzhr:impactkitchen",
@@ -10568,7 +10599,7 @@
    "source": "Employer site",
    "sourceLabel": "COBS Bread careers site (Workable)",
    "sourceUrl": "https://apply.workable.com/j/B3DB289B37",
-   "title": "Sales Assistant - Closing Shifts (Evenings/Weekends)",
+   "title": "Sales Assistant - Closing Shifts (Evenings only - Weeknights & Weekends)",
    "role": "barista",
    "employer": "COBS Bread",
    "location": {

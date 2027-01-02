@@ -1,5 +1,5 @@
 {
- "generatedAt": "2027-01-01T05:58:29-05:00",
+ "generatedAt": "2027-01-02T06:03:17-05:00",
  "maxAgeDays": 30,
  "sources": [
   {
@@ -7,7 +7,7 @@
    "url": "https://www.jobbank.gc.ca/",
    "ok": true,
    "error": "",
-   "count": 61
+   "count": 60
   },
   {
    "name": "JOEY Restaurants (Workable)",
@@ -147,6 +147,37 @@
   }
  ],
  "jobs": [
+  {
+   "id": "jb-51019374",
+   "source": "Job Bank",
+   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
+   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/51019374",
+   "title": "master chef",
+   "role": "chef",
+   "employer": "Butt Karahi",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5L 2V8",
+    "region": "ON"
+   },
+   "employmentType": "full-time",
+   "employmentTypeText": "Permanent employment Full time",
+   "pay": {
+    "min": 36.95,
+    "max": 36.95,
+    "unit": "hour",
+    "text": "$36.95 hourly"
+   },
+   "workHours": "30 hours per week",
+   "postedDate": "2027-01-01",
+   "validThrough": "2027-01-22",
+   "summary": "Education: Secondary (high) school graduation certificate. Work site environment: Odours. Hot. Work setting: Restaurant. Ranks of chefs: Head chef. Tasks: Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Prepare dishes for customers with food allergies or intolerances. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Supervision: 1 to 2 people. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Physically demanding. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Dependability. Flexibility. Organized. Reliability. Team player. Experience: 1 year to less than 2 years.",
+   "vacancies": 1,
+   "employerSite": null,
+   "venueId": "butt-karahi-l5l-2v8"
+  },
   {
    "id": "jz-impactkitchen-tqQU0fpmKp",
    "feed": "jazzhr:impactkitchen",
@@ -2611,68 +2642,6 @@
    "venueId": "cobs-bread-toronto"
   },
   {
-   "id": "jb-50903143",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50903143",
-   "title": "specialist chef",
-   "role": "chef",
-   "employer": "Popa",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": "2901 Bayview Avenue",
-    "postalCode": "M2K 1E6",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 36.5,
-    "max": 36.5,
-    "unit": "hour",
-    "text": "$36.50 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-12-11",
-   "validThrough": "2027-01-01",
-   "summary": "Education: Secondary (high) school graduation certificate. Work setting: Restaurant. Tasks: Estimate amount and costs of supplies and food items. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Plan menus and ensure food meets quality standards. Train staff in preparation, cooking and handling of food. Supervision: 5-10 people. Cuisine specialties: Cantonese cuisine . Szechuan. Thai. International. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Attention to detail. Standing for extended periods. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Flexibility. Initiative. Organized. Reliability. Team player. Screening questions: Do you have experience working in this field?. Do you meet the language requirements listed in the job posting for the position (English or French)?. Employment terms options: Evening. Shift. Experience: 3 years to less than 5 years. Employment terms options: Morning. Day. Weekend.",
-   "vacancies": 3,
-   "employerSite": null,
-   "venueId": "popa-m2k-1e6"
-  },
-  {
-   "id": "jb-50901024",
-   "source": "Job Bank",
-   "sourceLabel": "Job Bank (Government of Canada), posted directly by the employer",
-   "sourceUrl": "https://www.jobbank.gc.ca/jobsearch/jobposting/50901024",
-   "title": "head chef",
-   "role": "chef",
-   "employer": "Tinuno Foods",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M4X 1J6",
-    "region": "ON"
-   },
-   "employmentType": "full-time",
-   "employmentTypeText": "Permanent employment Full time",
-   "pay": {
-    "min": 41.0,
-    "max": 41.0,
-    "unit": "hour",
-    "text": "$41.00 hourly"
-   },
-   "workHours": "40 hours per week",
-   "postedDate": "2026-12-11",
-   "validThrough": "2027-01-01",
-   "summary": "Education: Secondary (high) school graduation certificate. or equivalent experience. Tasks: Estimate amount and costs of supplies and food items. Estimate labour costs. Maintain records of food costs, consumption, sales and inventory. Demonstrate new cooking techniques and new equipment to cooking staff. Supervise activities of specialist chefs, chefs, cooks and other kitchen workers. Create new recipes. Instruct cooks in preparation, cooking, garnishing and presentation of food. Prepare and cook complete meals and specialty foods for events such as banquets. Supervise cooks and other kitchen staff. Prepare and cook food on a regular basis, or for special guests or functions. Prepare and cook meals or specialty foods. Requisition food and kitchen supplies. Arrange for equipment purchases and repairs. Consult with clients regarding weddings, banquets and specialty functions. Plan and direct food preparation and cooking activities of several restaurants. Plan menus and ensure food meets quality standards. Prepare dishes for customers with food allergies or intolerances. Recruit and hire staff. Supervise activities of sous-chefs, specialist chefs, chefs and cooks. Train staff in preparation, cooking and handling of food. Leading/instructing individuals. Supervision: More than 20 people. Cuisine specialties: Filipino cuisine. Work conditions and physical capabilities: Fast-paced environment. Work under pressure. Tight deadlines. Physically demanding. Attention to detail. Combination of sitting, standing, walking. Standing for extended periods. Bending, crouching, kneeling. Personal suitability: Leadership. Dependability. Efficient interpersonal skills. Excellent oral communication. Initiative. Organized. Reliability. Team player. Employment terms options: Early morning. Morning. Experience: 5 years or more. Employment terms options: Day.",
-   "vacancies": 1,
-   "employerSite": null,
-   "venueId": "tinuno-foods-m4x-1j6"
-  },
-  {
    "id": "hm-bigleaguefoodcomany-52921",
    "feed": "humi:bigleaguefoodcomany",
    "source": "Employer site",
@@ -3607,7 +3576,7 @@
    "source": "Employer site",
    "sourceLabel": "COBS Bread careers site (Workable)",
    "sourceUrl": "https://apply.workable.com/j/B3DB289B37",
-   "title": "Sales Assistant - Closing Shifts (Evenings/Weekends)",
+   "title": "Sales Assistant - Closing Shifts (Evenings only - Weeknights & Weekends)",
    "role": "barista",
    "employer": "COBS Bread",
    "location": {
@@ -7087,6 +7056,21 @@
    "jobCount": 1
   },
   {
+   "id": "butt-karahi-l5l-2v8",
+   "name": "Butt Karahi",
+   "location": {
+    "city": "Mississauga",
+    "neighbourhood": null,
+    "street": null,
+    "postalCode": "L5L 2V8"
+   },
+   "officialSite": null,
+   "sources": [
+    "Job Bank"
+   ],
+   "jobCount": 1
+  },
+  {
    "id": "chawlas-l6y-0p6",
    "name": "Chawla's",
    "location": {
@@ -8227,21 +8211,6 @@
    "jobCount": 1
   },
   {
-   "id": "popa-m2k-1e6",
-   "name": "Popa",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": "North York",
-    "street": "2901 Bayview Avenue",
-    "postalCode": "M2K 1E6"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
-   ],
-   "jobCount": 1
-  },
-  {
    "id": "pukka-st-clair-m6c-1b6",
    "name": "Pukka St. Clair",
    "location": {
@@ -8688,21 +8657,6 @@
    "officialSite": "https://monocle.com/",
    "sources": [
     "Employer site"
-   ],
-   "jobCount": 1
-  },
-  {
-   "id": "tinuno-foods-m4x-1j6",
-   "name": "Tinuno Foods",
-   "location": {
-    "city": "Toronto",
-    "neighbourhood": null,
-    "street": null,
-    "postalCode": "M4X 1J6"
-   },
-   "officialSite": null,
-   "sources": [
-    "Job Bank"
    ],
    "jobCount": 1
   },
