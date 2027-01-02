@@ -105,13 +105,6 @@
   "sim": 1
  },
  {
-  "jobVenue": "Popa",
-  "ds": "Popa",
-  "dsAddress": "2901 Bayview Ave, M2K 1E6",
-  "how": "postal+name",
-  "sim": 1
- },
- {
   "jobVenue": "ROYAL FLAVOURS",
   "ds": "Royal Flavours",
   "dsAddress": "1850 Ellesmere Rd, M1H 2V5",
@@ -166,13 +159,6 @@
   "dsAddress": "21 Davisville Ave, M4S 1G3",
   "how": "postal+name",
   "sim": 0.8
- },
- {
-  "jobVenue": "Tinuno Foods",
-  "ds": "Tinuno",
-  "dsAddress": "31 Howard St, M4X 1J6",
-  "how": "postal+name",
-  "sim": 0.5
  },
  {
   "jobVenue": "WANAS SHAWARMA INC.",
